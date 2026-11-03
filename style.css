@@ -42,8 +42,8 @@ nav a:hover { color: var(--ink); }
 
 .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 18px; padding: 18px 0 48px; }
 .game { background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; }
-.game .shot { aspect-ratio: 4 / 3; display: flex; justify-content: center; gap: 10px; padding: 14px; background: var(--line); }
-.game .shot img { height: 100%; width: auto; aspect-ratio: 9 / 16; border-radius: 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); }
+.game .shot { display: flex; justify-content: center; gap: 10px; padding: 14px; background: var(--line); }
+.game .shot img { width: calc(50% - 5px); max-width: 200px; height: auto; display: block; aspect-ratio: 9 / 16; border-radius: 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); }
 .game .body { padding: 16px 18px 18px; display: flex; gap: 14px; flex: 1; }
 .game .body > div { display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
 .game .icon { width: 64px; height: 64px; border-radius: 16px; flex: none; }
