@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Где товар? — сверка возвратов для продавцов Ozon FBS</title>
+  <meta name="description" content="Сопоставьте возвраты, приёмку и начисления по CSV. Рассчитайте остаток с учётом сторно или попробуйте демо на вымышленных данных.">
+  <meta name="theme-color" content="#f9faf5">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.2M12 12h.2M16 12h.2M8 17h.2M12 17h.2M16 17h.2"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.4 7"/></symbol>
+  </svg>
+
+  <header class="wrap bar">
+    <a class="brand" href="#top"><img src="mark.svg" width="43" height="43" alt="">Где товар?</a>
+    <nav aria-label="На странице">
+      <a href="#how">Как работает</a><a href="#estimate">Калькулятор</a><a href="#faq">Вопросы</a>
+    </nav>
+    <a class="catalog" href="/pilot/">Каталог студии <svg aria-hidden="true"><use href="#out"/></svg></a>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="headline">
+      <div>
+        <div class="overline"><span class="dot"></span>Для продавцов Ozon FBS</div>
+        <h1 id="headline">Что вернулось<br>на склад, <span>а что<br>ещё нет?</span></h1>
+        <p>Сверьте возвраты, приёмку и начисления по трём CSV. «Где товар?» покажет расхождения и строки, которые стоит проверить.</p>
+        <div class="actions">
+          <a class="button" href="/pilot/returns.html">Попробовать демо <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="textLink" href="#estimate"><svg aria-hidden="true"><use href="#calc"/></svg>Калькулятор</a>
+        </div>
+        <small>Демо в браузере · Версия для Android готовится к выпуску</small>
+      </div>
+      <figure class="scene">
+        <svg class="illustration" viewBox="0 0 560 570" aria-hidden="true">
+          <defs>
+            <pattern id="grid" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#abc7a2"/></pattern>
+          </defs>
+          <rect x="0" y="0" width="560" height="570" rx="46" fill="#e6efdc"/>
+          <rect x="0" y="0" width="560" height="570" rx="46" fill="url(#grid)" opacity=".65"/>
+          <circle cx="290" cy="268" r="216" fill="#d3f66f"/>
+          <path d="M0 192h49c62 0 41-84 94-84h76m184 300h82a37 37 0 1 0 0-74h-7a29 29 0 1 1 0-58h82" fill="none" stroke="#215949" stroke-width="2.6" stroke-dasharray="6 8" stroke-linecap="round"/>
+          <circle cx="143" cy="108" r="9" fill="#ecf1dc" stroke="#123f35" stroke-width="4"/>
+          <g transform="translate(463 56) rotate(9)">
+            <path d="M30 73C9 44 0 36 0 28a30 30 0 0 1 60 0q1 10-30 45" fill="#123f35"/>
+            <circle cx="30" cy="28" r="11" fill="#d3f66f"/>
+          </g>
+          <g transform="translate(400 483) rotate(-5)" fill="#123f35">
+            <path d="M0 0h3v34H0zM6 0h1v34H6zM10 0h5v34h-5zM18 0h2v34h-2zM24 0h4v34h-4zM30 0h1v34h-1zM34 0h7v34h-7zM44 0h2v34h-2zM50 0h3v34h-3zM57 0h7v34h-7zM67 0h1v34h-1zM70 0h2v34h-2zM76 0h5v34h-5zM85 0h2v34h-2zM90 0h4v34h-4zM99 0h1v34h-1zM104 0h5v34h-5z"/>
+            <text x="0" y="52" font-family="monospace" font-size="12" letter-spacing="3">75 128 104</text>
+          </g>
+        </svg>
+        <div class="phone"><img src="01_summary.png" width="1080" height="1920" alt="Сводка на Android. В примере четыре позиции открыты, две требуют проверки и пять закрыты."></div>
+        <svg class="parcel" viewBox="0 0 185 183" aria-hidden="true">
+          <g stroke="#123f35" stroke-width="3" stroke-linejoin="round">
+            <path d="M8 46 92 5l84 41-84 45Z" fill="#ffe1ae"/>
+            <path d="m8 46 84 45v87L8 132Z" fill="#f3bd76"/>
+            <path d="m92 91 84-45v86l-84 46Z" fill="#d89752"/>
+            <path d="m38 31 84 44v30l10-9 10-1V64L58 21Z" fill="#fff5df"/>
+            <path d="m19 84 49 26v39l-49-27z" fill="#fcf9eb" stroke-width="2"/>
+            <path d="m26 95 26 14m-26-6 34 19m-34-10 15 8" fill="none" stroke-width="2"/>
+            <circle cx="150" cy="140" r="31" fill="#d3f66f"/>
+            <path d="m137 140 9 9 17-19" fill="none" stroke-width="5" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </figure>
+    </section>
+
+    <section id="estimate" class="wrap calculator" aria-labelledby="estimateTitle">
+      <div class="intro">
+        <div class="overline"><svg aria-hidden="true"><use href="#calc"/></svg>Калькулятор</div>
+        <h2 id="estimateTitle">Сколько осталось<br>без покрытия?</h2>
+        <p>Проверьте один артикул из возврата. В примере на склад приняли один из двух термосов, начислили 800 ₽ и отменили 200 ₽.</p>
+        <small>Калькулятор работает в браузере. Введённые числа не сохраняются и не отправляются.</small>
+      </div>
+      <div class="sheet">
+        <div class="sheetHead"><h3>Один возврат</h3><button type="button" id="restore"><svg aria-hidden="true"><use href="#reset"/></svg>Вернуть пример</button></div>
+        <div class="fields">
+          <label>В возврате, шт.<input id="qty" value="2" autocomplete="off" inputmode="numeric" maxlength="24"></label>
+          <label>Принято, шт.<input id="received" value="1" autocomplete="off" inputmode="numeric" maxlength="24"></label>
+          <label class="full">Оценка за штуку, ₽<input id="price" value="1790" autocomplete="off" inputmode="decimal" maxlength="24"></label>
+          <label>Начислено, ₽<input id="credit" value="800" autocomplete="off" inputmode="decimal" maxlength="24"></label>
+          <label>Сторно, ₽<input id="reversal" value="200" autocomplete="off" inputmode="decimal" maxlength="24"></label>
+        </div>
+        <div class="result" aria-live="polite" aria-atomic="true">
+          <span id="status">Остаток без покрытия</span>
+          <output id="result" for="qty received price credit reversal"></output>
+          <small id="formula"></small>
+        </div>
+        <noscript>Чтобы пересчитать остаток, включите JavaScript.</noscript>
+      </div>
+    </section>
+
+    <section id="how" class="wrap steps" aria-labelledby="howTitle">
+      <div>
+        <div class="overline">Сверка в приложении</div>
+        <h2 id="howTitle">От трёх файлов<br>до причины расхождения</h2>
+        <div class="timeline">
+          <button type="button" data-shot="05_import.png" data-alt="Окно загрузки трёх CSV" aria-pressed="true" aria-controls="example">
+            <span>01</span><strong>Загрузите CSV</strong>
+            <span>Возьмите данные одного магазина за один период. Сопоставьте названия столбцов с полями образца.</span>
+          </button>
+          <button type="button" data-shot="03_review.png" data-alt="Отдельный список спорных позиций" aria-pressed="false" aria-controls="example">
+            <span>02</span><strong>Проверьте спорные позиции</strong>
+            <span>Номер возврата и артикул связывают записи. Например, если приняли больше штук, чем отправили обратно, позиция останется вне общей суммы.</span>
+          </button>
+          <button type="button" data-shot="02_partial.png" data-alt="Карточка термоса с начислением и сторно" aria-pressed="false" aria-controls="example">
+            <span>03</span><strong>Сверьте расчёт по строкам</strong>
+            <span>Откройте карточку товара. В ней видны даты, номера строк и движение денег. Для выгрузки в CSV можно отфильтровать список по статусу.</span>
+          </button>
+        </div>
+      </div>
+      <figure class="sample"><div class="phone"><img id="example" src="05_import.png" alt="Окно загрузки трёх CSV" width="1080" height="1920" loading="lazy"></div></figure>
+    </section>
+
+    <section id="faq" class="wrap questions" aria-labelledby="faqTitle">
+      <h2 id="faqTitle">Частые вопросы</h2>
+      <div>
+        <details open><summary>Как считается остаток?</summary>
+          <p>Из количества в возврате вычитаем принятое, умножаем разницу на вашу оценку за штуку, вычитаем начисления и прибавляем сторно. Если данные противоречат друг другу, позиция требует проверки. Итог служит ориентиром для внутренней сверки и не подтверждает задолженность площадки.</p>
+        </details>
+        <details><summary>Можно загрузить исходный Excel?</summary>
+          <p>Поддерживаются три CSV в UTF-8 или Windows-1251. Для каждого файла допустимо до 10 000 строк данных и 2 МБ. Прямой импорт исходных XLSX Ozon не подтверждён. Сохраните нужные листы в CSV и проверьте значения. Если событий нет, оставьте строку заголовков.</p>
+        </details>
+        <details><summary>Что произойдёт с дублями?</summary>
+          <p>Точный повтор с тем же ключом учитывается один раз. В приёмке и начислениях ключом служит номер операции в пределах файла. Противоречащие друг другу записи попадут в раздел «Проверить».</p>
+        </details>
+        <details><summary>Куда попадают мои файлы?</summary>
+          <p>Содержимое CSV обрабатывается на устройстве. После импорта сохраняется одна сверка без шифрования. Следующая загрузка заменит её после подтверждения. Очистить сведения можно в разделе «Данные». Храните исходные файлы отдельно.</p>
+        </details>
+        <details><summary>Нужен ли доступ к кабинету продавца?</summary>
+          <p>Нет. «Где товар?» — независимый инструмент «Лаборатории Борисова». Он не связан с маркетплейсом и не запрашивает логин или ключ API. Для знакомства достаточно встроенного примера.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="wrap demo">
+      <h2>Начните с примера</h2>
+      <a class="button" href="/pilot/returns.html">Попробовать демо <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <strong>Лаборатория Борисова</strong>
+    <a href="/privacy-apps.html">Конфиденциальность</a> <a href="mailto:anton.borisov.08@gmail.com">anton.borisov.08@gmail.com</a>
+    <a class="catalog" href="/pilot/">Каталог студии <svg aria-hidden="true"><use href="#out"/></svg></a>
+  </footer>
+</body>
+</html>

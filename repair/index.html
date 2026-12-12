@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#fcfbf7">
+  <title>Ремонт под контролем — смета и согласование допработ</title>
+  <meta name="description" content="Рассчитайте стоимость дополнительных работ и новую дату сдачи. Попробуйте журнал ремонта для мастера и заказчика в браузере.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="edit" viewBox="0 0 32 32"><path d="m22 4 6 6-16 16-8 2 2-8L22 4zm-4 4 6 6M6 20l6 6"/></symbol>
+    <symbol id="chat" viewBox="0 0 32 32"><path d="M6 4h20q3 0 3 3v14q0 3-3 3H14l-8 5v-5q-3 0-3-3V7q0-3 3-3Z M9 11h14M9 17h8"/></symbol>
+    <symbol id="done" viewBox="0 0 32 32"><path d="M28 15v11q0 2-2 2H6q-2 0-2-2V6q0-2 2-2h15M10 14l6 6L29 5"/></symbol>
+  </svg>
+  <header id="top">
+    <div class="wrap bar">
+      <a href="#top" class="brand"><img src="mark.svg" width="38" height="38" alt="">Ремонт под контролем</a>
+      <nav aria-label="Разделы сайта">
+        <a href="#steps">Как работает</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <a href="/pilot/" class="catalog">Каталог<svg aria-hidden="true"><use href="#external"/></svg></a>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="headline">
+          <p class="label">Для мастера и заказчика</p>
+          <h1>Сначала смета.<br><span>Потом работы.</span></h1>
+          <p class="lead">Согласуйте стоимость дополнительных работ и новую дату сдачи. В бюджет ремонта войдут только одобренные изменения.</p>
+          <div class="links">
+            <a class="button" href="/pilot/repair.html">Попробовать демо<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="link" href="#calculator">Рассчитать доплату<svg aria-hidden="true"><use href="#down"/></svg></a>
+          </div>
+          <p class="caption">Демо открывается в браузере. Версия для Android готовится к выпуску.</p>
+        </div>
+        <figure class="preview" aria-label="Экраны приложения">
+          <div class="device">
+            <img id="screen" src="budget.png" width="1080" height="1920" alt="В текущей смете 876 800 ₽. На согласовании ещё 18 500 ₽.">
+          </div>
+          <figcaption class="controls">
+            <button type="button" aria-label="Предыдущий экран" id="prev"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <span id="screen-name" aria-live="polite">1 / 3 · Бюджет объекта</span>
+            <button type="button" aria-label="Следующий экран" id="next"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="steps" class="wrap section">
+      <p class="label">Как работает журнал</p>
+      <h2>От заявки до решения</h2>
+      <ol class="steps">
+        <li>
+          <div class="step"><svg aria-hidden="true"><use href="#edit"/></svg><span>01</span></div>
+          <h3>Опишите работу</h3>
+          <p>Укажите цену работы и материалов отдельно. Добавьте фото, пояснение и количество дней, на которое сдвинется сдача.</p>
+        </li>
+        <li>
+          <div class="step"><svg aria-hidden="true"><use href="#chat"/></svg><span>02</span></div>
+          <h3>Покажите расчёт</h3>
+          <p>Откройте заявку на своём телефоне или отправьте заказчику карточку либо текст. Он увидит сумму и срок до и после изменения.</p>
+        </li>
+        <li>
+          <div class="step"><svg aria-hidden="true"><use href="#done"/></svg><span>03</span></div>
+          <h3>Запишите решение</h3>
+          <p>Подтвердите выбор на месте или введите код из ответа заказчика. При согласовании журнал пересчитает бюджет и срок. При отказе они останутся прежними.</p>
+        </li>
+      </ol>
+    </section>
+    <section id="calculator" class="calc section">
+      <div class="wrap">
+        <p class="label">Калькулятор допработ</p>
+        <h2>Как изменится смета?</h2>
+        <p class="intro">Подставьте свои суммы и срок. Расчёт обновится сразу, данные останутся только на открытой странице.</p>
+        <div class="calculator">
+          <form id="costs" autocomplete="off" novalidate>
+            <div class="fields">
+              <label>Текущая смета, ₽<input name="base" inputmode="decimal" value="876 800" required maxlength="16"></label>
+              <label>Плановая дата сдачи<input name="date" type="date" min="1900-01-01" max="2999-12-31" required></label>
+              <label>Работа, ₽<input name="labor" inputmode="decimal" value="12 000" required maxlength="16"></label>
+              <label>Материалы, ₽<input name="parts" inputmode="decimal" value="6 500" required maxlength="16"></label>
+              <label>Изменение срока, дней<input name="days" type="text" inputmode="text" value="2" maxlength="6" required aria-describedby="hint"></label>
+              <p id="hint">Для сокращения срока укажите минус, например −2. Без изменений введите 0.</p>
+            </div>
+            <button class="reset" type="reset">Вернуть пример</button>
+          </form>
+          <div class="results" role="status" aria-live="polite" aria-atomic="true">
+            <h3>Если согласовать</h3>
+            <p class="warning" id="warning" hidden></p>
+            <div id="answer">
+              <p class="amount" id="total"></p>
+              <p>Новый бюджет ремонта</p>
+              <dl>
+                <div><dt>Доплата</dt><dd id="plus"></dd></div>
+                <div><dt>Изменение сметы</dt><dd id="ratio"></dd></div>
+                <div><dt>Дата сдачи</dt><dd id="finish"></dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <noscript>Для расчёта включите JavaScript в браузере.</noscript>
+      </div>
+    </section>
+    <section id="faq" class="wrap section faq">
+      <div><p class="label">Вопросы и ответы</p><h2>Перед началом</h2></div>
+      <div class="questions">
+        <details open>
+          <summary>Нужно ли заказчику ставить приложение?</summary>
+          <p>Нет. Можно показать расчёт на устройстве мастера. Для согласования на расстоянии заказчик открывает HTML-карточку в браузере и присылает код. Если мессенджер блокирует файл, отправьте текст без фото.</p>
+        </details>
+        <details>
+          <summary>Что проверяет код ответа?</summary>
+          <p>Код связан с конкретной заявкой и версией сметы. После правок или принятия других работ отправьте обновлённую карточку. Код не подтверждает личность и не является электронной подписью.</p>
+        </details>
+        <details>
+          <summary>Можно ли вести несколько объектов?</summary>
+          <p>Да. У каждого объекта свои сумма по договору, дата сдачи и список заявок. Смету по выбранному объекту можно скачать для чтения и печати.</p>
+        </details>
+        <details>
+          <summary>Сохранятся ли мои расчёты?</summary>
+          <p>Калькулятор и браузерное демо предназначены для знакомства. После перезагрузки изменения исчезнут. В Android-версии журнал хранится на устройстве. Для переноса предусмотрена копия JSON с фото и решениями. Она не зашифрована, храните её в безопасном месте.</p>
+        </details>
+        <details>
+          <summary>Как попробовать журнал?</summary>
+          <p>Откройте демо и выберите «Гидроизоляция санузла». Нажмите «Показать заказчику на экране» и сравните бюджеты. После согласования итог составит 895 300 ₽.</p>
+        </details>
+      </div>
+    </section>
+    <div class="wrap cta">
+      <h2>Проверьте смету на примере</h2>
+      <a class="button" href="/pilot/repair.html">Попробовать демо<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap bar">
+      <a href="/pilot/" class="brand"><img src="mark.svg" width="32" height="32" alt="">Лаборатория Борисова</a>
+      <a href="/privacy-apps.html">Конфиденциальность</a> <a href="mailto:anton.borisov.08@gmail.com">anton.borisov.08@gmail.com</a>
+      <a href="/pilot/" class="catalog">Каталог приложений<svg aria-hidden="true"><use href="#external"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>
