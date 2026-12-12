@@ -1,0 +1,1084 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5f6f2">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6ipSg9YcIro6aavZtGRJXMhMUZ3wSuwUvrZDgzVQw+w='; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+  <title>Мои квартиры</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNyIgZmlsbD0iIzBENTA0OSIvPgogPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTExIDUyVjIwTDM0IDEwVjUyWiIvPgogPHBhdGggc3Ryb2tlPSIjMEQ1MDQ5IiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0xOSAyNVY0MU0yNiAyMlY0MSIvPgogPHBhdGggZmlsbD0iIzk0RTBDMCIgZD0iTTM4IDUyVjI5TDUzIDM0VjUyWiIvPgogPGNpcmNsZSBmaWxsPSIjRkZCNzZEIiBjeD0iNDYiIGN5PSIxOCIgcj0iNiIvPgo8L3N2Zz4K">
+  <style>:root {
+  color-scheme:light;
+  --bg:#f5f6f2;
+  --paper:#fff;
+  --ink:#192e2a;
+  --muted:#60726c;
+  --teal:#0d5049;
+  --accent:#086655;
+  --line:#dfe6e0;
+  --mint:#e0f3e9;
+  --amber:#96460b;
+  --side:16px;
+  font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  font-variant-numeric:tabular-nums;
+  -webkit-tap-highlight-color:transparent;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body,h1,h2,h3,p,pre,fieldset {margin:0}
+body {padding:env(safe-area-inset-top) 0 calc(106px + env(safe-area-inset-bottom))}
+body:has(dialog[open]) {overflow:hidden}
+button,input,select {font:inherit;color:inherit}
+button {border:0;padding:0;cursor:pointer;background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;font-weight:600;transition:background .16s,box-shadow .16s,transform .12s}
+button:active {transform:scale(.982)}
+button:disabled {opacity:.4;cursor:default}
+button:focus-visible {outline:3px solid #d89347;outline-offset:2px}
+img,svg {display:block;flex-shrink:0}
+h1,h2,h3 {line-height:1.24;letter-spacing:-.025em;font-weight:680;overflow-wrap:anywhere}
+h1 {font-size:23px}
+h2 {font-size:21px}
+h3 {font-size:17px}
+p {color:var(--muted);margin:10px 0 15px}
+p:last-child {margin-bottom:0}
+p b {color:var(--ink)}
+.hint {font-size:13px;line-height:1.48;margin:10px 1px}
+header {border-bottom:1px solid var(--line);background:var(--paper)}
+.bar,main {max-width:1072px;padding:0 var(--side);margin:auto}
+.bar,.line,.buttons,.row,.actions {display:flex;align-items:center;gap:10px;justify-content:space-between}
+.bar {min-height:66px}
+.brand {gap:10px;font-size:19px;font-weight:700;letter-spacing:-.04em}
+.mode {border-radius:24px;padding:0 12px;min-height:36px;font-size:13px;color:var(--accent);background:var(--mint);gap:4px}
+.mode.demo {color:#82410d;background:#ffecd4}
+nav {position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;background:var(--paper);border-top:1px solid var(--line);padding:7px 5px calc(7px + env(safe-area-inset-bottom))}
+.tab {flex:1;flex-direction:column;gap:4px;color:var(--muted);font-size:11.5px;min-height:51px;border-radius:13px}
+.tab.active {color:var(--accent);background:#e8f4ed}
+main {padding-top:16px}
+main.detail,main.deposits,main.log,main.data {max-width:690px}
+main>.line {margin:20px 0 12px}
+main>.line:first-child {margin-top:0}
+main>.line.period {margin-bottom:14px}
+.period .buttons {gap:6px}
+.round {width:42px;height:42px;min-height:42px;flex-shrink:0;border:1px solid var(--line);background:var(--paper);border-radius:14px}
+.month {font-weight:680;letter-spacing:-.035em;font-size:24px}
+.month svg {color:var(--muted)}
+.hero {isolation:isolate;position:relative;overflow:hidden;border-radius:22px;background:var(--teal);color:white;box-shadow:0 4px 10px #0e493b0c}
+.hero img {z-index:-1;position:absolute;right:-5%;width:58%;bottom:82px;pointer-events:none}
+.heroText {padding:21px 20px 18px;font-size:14px;color:#dceee7}
+.hero strong {display:block;font-size:34px;letter-spacing:-.04em;line-height:1.25;color:#fff;margin-top:3px;width:62%;overflow-wrap:anywhere}
+.hero .meter {margin:14px 0 5px;width:49%;max-width:250px;height:5px;border-radius:6px;background:#ffffff30;overflow:hidden}
+.hero .meter div {background:#94e0c0;height:100%;border-radius:inherit}
+.hero small {font-size:13px;color:#c5e0d7}
+.hero .round {position:absolute;top:3px;right:3px;color:#d5e7db;background:transparent;border:0}
+.hero .round svg {width:18px}
+.metrics {display:grid;grid-template-columns:1.08fr 1fr 1fr;align-items:start;gap:8px;min-height:82px;padding:17px 17px;background:#0b453f;border-top:1px solid #ffffff20}
+.metrics div {display:flex;flex-direction:column;gap:4px;min-width:0}
+.metrics small {font-size:clamp(11px,3.1vw,13px)}
+.metrics b {font-size:clamp(15px,4.1vw,19px);font-weight:650;letter-spacing:-.025em;overflow-wrap:anywhere}
+.warm {color:#ffc991}
+.count {color:var(--muted);font-weight:500;font-size:.81em;margin-left:3px}
+.link {color:var(--accent);font-size:14px;min-height:42px;gap:4px}
+.start {margin:8px auto;display:flex}
+.cards {display:grid;grid-template-columns:1fr;gap:11px}
+.panel {background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 2px 3px #18342a04}
+.panel+.panel,.panel+.cards,select+.panel {margin-top:12px}
+button.panel {display:block;width:100%;text-align:left;font-weight:400}
+.card.panel {margin:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:14px;padding:15px}
+.mark {width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex-shrink:0;background:#dff2e9;color:#19745f}
+.mark.m1 {color:#5e5c95;background:#ebeafb}
+.mark.m2 {color:#995a24;background:#fbebd9}
+.mark.m3 {color:#346893;background:#e1eff8}
+.address {flex:1;min-width:0;overflow-wrap:anywhere}
+.address>span {display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.badge {font-size:12px;font-weight:600;letter-spacing:-.015em;border-radius:9px;padding:5px 8px;flex-shrink:0}
+.part {background:#fff0d9;color:#8f4c10}
+.paid {background:#e3f6eb;color:#16634a}
+.none {background:#f0f2f1;color:#58665f}
+.unpaid {background:#ffe9e2;color:#963c22}
+.card .foot {display:flex;justify-content:space-between;gap:14px;border-top:1px solid #edf0ec;padding-top:12px;margin-top:auto}
+.card .row {display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px;color:var(--muted);font-size:12px}
+.card .row:last-child {justify-content:flex-end}
+.card .row b {font-size:14px}
+.card .debtor b {color:var(--amber)}
+.newcalc {color:var(--accent);font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px}
+.row {color:var(--muted);font-size:14px;align-items:baseline}
+.row b {color:var(--ink);font-weight:600;text-align:right;overflow-wrap:anywhere}
+.row span {min-width:0}
+.row.bold {font-weight:600;color:var(--ink);font-size:16px}
+.row.bold span {display:flex;align-items:center;gap:6px}
+.row.bold svg {color:var(--accent)}
+.panel>.row:not(:first-child),.charge>.row:not(:first-child) {margin-top:10px}
+.back {min-height:29px}
+.back+.line {margin-top:14px}
+.depositRow {width:100%;margin-top:3px;padding:12px 14px;min-height:48px;gap:10px;border-radius:14px;color:var(--accent);background:#e2f1e9}
+.depositRow span {flex-shrink:0}
+.depositRow b {margin-left:auto;text-align:right;overflow-wrap:anywhere}
+.depositRow+.period {margin-top:16px}
+.depositSummary {margin-top:18px}
+.depositSummary .balance,.depositEntry .positive {color:var(--accent)}
+.secondary:disabled {background:#e5e9e7;color:#627871;opacity:1}
+.depositEntry {overflow-wrap:anywhere}
+.depositEntry .line>b {font-size:17px;text-align:right}
+.depositEntry .line+.line {margin-top:7px}
+.depositEntry details {margin-top:12px;border-top:1px solid var(--line);font-size:14px}
+.depositEntry summary {cursor:pointer;padding:12px 0 2px;color:var(--accent);font-weight:550}
+.depositEntry .version {padding:8px 0;color:var(--muted)}
+.depositEntry.voided {background:transparent;box-shadow:none;color:var(--muted)}
+.depositEntry.voided .line>b {text-decoration:line-through;color:inherit}
+.depositEntry .cancelled {color:var(--amber)}
+.balance {display:block;font-size:30px;letter-spacing:-.04em;margin:4px 0 12px;overflow-wrap:anywhere}
+.charge {margin-top:15px;border-top:1px solid var(--line);padding-top:15px}
+.actions {margin-top:18px}
+.actions button {flex:1;padding:0 8px}
+.primary,.secondary {font-size:15px;background:var(--accent);color:white;padding:10px 18px;border-radius:13px;min-height:47px;font-weight:600}
+.secondary {color:var(--accent);background:#e4f2ea}
+.wide {width:100%}
+.wide+.wide {margin-top:10px}
+.danger {color:#a03928}
+.destructive {background:#a03928}
+.empty {text-align:center;padding:32px 22px}
+.empty>svg {margin:0 auto 15px;color:var(--accent)}
+.empty p {max-width:420px;margin:12px auto 20px}
+button.payment {display:flex;align-items:center;gap:12px;justify-content:space-between}
+button.payment svg {color:var(--accent)}
+.data .secondary+.link {margin-left:10px}
+.log .entry .row {flex-wrap:wrap}
+dialog {color:var(--ink);inset:auto 0 0;width:100%;max-width:540px;max-height:92vh;max-height:92dvh;border:0;border-radius:23px 23px 0 0;padding:0;margin:0 auto;overscroll-behavior:contain}
+dialog::backdrop {background:#081f1c70}
+.modalHead,.formFoot {position:sticky;z-index:1;background:white}
+.modalHead {top:0;padding:14px 18px 11px;border-bottom:1px solid var(--line)}
+.modalHead .round {background:#f2f5f2;border:none}
+.content {padding:18px}
+.content>p:first-child {margin-top:0}
+.formFoot {bottom:0;padding:10px 18px calc(14px + env(safe-area-inset-bottom))}
+.formFoot:has(.wide) {border-top:1px solid var(--line)}
+#error:not(:empty) {font-size:14px;color:var(--amber);margin:0 0 9px}
+label,legend {font-size:14px;font-weight:550;display:block}
+label+label,.pair+label {margin-top:14px}
+fieldset {border:0;border-top:1px solid var(--line);margin-top:24px;min-width:0;padding:14px 0 0}
+legend {font-size:17px;font-weight:650;padding:0 12px 0 0}
+legend svg {display:inline-block;vertical-align:-3px;margin-right:6px;color:var(--accent)}
+input,select {width:100%;display:block;min-width:0;max-width:100%;font-size:16px;font-weight:400;padding:10px 12px;height:47px;border:1px solid #c9d4ce;background:#fcfdfc;border-radius:12px;margin-top:5px}
+input:focus,select:focus {outline:2px solid #26806b;outline-offset:1px}
+.pair {display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pair>label {margin:0}
+#preview {background:var(--bg);margin-top:18px}
+pre {font:inherit;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+#toast {pointer-events:none;position:fixed;left:50%;bottom:calc(85px + env(safe-area-inset-bottom));transform:translate(-50%,10px);width:max-content;max-width:92%;background:#173830;color:white;border-radius:14px;padding:13px 20px;opacity:0;transition:.17s ease;z-index:9}
+#toast.shown {opacity:1;transform:translate(-50%,0)}
+@media (max-width:400px) {
+  :root {--side:13px}
+  .card.panel {padding:14px;gap:11px}
+  .card .line {gap:8px}
+  .card .row {flex-direction:column;gap:1px;align-items:flex-start}
+  .card .row:last-child {align-items:flex-end}
+  .card h3 {font-size:16px}
+  .brand {font-size:18px;gap:7px}
+  .mode {padding:0 9px}
+  .badge {font-size:11px}
+}
+@media (min-width:550px) {
+  .hero img {width:275px;right:0}
+  .heroText {padding:28px}
+  .hero strong {font-size:40px}
+  .metrics {padding:17px 28px}
+  dialog {inset:0;margin:auto;border-radius:22px;max-height:90vh}
+}
+@media (min-width:760px) {
+  :root {--side:24px}
+  body {padding-bottom:44px}
+  .bar {height:80px}
+  nav {position:static;background:none;border:0;gap:3px;padding:0}
+  .tab {flex-direction:row;gap:7px;min-height:42px;padding:0 12px;font-size:14px;border-radius:12px}
+  .brand {font-size:21px}
+  .brand img {width:38px;height:38px}
+  main {padding-top:27px}
+  main>.line {margin:29px 0 14px}
+  main>.line.period {margin-bottom:19px}
+  .month {font-size:29px}
+  .hero img {bottom:0;width:42%;max-width:390px}
+  .heroText {padding:29px 32px 16px}
+  .heroText .meter {width:42%;max-width:300px}
+  .heroText,.hero small {font-size:15px}
+  .hero strong {font-size:46px}
+  .metrics {width:60%;gap:16px;padding:12px 0 0;margin:0 32px 18px;min-height:0;background:none}
+  .metrics b {font-size:21px}
+  .hero .round {top:7px;right:7px}
+  .cards {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .card.panel {padding:18px;gap:20px}
+  .card .row {flex-direction:column;align-items:flex-start;gap:2px;font-size:13px}
+  .card .row:last-child {align-items:flex-end}
+  .card .row b {font-size:17px}
+  .card .foot {min-height:64px}
+  .newcalc {font-size:15px}
+  .panel {padding:22px}
+  .hint {font-size:14px}
+  .home>.hint {margin-top:16px}
+  .start {margin:26px auto}
+}
+@media (min-width:1000px) {
+  .cards {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tab {padding:0 17px}
+  .heroText {padding-top:33px}
+  .metrics {margin-bottom:26px}
+}
+@media (hover:hover) {
+  button.panel:hover,.round:hover {border-color:#a8c6b7;box-shadow:0 4px 13px #1227210c}
+  .primary:hover {background:#094b40}
+  .secondary:hover,.tab:hover {background:#dcefe5}
+  .link:hover {text-decoration:underline}
+  .destructive:hover {background:#852f23}
+}
+</style>
+  
+  
+</head>
+<body><div id="tryout" style="--trial:#0d5049">
+  <style>
+  #tryout{background:#e8f1eb;color:#172f35;padding:15px;font:15px/1.45 "Segoe UI",sans-serif}
+  #tryout [hidden]{display:none!important}
+  #tryout .wrapt{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;max-width:1070px;margin:auto}
+  #tryout .question{flex:1 1 270px;max-width:680px}
+  #tryout button,#tryout .email{border:0;border-radius:10px;font:600 15px "Segoe UI",sans-serif;padding:12px 16px;min-height:44px;background:var(--trial);color:white;cursor:pointer}
+  #tryout .email{display:block;text-align:center;text-decoration:none;margin:12px 0}
+  #tryout .after .copy{background:#e8f1eb;color:var(--trial)}
+  #tryout .after p{font-size:14px;line-height:1.45;color:#354954;overflow-wrap:anywhere}
+  #tryout dialog{position:fixed;inset:0;height:fit-content;width:min(430px,94vw);max-height:88dvh;overflow:auto;background:white;color:#142e40;padding:22px;border:0;border-radius:18px;margin:auto}
+  #tryout label,#tryout .leave{display:block;margin:14px 0}
+  #tryout input:not([type=checkbox]),#tryout textarea,#tryout select{margin-top:8px;display:block;padding:11px;width:100%;font:16px "Segoe UI",sans-serif;border:1px solid #879da0;border-radius:9px;color:#142e40;background:white}
+  #tryout input[type=checkbox]{display:inline-block;width:19px;height:19px;vertical-align:middle}
+  #tryout .leave{background:#edf1f0;color:#142e40;margin-bottom:0}
+  #tryout .error{color:#ab3028}
+  </style>
+  <div class="wrapt"><div class="question"><b>Проверка на примере · 3 минуты</b><br>Используйте только учебные данные. После обновления страницы изменения исчезнут.</div>
+  <button class="begin intro">Получить задание</button><button class="finish" hidden>Дать ответ</button></div>
+  <dialog aria-label="Результат проверки"><form><strong>Откройте квартиру «Лесная, 14». Внесите ещё 10 000 ₽ и откройте отчёт жильцу. Сколько ему осталось заплатить?</strong><label>Ваш ответ, ₽<input name="answer" inputmode="decimal" autocomplete="off"></label>
+  <label><input type="checkbox" name="gaveup"> Не удалось выполнить</label>
+  <div class="error" role="alert"></div><button type="submit">Дальше</button></form>
+  <div class="after" hidden><b>Пробная цена — 199 ₽ в месяц за три квартиры.</b>
+  <label>Какой следующий шаг вам подходит?<select><option>Пока не решил</option><option>Хочу обсудить платный пилот</option><option>Попробую бесплатно</option><option>Останусь при своём способе</option></select></label>
+  <label>Как часто вы решаете такую задачу?<select class="frequency"><option>Не указано</option><option>Каждую неделю</option><option>Каждый месяц</option><option>Реже</option><option>Только знакомлюсь</option></select></label>
+  <label>Текст письма<textarea rows="4" readonly></textarea></label>
+  <p>Откроется черновик для «Лаборатории Борисова» (anton.borisov.08@gmail.com). Только после отправки в почтовом приложении мы увидим ваш адрес и текст. Вложения не добавляются. Обратная связь добровольная, оплаты нет.</p>
+  <a class="email">Открыть письмо с отзывом</a>
+  <button type="button" class="copy">Скопировать текст</button></div>
+  <button type="button" class="leave">Закрыть</button></dialog></div>
+  <header><div class="bar">
+    <button class="brand" data-do="home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNyIgZmlsbD0iIzBENTA0OSIvPgogPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTExIDUyVjIwTDM0IDEwVjUyWiIvPgogPHBhdGggc3Ryb2tlPSIjMEQ1MDQ5IiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0xOSAyNVY0MU0yNiAyMlY0MSIvPgogPHBhdGggZmlsbD0iIzk0RTBDMCIgZD0iTTM4IDUyVjI5TDUzIDM0VjUyWiIvPgogPGNpcmNsZSBmaWxsPSIjRkZCNzZEIiBjeD0iNDYiIGN5PSIxOCIgcj0iNiIvPgo8L3N2Zz4K" alt="" width="34" height="34">Мои квартиры</button>
+    <nav id="nav" aria-label="Разделы"></nav>
+    <button id="mode" data-do="mode" class="mode"></button>
+  </div></header>
+  <main id="main"></main>
+  <dialog id="sheet" aria-labelledby="modalTitle"></dialog>
+  <div id="toast" role="status"></div>
+  <input type="file" id="import" accept=".json,application/json" hidden>
+<script>(function(localStorage){
+(function (root) {
+  'use strict';
+  const fail = message => { throw new Error(message); };
+  function whole(n, max = 99999999999) {
+    if (!Number.isSafeInteger(n) || n < 0 || n > max) fail('Проверьте диапазон значений.');
+    return n;
+  }
+  // Currency is stored in kopecks, readings in thousandths. No float parsing.
+  function decimal(raw, digits = 2, max) {
+    const s = String(raw).trim().replace(/[\s\u00a0]/g, '').replace(',', '.');
+    const m = s.match(/^(\d+)(?:\.(\d+))?$/);
+    if (!m || (m[2] || '').length > digits) fail(digits
+      ? 'Введите неотрицательное число до ' + digits + ' знаков после запятой.'
+      : 'Введите целое число.');
+    return whole(Number(m[1] + (m[2] || '').padEnd(digits, '0')), max);
+  }
+  function exact(n, digits = 2) {
+    const fraction = String(n % (10 ** digits)).padStart(digits, '0').replace(/0+$/, '');
+    return Math.floor(n / (10 ** digits)) + (fraction ? ',' + fraction : '');
+  }
+  function mulRound(a, b, d) {
+    const p = a * b;
+    if (!Number.isSafeInteger(p) || p > Number.MAX_SAFE_INTEGER - d / 2)
+      fail('Слишком большое произведение. Проверьте показания и тариф.');
+    return Math.floor((p + d / 2) / d);
+  }
+  function meterAmount(m) {
+    if (m.start == null && m.end == null) return 0;
+    whole(m.start);
+    whole(m.end);
+    if (m.end < m.start) fail('Конечное показание меньше начального.');
+    if (m.start !== m.end && !m.rate) fail('Укажите тариф для расчёта расхода.');
+    return whole(mulRound(m.end - m.start, whole(m.rate, 99999999), 1000));
+  }
+  function split(amount, share) {
+    const tenant = mulRound(whole(amount), whole(share, 100), 100);
+    return { amount, tenant, owner: amount - tenant };
+  }
+  function calculate(r) {
+    const water = split(meterAmount(r.water), r.water.share);
+    const power = split(meterAmount(r.power), r.power.share);
+    const fixed = split(r.fixed.amount, r.fixed.share);
+    const charges = water.tenant + power.tenant + fixed.tenant;
+    const expense = water.amount + power.amount + fixed.amount;
+    const due = whole(r.rent) + charges;
+    const paid = r.payments.reduce((sum, p) => sum + whole(p.amount, 399999999996), 0);
+    if (paid > due) fail('Уже внесено больше суммы к оплате. Сначала исправьте платежи.');
+    return { water, power, fixed, charges, expense, owner: expense - charges,
+      due, paid, debt: due - paid, income: paid - expense };
+  }
+  function totals(records) {
+    const result = { due: 0, paid: 0, expense: 0, debt: 0, income: 0, owner: 0, charges: 0 };
+    for (const r of records) {
+      if (!r) continue;
+      const t = calculate(r);
+      for (const k in result) {
+        result[k] += t[k];
+        if (!Number.isSafeInteger(result[k])) fail('Превышен лимит суммы.');
+      }
+    }
+    return result;
+  }
+  function monthValid(key) {
+    return /^(19|20|21)\d\d-(0[1-9]|1[0-2])$/.test(key);
+  }
+  const pad = x => String(x).padStart(2, '0');
+  function iso(date = new Date()) {
+    return date.getFullYear() + '-' + pad(date.getMonth()+1) + '-' + pad(date.getDate());
+  }
+  function shift(key, by) {
+    const [y, m] = key.split('-').map(Number);
+    return iso(new Date(y, m - 1 + by, 1)).slice(0, 7);
+  }
+  function dateValid(day) {
+    return /^\d{4}-\d\d-\d\d$/.test(day) && monthValid(day.slice(0,7))
+      && iso(new Date(day + 'T12:00:00')) === day;
+  }
+  function draft(flat, key) {
+    const prior = Object.keys(flat.months).filter(k => k < key).sort().pop();
+    const prev = flat.months[prior];
+    const meter = kind => ({
+      start: prior === shift(key, -1) ? prev[kind].end : null,
+      end: null, rate: prev ? prev[kind].rate : 0, share: prev ? prev[kind].share : 100
+    });
+    return { rent: flat.rent, tenant: flat.tenant, water: meter('water'), power: meter('power'),
+      fixed: prev ? { ...prev.fixed } : { amount: 0, share: 0 }, payments: [] };
+  }
+  function checkText(s, length, required = false) {
+    if (typeof s !== 'string' || s.length > length || (required && !s.trim()))
+      fail('Проверьте текстовое поле.');
+    return s;
+  }
+  function checkId(id, ids) {
+    if (typeof id !== 'string' || !/^[a-zA-Z0-9_-]{1,60}$/.test(id) || ids.has(id))
+      fail('Неверный или повторяющийся идентификатор.');
+    ids.add(id);
+    return id;
+  }
+  function checkedMeter(m) {
+    const clean = { start: m.start === null ? null : whole(m.start),
+      end: m.end === null ? null : whole(m.end), rate: whole(m.rate, 99999999), share: whole(m.share, 100) };
+    meterAmount(clean);
+    return clean;
+  }
+  function depositFields(entry) {
+    if (!dateValid(entry.date) || !entry.amount) fail('Проверьте дату и сумму залога.');
+    return { date:entry.date, amount:whole(entry.amount), note:checkText(entry.note,100) };
+  }
+  function checkedDeposit(entry, ids) {
+    if (!['in','out'].includes(entry.kind) || !Array.isArray(entry.changes)
+        || (entry.voidedAt !== null && !dateValid(entry.voidedAt))) fail('Неверная запись о залоге.');
+    const changes = entry.changes.map(old => {
+      if (!dateValid(old.changedAt)) fail('Проверьте дату исправления залога.');
+      return {...depositFields(old),changedAt:old.changedAt};
+    });
+    return {id:checkId(entry.id,ids),kind:entry.kind,...depositFields(entry),changes,voidedAt:entry.voidedAt};
+  }
+  function depositSummary(entries) {
+    let received=0, returned=0;
+    // At daily precision, apply receipts before refunds on the same day.
+    const ordered=entries.filter(e=>!e.voidedAt).sort((a,b)=>
+      a.date.localeCompare(b.date) || a.kind.localeCompare(b.kind));
+    for (const e of ordered) {
+      if (e.kind==='in') received+=e.amount;
+      else returned+=e.amount;
+      if (returned>received) fail('Возврат превышает остаток залога на '+e.date.split('-').reverse().join('.')+'. Проверьте сумму и дату.');
+      if (!Number.isSafeInteger(received)) fail('Превышен лимит суммы залогов.');
+    }
+    return {received,returned,balance:received-returned};
+  }
+  function changeDeposit(entries, action, id, fields={}, day=iso()) {
+    const next=entries.slice();
+    const pos=next.findIndex(e=>e.id===id);
+    if (action==='in' || action==='out') {
+      if (pos>=0) fail('Такая операция уже есть.');
+      next.push({id,kind:action,...depositFields(fields),changes:[],voidedAt:null});
+    } else {
+      const old=next[pos];
+      if (!old || old.voidedAt) fail('Эту операцию нельзя изменить.');
+      if (action==='void') next[pos]={...old,voidedAt:day};
+      else if (action==='edit') {
+        const updated=depositFields(fields);
+        if (old.amount===updated.amount && old.date===updated.date && old.note===updated.note) return entries;
+        const prior={...depositFields(old),changedAt:day};
+        next[pos]={...old,...updated,changes:old.changes.concat(prior)};
+      } else fail('Неизвестная операция с залогом.');
+    }
+    if (!dateValid(day) || (action!=='void' && fields.date>day)) fail('Проверьте дату операции с залогом.');
+    depositSummary(next);
+    return next;
+  }
+  function canDeleteFlat(f) { return !Object.keys(f.months).length && !f.deposits.length; }
+  function validate(book) {
+    if (!book || ![1,2].includes(book.version) || !Array.isArray(book.flats)) fail('Ожидается резервная копия приложения «Мои квартиры».');
+    const ids = new Set();
+    const flats = book.flats.map(f => {
+      const months = {};
+      if (!f.months || Array.isArray(f.months) || typeof f.months !== 'object') fail('Нет журнала месяцев.');
+      for (const [k,r] of Object.entries(f.months)) {
+        if (!monthValid(k) || !Array.isArray(r.payments)) fail('Неверный формат расчётного месяца.');
+        months[k] = {
+          tenant: checkText(r.tenant, 60), rent: whole(r.rent),
+          water: checkedMeter(r.water), power: checkedMeter(r.power),
+          fixed: {amount: whole(r.fixed.amount), share: whole(r.fixed.share, 100)},
+          payments: r.payments.map(p => {
+            if (!dateValid(p.date) || !p.amount) fail('Проверьте дату и сумму платежа.');
+            return { id: checkId(p.id, ids), date: p.date, amount: whole(p.amount, 399999999996),
+              note: checkText(p.note, 100) };
+          })
+        };
+      }
+      const stored=book.version===1 && f.deposits===undefined ? [] : f.deposits;
+      if (!Array.isArray(stored)) fail('Нет журнала залогов.');
+      const deposits=stored.map(e=>checkedDeposit(e,ids));
+      depositSummary(deposits);
+      return {id: checkId(f.id, ids), name: checkText(f.name, 70, true),
+        tenant: checkText(f.tenant, 60), rent: whole(f.rent), months, deposits};
+    });
+    totals(flats.flatMap(f => Object.values(f.months)));
+    return { version: 2, flats };
+  }
+  function demo(key) {
+    const flats = [
+      {id:'a', name:'Лесная, 14', tenant:'Анна Орлова', rent:4200000, months:{}},
+      {id:'b', name:'Садовая, 7', tenant:'Илья Соколов', rent:3650000, months:{}},
+      {id:'c', name:'Набережная, 32', tenant:'Мария Левина', rent:5100000, months:{}}
+    ];
+    flats.forEach((f,i) => {
+      f.deposits=i===1 ? [{id:'deposit-b',kind:'in',date:shift(key,-2)+'-01',
+        amount:f.rent,note:'При заселении',changes:[],voidedAt:null}] : [];
+      for (let t = -2; t <= 0; t++) {
+        if (i===2 && !t) continue;
+        const k = shift(key, t);
+        const w = 240 + i * 87 + t * 7;
+        const e = 13000 + i * 2169 + t * 153;
+        const r = f.months[k] = {
+          rent: f.rent, tenant: f.tenant,
+          water: { start:w*1000, end:(w+7)*1000, rate:6500, share:100 },
+          power: { start:e*1000, end:(e+153)*1000, rate:600, share:100 },
+          fixed: {amount: (3200+i*250)*100, share:i===0 ? 50 : 0}, payments:[]
+        };
+        r.payments.push({id:f.id+k, amount:i===0 && t===0 ? 3000000 : calculate(r).due,
+          date:k+'-01', note:'Перевод'});
+      }
+    });
+    return {version:2, flats};
+  }
+  function csvCell(s) {
+    // Keep imported labels on a single line and prevent formula evaluation in spreadsheets.
+    const text = s.replace(/[\u0000-\u001f\u007f\u2028\u2029]/g, ' ').trim();
+    const unsafe = /^[\s\u200b-\u200f\u2060]*[=+@\-＝＋＠－]/.test(text);
+    return '"' + (unsafe ? "'" : '') + text.replace(/"/g, '""') + '"';
+  }
+  function commit(storage, key, original, book) {
+    const clean = validate(book);
+    if (storage.getItem(key) !== original)
+      fail('Журнал изменён в другой вкладке. Обновите страницу.');
+    const saved = JSON.stringify(clean);
+    if (new Blob([saved]).size > 5 * 1024 * 1024) fail('Размер журнала превышает 5 МБ.');
+    try { storage.setItem(key, saved); }
+    catch { fail('Не удалось записать данные. Проверьте разрешения и свободное место.'); }
+    return { clean, saved };
+  }
+  const api = { whole, decimal, exact, calculate, totals, monthValid, iso, shift, dateValid, draft, validate, demo,
+    csvCell, commit, depositSummary, changeDeposit, canDeleteFlat };
+  if (typeof module !== 'undefined') module.exports = api;
+  else root.Ledger = api;
+})(globalThis);
+
+;
+(() => {
+'use strict';
+const L = window.Ledger;
+const $ = id => document.getElementById(id);
+const sheet = $('sheet');
+const main = $('main');
+const icons = {
+  home:'M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',
+  flats:'M3 21V6l11-3v18M14 9l7 2v10M2 21h20M7 9h3M7 13h3M7 17h3M17 14h1M17 17h1',
+  log:'M3 5v5h5M3 10a9 9 0 1 1 1 7M12 7v6l4 2',
+  data:'M4 5h16M4 12h16M4 19h16M9 3v4M15 10v4M8 17v4',
+  plus:'M5 12h14M12 5v14', close:'M6 6l12 12M6 18 18 6',
+  left:'M15 5l-7 7 7 7', right:'M9 5l7 7-7 7', down:'M6 9l6 6 6-6',
+  edit:'M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4',
+  send:'M21 3 3 10l8 3 3 8zM21 3 11 13',
+  check:'m4 12 5 5L20 6', save:'M12 3v12M6 9l6 6 6-6M4 16v4h16v-4',
+  load:'M12 15V3M6 9l6-6 6 6M4 16v4h16v-4',
+  water:'M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13zM9 15q0 2 2 2',
+  power:'M14 2 4 14h7l-1 8 10-12h-7z', fixed:'M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6M9 12h4',
+  info:'M12 11v5M12 7v.5M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0',
+  calendar:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4',
+  money:'M4 6h16v12H4zM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+  copy:'M9 9h12v12H9zM15 5V3H3v12h2'
+};
+const icon = (id,n=20) => `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[id]}"/></svg>`;
+const escape = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2);
+const clone = x => JSON.parse(JSON.stringify(x));
+const fmt = new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2});
+const money = v => fmt.format(v/100)+' ₽';
+const raw = L.exact;
+const today = () => L.iso().slice(0,7);
+const months = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const period = k => months[Number(k.slice(5))-1]+' '+k.slice(0,4);
+const dateStr = day => day.split('-').reverse().join('.');
+const button = (action, label, cls='primary', extra='') => `<button type="button" class="${cls}" data-do="${action}" ${extra}>${label}</button>`;
+const ib = (action, i, title, extra='') => button(action,icon(i),'round',`aria-label="${title}" title="${title}" ${extra}`);
+const row = (key,value,cls='') => `<div class="row ${cls}"><span>${key}</span><b>${value}</b></div>`;
+const hint = text => `<p class="hint">${text}</p>`;
+const heading = (title,action='') => `<div class="line"><h2>${title}</h2>${action}</div>`;
+const empty = (title,detail,action='') => `<div class="panel empty">${icon('flats',36)}<h2>${title}</h2><p>${detail}</p>${action}</div>`;
+let mode='demo', data, active='', page='home', previous='home', month=today(), filter='', issue='', original='', toastTimer;
+const prefix='apartments:v1:';
+const flat = () => data.flats.find(f=>f.id===active);
+const current = () => flat().months[month];
+function toast(text) {
+  const box = $('toast');
+  box.textContent = text;
+  box.className='shown';
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>box.className='',3200);
+}
+function load(which) {
+  const text=localStorage.getItem(prefix+which);
+  localStorage.setItem(prefix+'mode',which);
+  mode=which; original=text; filter=''; issue=''; month=today(); active=''; page='home';
+  data={version:2,flats:[]};
+  if(text===null) {
+    if(which==='demo') data=L.demo(today());
+    return;
+  }
+  try { data=L.validate(JSON.parse(text)); }
+  catch { issue='Не удалось прочитать журнал. Данные не перезаписаны. Можно сохранить исходный файл и восстановить резервную копию.'; }
+}
+try { load(localStorage.getItem(prefix+'mode')==='own'?'own':'demo'); }
+catch { issue='Не удалось открыть хранилище. Проверьте доступ к локальным данным.'; data={version:2,flats:[]}; }
+function persist(book) {
+  const {clean,saved}=L.commit(localStorage,prefix+mode,original,book);
+  original=saved; data=clean; issue='';
+}
+function update(fn, message='Сохранено', after) {
+  const copy=clone(data);
+  fn(copy.flats.find(f=>f.id===active),copy);
+  persist(copy);
+  if (after) after();
+  sheet.close(); render(); toast(message);
+}
+function openPage(target) {
+  if(sheet.open) sheet.close();
+  page=target; render(); window.scrollTo(0,0);
+}
+window.pilotBack=()=>{
+  if(sheet.open) { sheet.close(); return true; }
+  if(page==='home') return false;
+  openPage(page==='deposits'?'detail':page==='detail'?previous:'home');
+  return true;
+};
+function picker() {
+  const arrow=(direction,label)=>ib(direction,direction,label,L.monthValid(L.shift(month,direction==='left'?-1:1))?'':'disabled');
+  return `<div class="line period">${button('pick',period(month)+icon('down'),'month')}<div class="buttons">${arrow('left','Предыдущий месяц')}${arrow('right','Следующий месяц')}</div></div>`;
+}
+const marks=['flats','home','flats','home'];
+function mark(f) {
+  const i=data.flats.indexOf(f)%4;
+  return `<span class="mark m${i}">${icon(marks[i],24)}</span>`;
+}
+function badge(r) {
+  const t=r && L.calculate(r);
+  const [cls,text]=!t?['none','Нет расчёта']:t.debt===0?['paid','Оплачено']:t.paid?['part','Частично']:['unpaid','К оплате'];
+  return `<span class="badge ${cls}">${text}</span>`;
+}
+function card(f, list=false) {
+  const r=f.months[month];
+  const t=r && L.calculate(r);
+  const all=list && L.totals(Object.values(f.months));
+  const tenant=list || !r ? f.tenant : r.tenant;
+  const label=list? row('Аренда в месяц',money(f.rent))+row('Долг за всё время',money(all.debt)):
+    t?row('Получено',money(t.paid))+row('Осталось',money(t.debt),t.debt?'debtor':''):
+    `<span class="newcalc">${icon('plus',17)} Создать расчёт</span>`;
+  return button('view',`<div class="line">${mark(f)}<div class="address"><h3>${escape(f.name)}</h3><span>${escape(tenant || 'Жилец не указан')}</span></div>${list ? icon('right') : badge(r)}</div><div class="foot">${label}</div>`,'card panel',`data-id="${f.id}"`);
+}
+function overview() {
+  const rec=data.flats.map(f=>f.months[month]).filter(Boolean);
+  const t=L.totals(rec);
+  const pending=data.flats.length-rec.length;
+  const pct=t.due?100*t.paid/t.due:0;
+  return picker()+`<section class="hero">
+    <img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMjI0IiBmaWxsPSJub25lIj4KIDxkZWZzPgogICA8cGF0dGVybiBpZD0id2luIiB3aWR0aD0iMjEiIGhlaWdodD0iMjgiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxwYXRoIGQ9Ik0zIDVIMTVWMjFIM1oiIGZpbGw9IiMxMTU2NTAiLz48cGF0aCBkPSJNNCA1SDEzVjIwSDRaIiBmaWxsPSIjMjk3ODZDIi8+PC9wYXR0ZXJuPgogICA8cGF0dGVybiBpZD0ibGl0IiB3aWR0aD0iMjUiIGhlaWdodD0iMzAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxwYXRoIGQ9Ik00IDRIMThWMjRINFoiIGZpbGw9IiMxQjZBNUYiLz48cGF0aCBkPSJNNiA0SDE4VjIzSDZaIiBmaWxsPSIjOTREMEIyIi8+PC9wYXR0ZXJuPgogPC9kZWZzPgogPGNpcmNsZSBjeD0iMTcwIiBjeT0iOTMiIHI9IjUyIiBmaWxsPSIjRkZCNzZEIi8+CiA8ZyBzdHJva2U9IiM5OEQ3QkQiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNNzggNDRxMTAgMCAxMyA3IDMtNyAxMi03TTExMyAyM3E3IDAgMTAgNSAyLTUgOS01TTYwIDY4aDQxTTc4IDYyaDM1Ii8+PC9nPgogPHBhdGggZD0iTTYxIDIyNHYtNTdoNDh2LTUzaDYzdjExME0yNDkgMjI0VjYxaDQzVjM2aDUxdjE4OCIgZmlsbD0iIzJBNzc2QSIvPgogPHBhdGggZD0iTTEzNiAyMjRWMTA2bDkwLTQxIDU2IDI0djEzNSIgZmlsbD0iIzRCOTU4MiIvPgogPHBhdGggZD0iTTEzNiAyMjRWMTA2bDkwLTQxdjE1OSIgZmlsbD0iIzg3QzlBQiIvPgogPHBhdGggZD0iTTEzNyAxMTBsODktNDBNMjI2IDcwbDU2IDI0IiBzdHJva2U9IiNCQURGQzEiIHN0cm9rZS13aWR0aD0iNCIvPgogPHBhdGggZD0iTTE0OSAyMjR2LTg4bDY3LTMwdjExOCIgZmlsbD0idXJsKCN3aW4pIi8+CiA8cGF0aCBkPSJNMjMyIDEwN2wzNiAxNnYxMDFoLTM2IiBmaWxsPSIjMTQ1OTUwIi8+CiA8cGF0aCBkPSJNMjAgMjI0di02MWw3Ni0zMiA1OCAyMnY3MSIgZmlsbD0iIzI3NzU2NiIvPgogPHBhdGggZD0iTTIwIDIyNHYtNjFsNzYtMzJ2OTMiIGZpbGw9IiM2QkFFOTEiLz4KIDxwYXRoIGQ9Ik0yMCAxNjVsNzYtMzEgNTggMjIiIHN0cm9rZT0iI0EzRDlCNCIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiA8cGF0aCBkPSJNMjczIDIyNFY0MWw2NC0yNSA0NiAyMHYxODgiIGZpbGw9IiMzNTdFNzAiLz4KIDxwYXRoIGQ9Ik0yNjYgMjI0VjU3bDc1LTMydjE5OSIgZmlsbD0iI0JDRTRDMSIvPgogPHBhdGggZD0iTTI2NiA1OGw3NS0zMiAyMSA5IiBzdHJva2U9IiNFMUU5QjkiIHN0cm9rZS13aWR0aD0iNCIvPgogPHBhdGggZD0iTTI3NiAyMjRWODFsNTUtMjZ2MTY5IiBmaWxsPSJ1cmwoI2xpdCkiLz4KIDxwYXRoIGQ9Ik0yNTcgMTM3aDg2djE4aC04NnpNMjU3IDE5MWg4NnYxOGgtODZ6IiBmaWxsPSIjNEQ5OTg0Ii8+CiA8cGF0aCBkPSJNMjU3IDEzN2g4Nk0yNTcgMTkxaDg2IiBzdHJva2U9IiNGMERBQTMiIHN0cm9rZS13aWR0aD0iNCIvPgogPHBhdGggZD0iTTE5NSAxNzRoOXYxNGgtOXpNMTUzIDE0NWg5djE0aC05ek0zMDQgOTRoMTR2MTloLTE0eiIgZmlsbD0iI0ZGRDQ5QSIvPgogPHBhdGggZD0iTTAgMjI0cTAtMjQgMjMtMjUtMS0yNiAyMC0yNiAyNSAwIDI2IDI2IDIwLTYgMjggMTQgMjktOCA0MyAxMU0xNzYgMjI0cTktMjcgMzAtMjItOS0zMyAyMC0zNSAzMyAwIDI5IDMyIDE5LTQgMjYgMjVNMzIyIDIyNHEtMy0zMSAyMi0zMyAwLTE5IDE4LTIxdjU0IiBmaWxsPSIjMEI0NTNGIi8+Cjwvc3ZnPgo=">
+    <div class="heroText"><div>Получено за месяц</div><strong>${money(t.paid)}</strong>
+    <div class="meter"><div style="width:${pct}%"></div></div>
+    <small>${rec.length?'из '+money(t.due):'Пока нет начислений'}</small></div>
+    <div class="metrics">
+      <div><small>Долг жильцов</small><b class="${t.debt?'warm':''}">${money(t.debt)}</b></div>
+      <div><small>Расходы</small><b>${money(t.expense)}</b></div>
+      <div><small>Доход</small><b>${money(t.income)}</b></div>
+    </div>
+    ${ib('explain','info','Как рассчитан доход')}
+  </section>`+
+  heading('Квартиры <span class="count">'+data.flats.length+'</span>',button('add',icon('plus',18)+'Добавить','link'))+
+  (data.flats.length?`<div class="cards">${data.flats.map(f=>card(f)).join('')}</div>`:
+    empty('Добавьте первую квартиру','Укажите адрес и ставку аренды. Затем создайте расчёт за выбранный месяц.',button('add',icon('plus')+'Добавить квартиру')))+
+  (pending?hint('В сводке учтены только сохранённые расчёты. Без расчёта — '+pending+'.'):'')+
+  (mode==='demo'?button('mode','Перейти к своим данным '+icon('right',16),'link start'):'');
+}
+function flats() {
+  const all=L.totals(data.flats.flatMap(f=>Object.values(f.months)));
+  return heading('Квартиры',button('add',icon('plus',18)+'Добавить','link'))+
+    (data.flats.length?
+      `<div class="panel">${row('Общий долг за всё время',money(all.debt),'bold')}</div><div class="cards">${data.flats.map(f=>card(f,true)).join('')}</div>`:
+      empty('Квартир пока нет','Добавьте адрес и укажите ежемесячную ставку.',button('add','Добавить квартиру')));
+}
+function records() {
+  return data.flats.flatMap(f=> Object.entries(f.months).map(([k,r])=>({f,k,r,t:L.calculate(r)}))).sort((a,b)=>b.k.localeCompare(a.k));
+}
+function historyPage() {
+  const rec=records().filter(x=> !filter || x.f.id===filter);
+  const t=L.totals(rec.map(x=>x.r));
+  let last='';
+  return heading('История',rec.length?button('csv',icon('save',18)+'CSV','link'):'')+
+    `<select id="filter" aria-label="Фильтр по квартире"><option value="">Все квартиры</option>${data.flats.map(f=>`<option value="${f.id}" ${filter===f.id?'selected':''}>${escape(f.name)}</option>`).join('')}</select>`+
+    (rec.length?`<div class="panel summary"><h3>За все месяцы</h3>${row('Получено',money(t.paid))}${row('Долг',money(t.debt))}${row('Расходы',money(t.expense))}${row('Доход',money(t.income),'bold')}</div>`+
+      rec.map(({f,k,r,t})=>{
+        const title=last!==k?heading(period(k)):'';
+        last=k;
+        return title+button('view',`<div class="line"><h3>${escape(f.name)}</h3>${badge(r)}</div>${row('Получено',money(t.paid)+' из '+money(t.due))}`,'panel entry',`data-id="${f.id}" data-key="${k}"`);
+      }).join(''):empty('История пуста','Здесь будут собраны расчёты за все сохранённые месяцы.',button('home','К обзору')));
+}
+const types = {water:'Вода',power:'Электроэнергия',fixed:'Прочие расходы'};
+const units = {water:'м³',power:'кВт·ч'};
+function usage(r,key) {
+  const m=r[key];
+  return key==='fixed'?'':m.start===null?'Без показаний':
+    raw(m.start,3)+' → '+raw(m.end,3)+' · '+raw(m.end-m.start,3)+' '+units[key]+' × '+money(m.rate);
+}
+function depositRow(f) {
+  const {balance}=L.depositSummary(f.deposits);
+  return button('deposits',icon('money')+'<span>Залог</span><b>'+money(balance)+'</b>'+icon('right',17),'depositRow');
+}
+function depositEntry(e) {
+  const incoming=e.kind==='in';
+  const label=incoming?'Получение':'Возврат';
+  const state=e.voidedAt?'Аннулировано '+dateStr(e.voidedAt):'';
+  const versions=e.changes.slice().reverse().map(old=>
+    `<div class="version"><b>До правки от ${dateStr(old.changedAt)}</b><br>${dateStr(old.date)} · ${money(old.amount)}
+     ${old.note?'<br>'+escape(old.note):''}</div>`).join('');
+  return `<article class="panel depositEntry ${state?'voided':''}">
+    <div class="line"><h3>${label}</h3><b class="${incoming?'positive':''}">${incoming?'+':'−'}${money(e.amount)}</b></div>
+    <div class="line">
+      <div class="address"><span>${dateStr(e.date)}${e.note?' · '+escape(e.note):''}</span>
+      ${state?'<span class="cancelled">'+state+'</span>':''}</div>
+      ${state?'':ib('depositEdit','edit','Исправить операцию',`data-id="${e.id}"`)}
+    </div>
+    ${versions?'<details><summary>История исправлений · '+e.changes.length+'</summary>'+versions+'</details>':''}
+  </article>`;
+}
+function deposits() {
+  const f=flat();
+  const t=L.depositSummary(f.deposits);
+  const sorted=f.deposits.slice().reverse().sort((a,b)=>b.date.localeCompare(a.date));
+  return button('back',icon('left',16)+'К квартире','link back')+
+    `<div class="line">${mark(f)}<div class="address"><h1>Залог</h1><span>${escape(f.name)}</span></div></div>
+    <section class="panel depositSummary">
+      <h3>Остаток залога</h3><strong class="balance" id="depositBalance">${money(t.balance)}</strong>
+      ${row('Получено',money(t.received))}${row('Возвращено',money(t.returned))}
+      <div class="actions">${button('depositIn',icon('plus',17)+'Получить')}
+        ${button('depositOut','Вернуть','secondary',t.balance?'':'disabled')}</div>
+    </section>`+
+    hint('Залог ведётся за всё время по квартире отдельно от аренды. Он не меняет долг и доход.')+
+    heading('История операций')+
+    (sorted.length?sorted.map(depositEntry).join(''):hint('При получении денег от жильца нажмите «Получить» и укажите сумму залога.'));
+}
+function details() {
+  const f=flat();
+  const r=current();
+  const top=button('back',icon('left',16)+({home:'Обзор',flats:'Квартиры',log:'История'}[previous]),'link back')+
+    `<div class="line">${mark(f)}<div class="address"><h1>${escape(f.name)}</h1><span>${escape((r?r.tenant:f.tenant)||'Жилец не указан')}</span></div>${ib('edit','edit','Изменить квартиру')}</div>`+depositRow(f)+picker();
+  if(!r) return top+empty('Нет расчёта за месяц','Аренда по умолчанию — '+money(f.rent)+'. Начисления появятся после сохранения расчёта.',button('calc',icon('plus')+'Создать расчёт'));
+  const t=L.calculate(r);
+  return top+`<section class="panel">
+    <div class="line"><h3>Осталось оплатить</h3>${badge(r)}</div>
+    <strong class="balance">${money(t.debt)}</strong>
+    ${row('Начислено',money(t.due))}${row('Получено',money(t.paid))}
+    <div class="actions">${t.debt?button('payment',icon('plus',17)+'Платёж'):''}${button('report',icon('send',17)+'Отчёт',t.debt?'secondary':'primary')}</div>
+    </section>`+
+    heading('Расчёт',button('calc','Изменить','link'))+
+    `<div class="panel">${row('Аренда',money(r.rent),'bold')}`+
+    Object.keys(types).map(key=>`<div class="charge">
+      ${row(icon(key,17)+types[key],money(t[key].amount),'bold')}
+      ${key!=='fixed'?hint(usage(r,key)):''}
+      ${row('Жилец · '+r[key].share+'%',money(t[key].tenant))}
+      ${row('Собственник',money(t[key].owner))}
+    </div>`).join('')+
+    `<div class="charge">${row('Доход за месяц',money(t.income),'bold')}${hint('Платежи минус все расходы за месяц.')}</div></div>`+
+    heading('Платежи <span class="count">'+r.payments.length+'</span>')+
+    (r.payments.length?r.payments.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(p=>
+      button('payment',`<div class="address"><h3>${money(p.amount)}</h3><span>${dateStr(p.date)}${p.note?' · '+escape(p.note):''}</span></div>${icon('edit',18)}`,'panel payment',`data-id="${p.id}"`)).join(''):hint('Платежей пока нет.'))+
+    (r.payments.length?'':button('dropRecord','Удалить расчёт','link danger'));
+}
+function settings() {
+  const own=mode==='own';
+  return heading('Данные')+
+    `<div class="panel"><h3>${own?'Мой журнал':'Демонстрационный журнал'}</h3>
+      <p>${own?'Ваши квартиры и расчёты хранятся отдельно от примеров.':'Здесь можно безопасно попробовать расчёты на вымышленных данных.'}</p>
+      ${button('mode','Сменить журнал','secondary')}
+      ${own?'':button('reset','Сбросить пример','link danger')}
+    </div>
+    <div class="panel"><h3>Резервная копия</h3>
+      <p>Сохраните квартиры, расчёты, платежи и историю залогов в файл JSON. При очистке данных приложения или браузера журнал может исчезнуть.</p>
+      <p>Копия содержит имена и адреса в открытом виде. Храните её в защищённом месте.</p>
+      ${button('backup',icon('save')+'Сохранить копию','primary wide')}
+      ${button('restore',icon('load')+'Восстановить из файла','secondary wide')}
+    </div>
+    <div class="panel"><h3>О расчётах</h3><p>Месяцы оформляются вручную. Платёж учитывается в том месяце, к которому он прикреплён.</p>
+      ${button('explain','Как считаются показатели','link')}</div>`;
+}
+function render() {
+  $('nav').innerHTML=Object.entries({home:'Обзор',flats:'Квартиры',log:'История',data:'Данные'}).map(([id,title])=>
+    button(id,icon(id,21)+title,'tab '+((page==='detail'||page==='deposits'?previous:page)===id?'active':''))).join('');
+  $('mode').innerHTML=(mode==='demo'?'Демо':'Мой журнал')+icon('down',16);
+  $('mode').className='mode '+mode;
+  main.className=page;
+  main.innerHTML=issue?empty('Журнал недоступен',issue,button('reload','Повторить')+
+    (original?button('salvage','Сохранить исходный файл','secondary wide')+button('restore','Восстановить из файла','secondary wide'):'')):
+    ({home:overview,flats,detail:details,deposits,log:historyPage,data:settings}[page])();
+}
+let submit, yes;
+function modal(title, content, save='', handler=null) {
+  submit=handler;
+  sheet.innerHTML=`<form id="form"><div class="line modalHead"><h2 id="modalTitle">${title}</h2>${ib('close','close','Закрыть')}</div>
+    <div class="content">${content}</div><div class="formFoot"><div id="error" role="alert"></div>
+    ${save?`<button class="primary wide" type="submit">${save}</button>`:''}</div></form>`;
+  if(!sheet.open) sheet.showModal();
+  sheet.scrollTop=0;
+}
+function confirmAction(title,text,label,handler) {
+  yes=handler;
+  modal(title,'<p>'+text+'</p><div class="actions">'+button('close','Отмена','secondary')+button('yes',label,'primary destructive')+'</div>');
+}
+function modePicker() {
+  modal('Выбор журнала', [['own','Мой журнал','Ваши квартиры и платежи'],['demo','Демо','Примеры с вымышленными жильцами']].map(([key,title,desc])=>
+    button('switch',`<div class="address"><h3>${title}</h3><span>${desc}</span></div>${icon(key===mode?'check':'right')}`,'panel payment',`data-id="${key}"`)).join('')+
+    hint('Журналы хранятся отдельно на этом устройстве. Переключение сохраняет введённые данные.'));
+}
+function field(name,title,value,options='') {
+  return `<label>${title}<input name="${name}" value="${escape(value)}" ${options}></label>`;
+}
+function num(name,title,value,options='required') {
+  return field(name,title,value,'inputmode="decimal" maxlength="16" placeholder="0" '+options);
+}
+function editFlat(f) {
+  const remove=f && L.canDeleteFlat(f);
+  modal(f?'Квартира':'Новая квартира',
+    field('address','Адрес или название',f?f.name:'','maxlength="70" required placeholder="Лесная, 14"')+
+    field('tenant','Жилец',f?f.tenant:'','maxlength="60" placeholder="Имя, если нужно"')+
+    num('rent','Аренда в месяц, ₽',f?raw(f.rent):'')+
+    hint('Ставка и жилец используются для новых расчётов. Прошлые расчёты останутся прежними.')+
+    (remove?button('dropFlat','Удалить квартиру','link danger'):f?hint(f.deposits.length?
+      'Чтобы сохранить историю залога, квартиру с операциями удалить нельзя.':'Удалить квартиру можно после удаления всех её расчётов.'):''),
+    f?'Сохранить':'Добавить квартиру', values=>{
+      const id=f?f.id:uid();
+      const entry={id,name:values.address.trim(),tenant:values.tenant.trim(),rent:L.decimal(values.rent)};
+      if(!entry.name) throw Error('Укажите адрес или название.');
+      update((item,book)=>{
+        if(f) Object.assign(item,entry);
+        else book.flats.push({...entry,months:{},deposits:[]});
+      },f?'Квартира изменена':'Квартира добавлена',()=>{
+        if(!f) {active=id; previous=page; page='detail'; window.scrollTo(0,0);}
+      });
+    });
+}
+function editDeposit(action,id) {
+  const f=flat();
+  const old=action==='edit'?f.deposits.find(e=>e.id===id):null;
+  const refund=(old?old.kind:action)==='out';
+  const balance=L.depositSummary(f.deposits).balance;
+  const available=balance+(old&&refund?old.amount:0);
+  modal(old?(refund?'Исправить возврат':'Исправить получение'):(refund?'Возврат залога':'Получение залога'),
+    hint(escape(f.name))+
+    num('amount','Сумма, ₽',old?raw(old.amount):refund?raw(Math.min(available,99999999999)):'')+
+    (refund?hint('Доступно до '+money(available)+'. Для частичного возврата укажите меньшую сумму.'):'')+
+    field('date','Дата операции',old?old.date:L.iso(),'required type="date" min="1900-01-01" max="'+L.iso()+'"')+
+    field('note','Примечание',old?old.note:'','maxlength="100" placeholder="Например, имя жильца"')+
+    (old?hint('Прежние значения сохранятся в истории исправлений.')+
+      button('depositVoid','Аннулировать операцию','link danger',`data-id="${old.id}"`):''),
+    old?'Сохранить исправление':refund?'Записать возврат':'Записать получение', values=>{
+      const fields={amount:L.decimal(values.amount),date:values.date,note:values.note.trim()};
+      if (!fields.amount) throw Error('Введите сумму больше нуля.');
+      update(item=>{
+        item.deposits=L.changeDeposit(item.deposits,action,id||uid(),fields);
+      },'Операция сохранена');
+    });
+}
+function voidDeposit(id) {
+  const entry=flat().deposits.find(e=>e.id===id);
+  const label=entry.kind==='in'?'Получение':'Возврат';
+  confirmAction('Аннулировать операцию?',label+' · '+money(entry.amount)+' от '+dateStr(entry.date)+
+    '. Запись останется в истории без влияния на остаток. Для фактического возврата используйте «Вернуть».',
+    'Аннулировать',()=>update(f=>{
+      f.deposits=L.changeDeposit(f.deposits,'void',id);
+    },'Операция аннулирована'));
+}
+function editPayment(id) {
+  const r=current(), t=L.calculate(r);
+  const old=r.payments.find(p=>p.id===id);
+  const max=t.debt+(old?old.amount:0);
+  modal(old?'Изменить платёж':'Новый платёж',
+    hint(escape(flat().name)+' · '+period(month))+
+    num('amount','Сумма, ₽',raw(old?old.amount:t.debt))+
+    hint('Можно внести до '+money(max)+', в том числе частями.')+
+    field('date','Дата поступления',old?old.date:L.iso(),'required type="date" min="1900-01-01" max="'+L.iso()+'"')+
+    field('note','Комментарий',old?old.note:'','maxlength="100" placeholder="Например, перевод"')+
+    (old?button('dropPayment','Удалить платёж','link danger',`data-id="${old.id}"`):''),
+    'Сохранить платёж', values=>{
+      const amount=L.decimal(values.amount,2,399999999996);
+      if(!amount || amount>max) throw Error('Введите сумму от 0,01 до '+money(max)+'.');
+      if(!L.dateValid(values.date)||values.date>L.iso()) throw Error('Проверьте дату платежа.');
+      update(f=>{
+        const rec=f.months[month];
+        const item={id:old?old.id:uid(), amount,date:values.date,note:values.note.trim()};
+        if(old) Object.assign(rec.payments.find(p=>p.id===id),item);
+        else rec.payments.push(item);
+      },'Платёж сохранён');
+    });
+}
+
+function readCalc(v) {
+  function meter(key) {
+    const a=v[key+'Start'].trim(), b=v[key+'End'].trim();
+    if(!!a!==!!b) throw Error(types[key]+'. Заполните оба показания или очистите оба поля.');
+    try{
+      return {start:a?L.decimal(a,3):null,end:b?L.decimal(b,3):null,
+        rate:L.decimal(v[key+'Rate']||'0'),share:L.whole(L.decimal(v[key+'Share'],0),100)};
+    }catch{throw Error(types[key]+'. Проверьте показания, тариф и долю от 0 до 100%.');}
+  }
+  return {tenant:v.tenant.trim(),rent:L.decimal(v.rent), water:meter('water'), power:meter('power'),
+    fixed:{amount:L.decimal(v.fixedAmount),share:L.whole(L.decimal(v.fixedShare,0),100)},
+    payments:current()?current().payments:[]};
+}
+function preview() {
+  const values=Object.fromEntries(new FormData($('form')));
+  try {
+    const t=L.calculate(readCalc(values));
+    $('preview').innerHTML=row('К оплате жильцом',money(t.due),'bold')+
+      row('Доля собственника',money(t.owner))+row('Осталось',money(t.debt));
+  }catch(error){ $('preview').textContent=error.message; }
+}
+function editCalculation() {
+  const r=current()||L.draft(flat(),month);
+  const fields=Object.keys(types).map(key=>{
+    const m=r[key];
+    return `<fieldset><legend>${icon(key,18)}${types[key]}</legend>`+
+      (key==='fixed'?num('fixedAmount','Всего по квитанции, ₽',raw(m.amount)):
+       `<div class="pair">${num(key+'Start','Было, '+units[key],m.start===null?'':raw(m.start,3),'')}${num(key+'End','Стало, '+units[key],m.end===null?'':raw(m.end,3),'')}</div>`+
+       num(key+'Rate','Тариф, ₽ за '+units[key],m.rate?raw(m.rate):'',''))+
+      num(key+'Share','Доля жильца, %',m.share)+
+      '</fieldset>';
+  }).join('');
+  modal(period(month),hint(escape(flat().name))+
+    field('tenant','Жилец',r.tenant,'maxlength="60"')+
+    num('rent','Аренда, ₽',raw(r.rent))+
+    hint('Укажите долю жильца от 0 до 100%. Остаток оплачивает собственник. Для пропуска счётчика оставьте оба показания пустыми.')+
+    fields+'<div class="panel summary" id="preview" aria-live="polite"></div>'+
+    (current()?hint('Изменения затронут только этот месяц. При изменении показаний проверьте следующий расчёт.'):''),
+    'Сохранить расчёт',v=>{
+      const record=readCalc(v);
+      L.calculate(record);
+      update(f=>f.months[month]=record,'Расчёт сохранён');
+    });
+  preview();
+}
+function chooseMonth() {
+  modal('Расчётный месяц',
+    `<div class="pair"><label>Месяц<select name="month">${months.map((label,i)=>{
+      const key=String(i+1).padStart(2,'0');
+      return `<option value="${key}" ${key===month.slice(5)?'selected':''}>${label}</option>`;
+    }).join('')}</select></label>`+field('year','Год',month.slice(0,4),'required inputmode="numeric" pattern="[0-9]{4}" maxlength="4"')+'</div>'+
+    button('today','Текущий месяц','link'),'Открыть',v=>{
+      const key=v.year+'-'+v.month;
+      if(!L.monthValid(key)) throw Error('Выберите год от 1900 до 2199.');
+      month=key;sheet.close();render();
+    });
+}
+function reportText() {
+  const r=current(),t=L.calculate(r);
+  const parts=[flat().name+' · '+period(month)];
+  if(r.tenant) parts.push(r.tenant);
+  parts.push('','Аренда — '+money(r.rent));
+  for (const key of Object.keys(types)) {
+    if(!t[key].amount) continue;
+    const label=key==='fixed'?'': ' ('+usage(r,key)+')';
+    parts.push('',types[key]+label,'Всего '+money(t[key].amount)+', ваша доля '+r[key].share+'% — '+money(t[key].tenant));
+  }
+  parts.push('','К оплате за месяц — '+money(t.due),'Получено — '+money(t.paid));
+  r.payments.forEach(p=>parts.push('  '+dateStr(p.date)+' · '+money(p.amount)));
+  parts.push('','Осталось оплатить — '+money(t.debt));
+  return parts.join('\n');
+}
+function report() {
+  modal('Отчёт жильцу','<pre id="report">'+escape(reportText())+'</pre><div class="actions">'+
+    button('share',icon('send',17)+'Отправить')+button('txt',icon('save',17)+'Файл','secondary')+'</div>'+
+    button('copy',icon('copy',16)+'Копировать текст','link'));
+}
+function save(filename,mime,contents) {
+  if(window.Pilot?.saveText) return window.Pilot.saveText(filename,mime,contents);
+  const url=URL.createObjectURL(new Blob([contents],{type:mime+';charset=utf-8'}));
+  const link=document.createElement('a');
+  link.href=url; link.download=filename;
+  document.body.append(link); link.click(); link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),20000);
+}
+function csv() {
+  const quote=L.csvCell;
+  const lines=records().filter(x=> !filter || x.f.id===filter).map(({k,f,r,t})=>[
+    k,quote(f.name),quote(r.tenant),...[r.rent,t.water.amount,t.power.amount,t.fixed.amount,
+      t.owner,t.due,t.paid,t.debt,t.income].map(value=>value<0?'-'+raw(-value):raw(value))].join(';'));
+  lines.unshift('Месяц;Квартира;Жилец;Аренда;Вода;Электроэнергия;Прочее;Доля владельца;Начислено;Получено;Долг;Доход');
+  save('rent-'+L.iso()+'.csv','text/csv','\uFEFF'+lines.join('\r\n'));
+}
+async function share(copy=false) {
+  const text=reportText();
+  if(!copy && window.Pilot?.shareText) return window.Pilot.shareText(text);
+  if(!copy && navigator.share) {
+    try { await navigator.share({text}); return; } catch(err) { if(err.name==='AbortError') return; }
+  }
+  try {
+    if(!navigator.clipboard) throw Error();
+    await navigator.clipboard.writeText(text);
+  }catch{
+    const range=document.createRange(),selection=window.getSelection();
+    range.selectNodeContents($('report')); selection.removeAllRanges(); selection.addRange(range);
+    if(!document.execCommand('copy')) throw Error('Выделите текст отчёта и скопируйте вручную.');
+    selection.removeAllRanges();
+  }
+  $('error').textContent='Текст отчёта скопирован.';
+}
+$('import').addEventListener('change',async e=>{
+  const file=e.target.files[0];
+  e.target.value='';
+  if(!file) return;
+  let next;
+  try {
+    if(file.size>5*1024*1024) throw Error();
+    next=L.validate(JSON.parse(await file.text()));
+  } catch {toast('Не удалось прочитать копию. Нужен файл JSON до 5 МБ.');return;}
+  const count=book=>book.flats.reduce((total,f)=>total+f.deposits.length,0);
+  const old=count(data);
+  const warning=old?'<br><br><b>История залогов будет заменена целиком. Операций в текущем журнале — '+old+
+    ', в копии — '+count(next)+'.</b> Перед заменой сохраните текущую копию.':'';
+  confirmAction('Восстановить журнал?', 'Квартир в файле — '+next.flats.length+
+    '. Все данные открытого журнала «'+(mode==='own'?'Мой журнал':'Демо')+'» будут заменены. Второй журнал останется без изменений.'+warning,
+    'Заменить',()=>{
+      persist(next);filter='';openPage('home');toast('Журнал восстановлен');
+    });
+});
+const actions={
+  home:()=>openPage('home'), flats:()=>openPage('flats'), log:()=>openPage('log'), data:()=>openPage('data'),
+  mode:modePicker, switch:({id})=>{load(id);openPage('home');}, reload:()=>window.location.reload(),
+  close:()=>sheet.close(), back:()=>window.pilotBack(), yes:()=>yes(), pick:chooseMonth,
+  left:()=>{ month=L.shift(month,-1);render(); }, right:()=>{ month=L.shift(month,1);render(); },
+  today:()=>{month=today();sheet.close();render();},
+  view:({id,key})=>{active=id;previous=page;if(key)month=key;openPage('detail');},
+  deposits:()=>openPage('deposits'),depositIn:()=>editDeposit('in'),depositOut:()=>editDeposit('out'),
+  depositEdit:({id})=>editDeposit('edit',id),depositVoid:({id})=>voidDeposit(id),
+  add:()=>editFlat(null),edit:()=>editFlat(flat()),calc:editCalculation,payment:({id})=>editPayment(id),
+  dropFlat:()=>confirmAction('Удалить квартиру?',escape(flat().name)+' будет удалена из журнала.','Удалить',()=>{
+    update((f,book)=>{
+      if (!L.canDeleteFlat(f)) throw Error('У квартиры есть история расчётов или залога.');
+      book.flats=book.flats.filter(x=>x.id!==f.id);
+    },'Квартира удалена',()=>{page='flats';filter='';});
+  }),
+  dropPayment:({id})=>confirmAction('Удалить платёж?','Остаток к оплате будет пересчитан.','Удалить',()=>{
+    update(f=>{ const r=f.months[month];r.payments=r.payments.filter(p=>p.id!==id); },'Платёж удалён');
+  }),
+  dropRecord:()=>confirmAction('Удалить расчёт?',period(month)+' · '+escape(flat().name)+'. Показания и начисления за месяц будут удалены.','Удалить',
+    ()=>update(f=>delete f.months[month],'Расчёт удалён')),
+  reset:()=>confirmAction('Сбросить демоданные?','Изменения в примере, включая историю залогов, будут потеряны. Ваш журнал останется без изменений.','Сбросить',()=>{
+    persist(L.demo(today()));filter='';month=today();openPage('home');toast('Пример восстановлен');
+  }),
+  explain:()=>modal('Показатели месяца',`<p><b>Получено</b> — все платежи в расчётах выбранного месяца, даже если деньги поступили позже.</p>
+    <p><b>Долг</b> — неоплаченная часть аренды и доли жильца в расходах. Срок оплаты не учитывается.</p>
+    <p><b>Расходы</b> — полная стоимость воды, электричества и прочих услуг по расчётам.</p>
+    <p><b>Доход</b> — полученные платежи за вычетом всех расходов, без налогов. Предполагается, что счета оплачивает собственник.</p>`),
+  report, share:()=>share(),copy:()=>share(true),txt:()=>save('otchet-'+month+'.txt','text/plain',reportText()),csv,
+  backup:()=>save('apartments-'+mode+'-'+L.iso()+'.json','application/json',JSON.stringify(data)),
+  salvage:()=>save('damaged-'+mode+'-'+L.iso()+'.json','application/json',original),
+  restore:()=>$('import').click()
+};
+function showError(error) {
+  if(sheet.open) $('error').textContent=error.message;
+  else toast(error.message);
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-do]');
+  if(!b||b.disabled) return;
+  try{ await actions[b.dataset.do](b.dataset); } catch(error){showError(error);}
+});
+main.addEventListener('change',e=>{ if(e.target.id==='filter') {filter=e.target.value;render();} });
+sheet.addEventListener('submit',e=>{
+  e.preventDefault();
+  try{if(submit) submit(Object.fromEntries(new FormData(e.target)));}catch(error){showError(error);}
+});
+sheet.addEventListener('input',()=>{
+  $('error').textContent='';
+  if($('preview')) preview();
+});
+render();
+})();
+
+})(new class {constructor(){this.entries=new Map()} getItem(k){return this.entries.get(k)??null} setItem(k,v){this.entries.set(k,String(v))} removeItem(k){this.entries.delete(k)}});
+(function feedback([name,question,correct,price]) {
+  const panel = document.querySelector('#tryout');
+  const box = panel.querySelector('dialog');
+  const form = box.querySelector('form');
+  let started;
+  panel.querySelector('.begin').onclick=()=>{
+    started=Date.now();
+    panel.querySelector('.intro').hidden=true;
+    panel.querySelector('.finish').hidden=false;
+    panel.querySelector('.question').textContent=question;
+  };
+  panel.querySelector('.finish').onclick=()=>box.showModal();
+  box.querySelector('.leave').onclick=()=>box.close();
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const raw=form.answer.value.trim().replace(/[\s₽]/g,'').replace(',','.');
+    if (!form.gaveup.checked && !/^\d+([.]\d{1,2})?$/.test(raw)) {
+      box.querySelector('.error').textContent='Введите сумму в рублях или отметьте, что не получилось.';
+      return;
+    }
+    const result=form.gaveup.checked?'не завершено':Number(raw)===correct?'верный ответ':'другая сумма';
+    const time=Math.round((Date.now()-(started||Date.now()))/1000);
+    form.hidden=true;
+    box.querySelector('.after').hidden=false;
+    const out=box.querySelector('textarea');
+    function report(){
+      out.value=[name,result,time+' с',price,box.querySelector('select').value,box.querySelector('.frequency').value].join(' · ');
+      box.querySelector('.email').href='mailto:anton.borisov.08@gmail.com?subject='+
+        encodeURIComponent('Пилот · '+name)+'&body='+encodeURIComponent(out.value);
+    }
+    box.querySelectorAll('select').forEach(el=>el.onchange=report);
+    report();
+    box.querySelector('.copy').onclick=async()=>{
+      try {await navigator.clipboard.writeText(out.value); box.querySelector('.copy').textContent='Скопировано';}
+      catch {out.focus();out.select();box.querySelector('.copy').textContent='Скопируйте выделенную строку';}
+    };
+  };
+})(["Мои квартиры","Откройте квартиру «Лесная, 14». Внесите ещё 10 000 ₽ и откройте отчёт жильцу. Сколько ему осталось заплатить?",4973,"199 ₽ в месяц за три квартиры","#0d5049"]);</script></body>
+</html>

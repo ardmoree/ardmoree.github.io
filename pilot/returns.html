@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-N6HtBFfFfwWqHIJVbUn+ZNyLan/uKUKKdMp3VG4HtaE='; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#123f35">
+  <title>Где товар? — Сверка возвратов</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTQiIGZpbGw9IiMxMjNmMzUiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNkM2Y2NmYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMi40NSIgZD0iTTI0IDcgOSAxNXYxN2wxNSA5IDE1LTlWMTVaTTkgMTVsMTUgOSAxNS05TTI0IDI0djE3TTE2LjUgMTEgMzIgMTkuNXY2Ii8+PC9zdmc+Cg==" type="image/svg+xml">
+  <style>:root{color-scheme:light;--green:#123f35;--muted:#61706b;--line:#dde4df;--paper:#f5f7f4;--ink:#172e28;--lime:#d3f66f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 "Segoe UI",Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button,.picker,.field{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;background:white;border:1px solid var(--line);border-radius:11px;font-size:14px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}
+button:hover,.picker:hover{background:#edf3ee;border-color:#bacac0}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.5;cursor:default}
+.primary{background:var(--green);border-color:transparent;color:#fff}
+.primary:hover{background:#205548}
+.primary svg{color:var(--lime)}
+.quiet{background:transparent;border-color:transparent}
+.danger,.error{color:#ab3020}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sprite{position:absolute;width:0;height:0}
+[hidden]{display:none!important}
+:focus-visible,.field:focus-within,.picker:focus-within{outline:3px solid #469477;outline-offset:2px}
+.wrap{width:min(1190px,92%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.bar,.brand,.heading,.caption,.between,.actions,.foot,.modalBar,.tools,.pick{display:flex;align-items:center;gap:12px}
+.bar{min-height:78px}
+.brand{font-weight:750;color:var(--green);font-size:23px;letter-spacing:-.8px;white-space:nowrap;gap:10px}
+.market{color:var(--muted);font-size:14px;font-weight:600;padding:2px 0 2px 20px;margin-left:8px;border-left:1px solid var(--line)}
+#manage{margin-left:auto}
+.heading,.between,.foot,.modalBar{justify-content:space-between}
+.heading{margin:33px 0 24px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,3vw,38px);font-weight:650;letter-spacing:-1.35px;line-height:1.17}
+.caption{margin-top:11px;gap:10px;font-size:14px;color:var(--muted)}
+#origin{background:#e5ebe4;color:#425b51;font-size:12px;font-weight:600;padding:4px 10px;border-radius:7px}
+#metrics{display:grid;grid-template-columns:1.95fr 1fr 1fr;gap:16px;margin-bottom:32px}
+.metric{display:flex;position:relative;overflow:hidden;isolation:isolate;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;border-radius:18px;min-width:0;padding:21px 24px;min-height:156px;gap:4px;font-size:15px}
+.metric>span{display:flex;align-items:center;gap:8px}
+.metric svg{width:20px;height:20px}
+.metric strong{font-size:37px;letter-spacing:-1.25px;font-weight:650;line-height:1.2;overflow-wrap:anywhere;max-width:100%}
+.metric small{font-size:14px;font-weight:400;color:var(--muted)}
+.check svg{color:#c76a1b}
+.done svg{color:#22855c}
+.balance{border:0;background:var(--green);color:white}
+.balance:hover{background:#194e41}
+.balance strong{color:var(--lime);font-size:clamp(34px,3.55vw,47px)}
+.balance small{color:#d7e5df}
+.balance .art{position:absolute;right:3%;z-index:-1;top:50%;transform:translateY(-50%);width:35%;height:auto;color:#d3f66f;opacity:.5}
+.tools{margin-bottom:16px}
+.tabs{display:flex;gap:4px;margin-right:auto;font-size:14px}
+.tabs button{background:transparent;border:0;color:var(--muted);padding:0 14px;border-radius:22px}
+.tabs button:hover{background:#e8eeea}
+.tabs button[aria-pressed=true]{background:var(--green);color:white}
+#allCount{font-size:12px;opacity:.8}
+.tabs [aria-pressed=true] #allCount{color:var(--lime);opacity:1}
+.field{position:relative;font-weight:400;justify-content:flex-start;padding:0 12px;min-width:0}
+.field svg{color:var(--muted)}
+.field input,.field select{background:transparent;outline:0;border:0;min-width:0;height:40px;padding:0}
+.search{width:min(24vw,276px)}
+.search input{flex:1}
+::placeholder{color:#68756f;opacity:1}
+.sort select{cursor:pointer}
+.list{overflow:hidden;background:white;border:1px solid var(--line);border-radius:17px}
+.columns{display:grid;grid-template-columns:2fr 1.15fr .8fr 1fr 1fr 1fr 18px;gap:16px;align-items:center;padding:0 24px}
+.labels{min-height:47px;color:var(--muted);background:#ecf0eb;font-size:13px;font-weight:500}
+.row{width:100%;border:0;border-radius:0;min-height:77px;text-align:left;font-weight:400;font-size:15px;padding-block:13px;border-top:1px solid #e8ede8;overflow-wrap:anywhere}
+.row:hover{background:#f7faf4}
+.row:focus-visible{outline-offset:-3px}
+.row svg{color:#819189}
+.labels span:nth-child(n+3):nth-child(-n+5),.value{text-align:right}
+.labels span:last-child,.badge{justify-self:start;margin-left:10px}
+.product b,.remaining{font-weight:600}
+.product small,.number small,.value small,.file small,.ledger small{display:block;color:var(--muted);font-size:13px;margin-top:3px;font-weight:400}
+.value small{display:none}
+.badge{font-size:12px;font-weight:600;border-radius:8px;padding:5px 10px;white-space:nowrap}
+.open{color:#804000;background:#fff0d9}
+.review{color:#9e3b2b;background:#ffebe5}
+.closed{color:#146242;background:#e4f4e9}
+.foot{margin:14px 0 34px;color:var(--muted);font-size:13px}
+#empty{text-align:center;padding:40px 18px}
+#emptyHint{margin:8px 0 16px}
+#more{display:flex;margin:14px auto}
+#notice{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);padding:14px 20px;background:#1a312b;color:white;border-radius:14px;width:max-content;max-width:90%;box-shadow:0 8px 20px #0001}
+body:has(dialog[open]){overflow:hidden}
+dialog{background:white;border:0;border-radius:22px;width:min(560px,96%);max-width:100%;max-height:91vh;max-height:91dvh;padding:0;color:inherit;overflow-wrap:anywhere}
+dialog::backdrop{background:#0b211cb0}
+.modalBar{position:sticky;top:0;z-index:2;background:#fff;padding:14px 16px 14px 25px;border-bottom:1px solid var(--line)}
+#dismiss{padding:10px}
+#dismiss svg{width:22px;height:22px}
+#body{padding:22px 25px 26px}
+h2{font-size:22px;letter-spacing:-.6px}
+h3,.between strong{font-size:18px}
+p{margin:10px 0 16px;color:#51655c}
+h3:first-child,p:first-child{margin-top:0}
+.actions{flex-wrap:wrap;gap:8px}
+.actions button{flex:auto}
+.warn,.calc{background:#fff1df;padding:14px 16px;color:#7a3d08;border-radius:13px;margin:12px 0 20px}
+.warn p{margin:4px 0;color:inherit}
+.calc{background:#f1f5ee;color:var(--green)}
+.calc div{display:flex;justify-content:space-between;gap:8px;padding:5px 0}
+.calc div:last-child{border-top:1px solid #cbd9ce;margin-top:8px;padding-top:12px}
+.calc b{text-align:right}
+.ledger{list-style:none;padding:0;margin:0}
+.ledger li{padding:12px 0;border-bottom:1px solid var(--line)}
+.ledger em{font-size:13px;color:#92400c}
+details{margin:0 0 15px}
+summary,.sample{color:#146249;font-weight:600;cursor:pointer}
+.file{border-top:1px solid var(--line);padding:10px 0 15px}
+.sample{padding:4px 8px;border:0;min-height:36px;font-size:13px}
+.sample svg{width:15px}
+.pick{font-size:13px;margin-top:10px}
+.picker{position:relative;flex:none;min-height:38px;padding:6px 12px;background:#eff4ed}
+.picker input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#apply{width:100%}
+.mapping{margin:12px 0 0;padding:12px 14px;border:1px solid #d6e5d7;background:#f6faf5;border-radius:12px;font-size:14px}
+.mapping summary{font-size:14px}
+.mapping p{margin:9px 0 12px}
+.mapping .attention{color:#8f4611}
+.mapping-field{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:8px;margin:6px 0;font-weight:600}
+.mapping-field select{height:42px;width:100%;border:1px solid #b9c9bf;background:white;padding:6px 8px;border-radius:9px;font-weight:400;text-overflow:ellipsis}
+.mapping button{width:100%;margin-top:5px}
+.mapping .error{color:#a53622}
+.mapping .error:empty{display:none}
+.sample-data{margin:12px 0}
+.sample-data table{border-collapse:collapse;table-layout:fixed;width:100%;text-align:left;font-size:13px}
+.sample-data caption{text-align:left;font-weight:600;padding:2px 0 6px}
+.sample-data th,.sample-data td{padding:5px 4px;vertical-align:top;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}
+.sample-data thead{background:#e5eee4}
+.sample-data small{margin-top:8px}
+@media(max-width:450px){
+  .mapping{padding:10px;font-size:13px}
+  .mapping-field{grid-template-columns:88px minmax(0,1fr);gap:4px}
+  .sample-data table{font-size:12px}
+}
+@media(max-width:1100px){
+  .wrap{width:94%}
+  .columns{gap:10px;padding-inline:16px;grid-template-columns:1.75fr 1.15fr .8fr 1fr 1fr 115px 15px}
+  .labels span:last-child,.badge{margin-left:4px}
+  .row{font-size:14px}
+  .metric{padding:18px}
+  .tabs button{padding:0 10px}
+}
+@media(max-width:930px){
+  .tools{flex-wrap:wrap}
+  .tabs{width:100%}
+  .tabs button{padding:0 16px}
+  .search{flex:1}
+  #metrics{grid-template-columns:1.8fr 1fr 1fr;gap:10px;margin-bottom:22px}
+  .balance .art{opacity:.28;width:38%}
+  .columns{grid-template-columns:1.5fr 1.15fr .8fr 1fr 1fr 106px;gap:8px;padding-inline:12px}
+  .row>svg{display:none}
+  .badge{padding-inline:7px;margin:0}
+}
+@media(max-width:760px){
+  .wrap{width:min(92%,600px)}
+  .market,.quiet span,#export span{display:none}
+  .bar{min-height:68px;gap:5px}
+  .brand{font-size:19px;gap:7px}
+  .brand img{width:35px;height:35px}
+  #import{font-size:13px;padding:0 11px;gap:6px}
+  #manage,#export{padding:0 10px;flex-shrink:0}
+  .heading{margin:23px 0 18px;gap:2px}
+  h1{font-size:27px;letter-spacing:-.9px}
+  .caption{font-size:12px;gap:7px;flex-wrap:wrap}
+  #origin{font-size:11px;padding:3px 6px}
+  #metrics{grid-template-columns:1fr 1fr;gap:9px;margin-bottom:17px}
+  .metric{min-height:102px;padding:12px 14px;gap:2px;font-size:13px;border-radius:14px}
+  .metric small{font-size:12px}
+  .metric strong{font-size:28px}
+  .metric svg{width:16px;height:16px}
+  .balance{grid-column:span 2;min-height:126px;padding:15px 18px;font-size:14px}
+  .balance small{font-size:13px}
+  .balance strong{font-size:34px}
+  .balance .art{width:32%;max-height:118px;opacity:.48}
+  .tools{gap:10px;margin-bottom:12px}
+  .tabs{gap:0;justify-content:space-between}
+  .tabs button{padding:0 9px;min-height:37px;font-size:13px;gap:5px}
+  .sort{width:44px;justify-content:center}
+  .sort select{position:absolute;inset:0;width:100%;opacity:0}
+  .list{background:transparent;border:0;border-radius:0}
+  .labels{display:none}
+  .row{grid-template-columns:1fr 1.09fr 1fr;gap:4px 8px;padding:14px;min-height:0;border-radius:14px;border:1px solid var(--line);margin-bottom:9px;align-items:start}
+  .product{grid-column:1/3;font-size:15px}
+  .badge{grid-column:3/4;grid-row:1;justify-self:end;font-size:11px}
+  .number{grid-column:1/-1;display:flex;gap:8px;color:var(--muted);font-size:12px;border-bottom:1px solid #e9eee9;padding-bottom:10px;margin-bottom:5px}
+  .product small,.number small,.value small{font-size:12px;margin:0}
+  .value{text-align:left}
+  .value small{display:block;margin-bottom:2px}
+  .remaining{text-align:right}
+  .foot{margin-top:6px;flex-direction:column;gap:4px;font-size:12px}
+  .modalBar{padding:10px 10px 10px 16px}
+  #body{padding:16px}
+  h2{font-size:20px}
+  .calc{padding:12px;font-size:14px}
+  .calc span{flex:1}
+  .calc b{max-width:66%}
+}
+@media(max-width:390px){
+  .tabs button{font-size:12px;padding:0 6px;gap:4px}
+  #allCount{font-size:11px}
+  #import{padding:0 9px;font-size:12px}
+  #manage{padding:0 7px}
+  .brand{font-size:17px}
+  .brand img{width:31px;height:31px}
+  #period{font-size:11px}
+  .metric:not(.balance){padding-inline:11px}
+  .metric:not(.balance) small{font-size:11px}
+  .row{padding:12px}
+}
+@media(max-width:345px){
+  #import svg,#allCount{display:none}
+  .tabs button{padding:0 4px}
+  h1{font-size:24px}
+}
+</style>
+  
+  
+  
+</head>
+<body><div id="tryout" style="--trial:#123f35">
+  <style>
+  #tryout{background:#e8f1eb;color:#172f35;padding:15px;font:15px/1.45 "Segoe UI",sans-serif}
+  #tryout [hidden]{display:none!important}
+  #tryout .wrapt{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;max-width:1070px;margin:auto}
+  #tryout .question{flex:1 1 270px;max-width:680px}
+  #tryout button,#tryout .email{border:0;border-radius:10px;font:600 15px "Segoe UI",sans-serif;padding:12px 16px;min-height:44px;background:var(--trial);color:white;cursor:pointer}
+  #tryout .email{display:block;text-align:center;text-decoration:none;margin:12px 0}
+  #tryout .after .copy{background:#e8f1eb;color:var(--trial)}
+  #tryout .after p{font-size:14px;line-height:1.45;color:#354954;overflow-wrap:anywhere}
+  #tryout dialog{position:fixed;inset:0;height:fit-content;width:min(430px,94vw);max-height:88dvh;overflow:auto;background:white;color:#142e40;padding:22px;border:0;border-radius:18px;margin:auto}
+  #tryout label,#tryout .leave{display:block;margin:14px 0}
+  #tryout input:not([type=checkbox]),#tryout textarea,#tryout select{margin-top:8px;display:block;padding:11px;width:100%;font:16px "Segoe UI",sans-serif;border:1px solid #879da0;border-radius:9px;color:#142e40;background:white}
+  #tryout input[type=checkbox]{display:inline-block;width:19px;height:19px;vertical-align:middle}
+  #tryout .leave{background:#edf1f0;color:#142e40;margin-bottom:0}
+  #tryout .error{color:#ab3028}
+  </style>
+  <div class="wrapt"><div class="question"><b>Проверка на примере · 3 минуты</b><br>Используйте только учебные данные. После обновления страницы изменения исчезнут.</div>
+  <button class="begin intro">Получить задание</button><button class="finish" hidden>Дать ответ</button></div>
+  <dialog aria-label="Результат проверки"><form><strong>Откройте возврат 75128104. Сколько рублей осталось без покрытия после сторно?</strong><label>Ваш ответ, ₽<input name="answer" inputmode="decimal" autocomplete="off"></label>
+  <label><input type="checkbox" name="gaveup"> Не удалось выполнить</label>
+  <div class="error" role="alert"></div><button type="submit">Дальше</button></form>
+  <div class="after" hidden><b>Пробная цена — 1 990 ₽ за сверку одного месяца.</b>
+  <label>Какой следующий шаг вам подходит?<select><option>Пока не решил</option><option>Хочу обсудить платный пилот</option><option>Попробую бесплатно</option><option>Останусь при своём способе</option></select></label>
+  <label>Как часто вы решаете такую задачу?<select class="frequency"><option>Не указано</option><option>Каждую неделю</option><option>Каждый месяц</option><option>Реже</option><option>Только знакомлюсь</option></select></label>
+  <label>Текст письма<textarea rows="4" readonly></textarea></label>
+  <p>Откроется черновик для «Лаборатории Борисова» (anton.borisov.08@gmail.com). Только после отправки в почтовом приложении мы увидим ваш адрес и текст. Вложения не добавляются. Обратная связь добровольная, оплаты нет.</p>
+  <a class="email">Открыть письмо с отзывом</a>
+  <button type="button" class="copy">Скопировать текст</button></div>
+  <button type="button" class="leave">Закрыть</button></dialog></div>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-6 6 6-6 6 6M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3.5"/><path d="M4 5.5v13c0 4.7 16 4.7 16 0v-13M4 12c0 4.7 16 4.7 16 0"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="review" viewBox="0 0 24 24"><path d="M12 7v6m0 4v.1"/><circle cx="12" cy="12" r="9.5"/></symbol>
+    <symbol id="closed" viewBox="0 0 24 24"><path d="m7.5 12 3 3 6-6"/><circle cx="12" cy="12" r="9.5"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="sort" viewBox="0 0 24 24"><path d="M7 20V4m-4 4 4-4 4 4m6-4v16m-4-4 4 4 4-4"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTQiIGZpbGw9IiMxMjNmMzUiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNkM2Y2NmYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMi40NSIgZD0iTTI0IDcgOSAxNXYxN2wxNSA5IDE1LTlWMTVaTTkgMTVsMTUgOSAxNS05TTI0IDI0djE3TTE2LjUgMTEgMzIgMTkuNXY2Ii8+PC9zdmc+Cg==" alt="" width="42" height="42">Где товар?</div>
+      <span class="market">Ozon FBS</span>
+      <button id="manage" class="quiet" aria-label="Данные" title="Данные и образцы"><svg><use href="#database"/></svg><span>Данные</span></button>
+      <button id="import" class="primary"><svg><use href="#upload"/></svg>Загрузить CSV</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading">
+      <div>
+        <h1>Сверка возвратов</h1>
+        <div class="caption"><span id="origin"></span><span id="period"></span></div>
+      </div>
+      <button id="export" title="Выгрузить отфильтрованные позиции" aria-label="Выгрузить CSV"><svg><use href="#download"/></svg><span>Выгрузить CSV</span></button>
+    </div>
+    <p id="storage" class="warn" hidden></p>
+    <section id="metrics" aria-label="Итоги по всем позициям">
+      <button class="metric balance" data-group="open">
+        <svg class="art" viewBox="0 0 180 130" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round">
+            <path stroke-dasharray="4 5" d="M-5 112h66c22 0 21-25 5-25H47c-25 0-19-33-2-33h14"/>
+            <circle cx="63" cy="54" r="4"/>
+            <g transform="translate(78 13)">
+              <path fill="#d3f66f" fill-opacity=".08" d="M43 0 0 22v51l43 24 43-24V22Z"/>
+              <path d="m0 22 43 23 43-23M43 45v52M29 7l43 23v17l-13 7V37L16 14Z"/>
+              <path d="M9 65l15 8m-15-14 8 4"/>
+            </g>
+          </g>
+        </svg>
+        <span>Остаток без покрытия</span>
+        <strong id="gap"></strong>
+        <small id="openCount"></small>
+      </button>
+      <button class="metric check" data-group="review">
+        <span><svg><use href="#review"/></svg>Проверить</span>
+        <strong id="reviewCount"></strong>
+        <small>Вне расчёта</small>
+      </button>
+      <button class="metric done" data-group="closed">
+        <span><svg><use href="#closed"/></svg>Закрыто</span>
+        <strong id="closedCount"></strong>
+        <small>Принято или покрыто</small>
+      </button>
+    </section>
+    <section id="work" aria-label="Позиции">
+      <div class="tools">
+        <div class="tabs" role="group" aria-label="По статусу">
+          <button data-group="all">Все <span id="allCount"></span></button>
+          <button data-group="open">Открытые</button>
+          <button data-group="review">Проверить</button>
+          <button data-group="closed">Закрытые</button>
+        </div>
+        <label class="field search"><svg><use href="#search"/></svg><input id="query" type="search" placeholder="Товар, артикул, номер" aria-label="Найти товар, артикул, номер возврата или операции"></label>
+        <label class="field sort"><svg><use href="#sort"/></svg>
+          <select id="order" aria-label="Сортировка"><option value="new">Сначала новые</option><option value="gap">По остатку</option><option value="old">Сначала старые</option></select>
+        </label>
+      </div>
+      <div class="list">
+        <div class="columns labels" aria-hidden="true"><span>Товар</span><span>Возврат</span><span>Принято</span><span>Начислено</span><span>Остаток</span><span>Статус</span></div>
+        <div id="rows"></div>
+        <div id="empty" hidden><h2 id="emptyTitle"></h2><p id="emptyHint"></p><button id="reset"></button></div>
+        <button id="more" hidden>Показать ещё</button>
+      </div>
+      <div class="foot">
+        <span id="shown" aria-live="polite"></span>
+        <span>Итоги сверху учитывают все позиции</span>
+      </div>
+    </section>
+  </main>
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <div class="modalBar"><h2 id="modalTitle"></h2><button class="quiet" id="dismiss" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
+    <div id="body"></div>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+<script>(function(localStorage){
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.Returns = api;
+})(globalThis, function () {
+  'use strict';
+  const schema = {
+    returns: ['Возвраты', 'возврат;дата;артикул;товар;количество;цена'],
+    receipts: ['Приёмка', 'операция;дата;возврат;артикул;количество'],
+    credits: ['Начисления', 'операция;дата;возврат;артикул;тип;сумма']
+  };
+  const sources = Object.keys(schema);
+  const maxBytes = 2 * 1024 * 1024;
+  const fail = msg => { throw new Error(msg); };
+
+  function decode(buffer) {
+    if (buffer.byteLength > maxBytes) fail('Размер файла превышает 2 МБ.');
+    try {
+      return new TextDecoder('utf-8', { fatal: true }).decode(buffer);
+    } catch {
+      return new TextDecoder('windows-1251', { fatal: true }).decode(buffer);
+    }
+  }
+
+  // Track physical line numbers even when a quoted product name contains a line break.
+  function read(text) {
+    const s = text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+    if (/[\x00-\x08\x0B\x0C\x0E-\x1F\uFFFD]/.test(s)) fail('Проверьте кодировку файла. Нужен UTF-8 или Windows-1251.');
+    const counts = {';':0, '\t':0, ',':0};
+    let quoted = false;
+    for (let i = Math.max(0, s.search(/\S/)); i < s.length; i++) {
+      const ch = s[i];
+      if (ch === '"') quoted = !quoted;
+      if (quoted) continue;
+      if (ch === '\n') break;
+      if (ch in counts) counts[ch]++;
+    }
+    const sep = Object.keys(counts).sort((a,b) => counts[b] - counts[a])[0];
+    const list = [];
+    let line = 1, start = 1, row = [], field = '', quote = false, ended = false;
+    for (let i = 0; i <= s.length; i++) {
+      const c = i === s.length ? '\n' : s[i];
+      if (quote) {
+        if (c === '"') {
+          if (s[i + 1] === '"') { field += '"'; i++; }
+          else { quote = false; ended = true; }
+        } else {
+          if (c === '\n') line++;
+          field += c;
+        }
+      } else if (c === sep || c === '\n') {
+        row.push(field.trim());
+        field = '';
+        ended = false;
+        if (row.length > 200) fail('Строка ' + start + '. Поддерживается до 200 столбцов.');
+        if (c === '\n') {
+          if (row.length !== 1 || row[0]) list.push({ line: start, row });
+          row = [];
+          start = ++line;
+          if (list.length > 10001) fail('Более 10 000 строк в файле.');
+        }
+      } else if (c === '"' && !field && !ended) {
+        quote = true;
+      } else if (ended || c === '"') {
+        fail('Строка ' + line + '. Проверьте кавычки.');
+      } else {
+        field += c;
+      }
+    }
+    if (quote) fail('Строка ' + start + '. Не закрыты кавычки.');
+    return list;
+  }
+
+  function parseDate(value) {
+    const iso = value.replace(/^(\d\d)\.(\d\d)\.(\d{4})$/, '$3-$2-$1');
+    const t = Date.parse(iso + 'T00:00:00Z');
+    if (!/^\d{4}-\d\d-\d\d$/.test(iso) || !Number.isFinite(t) ||
+        new Date(t).toISOString().slice(0, 10) !== iso) fail('Укажите дату в формате ДД.ММ.ГГГГ или ГГГГ-ММ-ДД.');
+    return iso;
+  }
+
+  function money(value) {
+    const m = /^(\d{1,12}|\d{1,3}(?:[ \u00A0\u202F]\d{3}){1,3})(?:[.,](\d{1,2}))?$/.exec(value);
+    if (!m) fail('Ожидается положительная сумма в рублях, например 1250,50. Для сторно укажите тип «сторно» и положительную сумму.');
+    const amount = BigInt(m[1].replace(/\s/g, '') + (m[2] || '').padEnd(2, '0'));
+    if (amount === 0n) fail('Сумма должна быть больше нуля.');
+    return amount;
+  }
+
+  function inspect(source, text) {
+    const data = read(text), expected = schema[source][1].split(';');
+    const header = data.shift()?.row || [];
+    if (!header.length) fail('Файл пуст. Нужна строка заголовков.');
+    if (header.length < expected.length) {
+      fail('В файле ' + header.length + ' столбцов. Нужно хотя бы ' + expected.length +
+        '. Проверьте разделитель и обязательные столбцы.');
+    }
+    if (header.some(h => h.length > 250)) fail('Ограничьте заголовки столбцов 250 символами.');
+    for (const {row, line} of data) {
+      if (row.length !== header.length) {
+        fail('Строка ' + line + '. Столбцов в строке ' + row.length + ', в заголовке ' +
+          header.length + '. Проверьте разделители и кавычки.');
+      }
+    }
+    const names = header.map(name => name.toLowerCase());
+    const choices = expected.map(name => {
+      const i = names.indexOf(name);
+      return i >= 0 && names.lastIndexOf(name) === i ? i : null;
+    });
+    const direct = header.length === expected.length && choices.every(i => i !== null);
+    return {source, expected, header, data, choices, direct};
+  }
+
+  function validateMapping(table, choices) {
+    const {expected, header} = table;
+    if (!Array.isArray(choices) || choices.length !== expected.length) fail('Выберите столбцы для всех полей.');
+    const used = new Map(), missing = [];
+    for (const [j, name] of expected.entries()) {
+      const i = choices[j];
+      if (!Number.isInteger(i) || i < 0 || i >= header.length) {
+        missing.push('«' + name + '»');
+        continue;
+      }
+      if (used.has(i)) {
+        fail('Столбец № ' + (i + 1) + ' выбран для полей «' + used.get(i) + '» и «' + name + '». Выберите разные столбцы.');
+      }
+      used.set(i, name);
+    }
+    if (missing.length) fail('Выберите столбцы для полей ' + missing.join(', ') + '.');
+  }
+
+  function parseMapped(table, choices) {
+    validateMapping(table, choices);
+    const {source, data, expected} = table;
+    return data.map(({ line, row }) => {
+      try {
+        const fields = Object.fromEntries(expected.map((name, i) => [name, row[choices[i]]]));
+        for (const [k,v] of Object.entries(fields)) {
+          if (!v) fail('Пустое поле «' + k + '».');
+          if (v.length > (k === 'товар' ? 350 : 100)) fail('Слишком длинное поле «' + k + '».');
+          if (k !== 'товар' && /[\t\n]/.test(v)) fail('Проверьте поле «' + k + '».');
+        }
+        const {возврат: id, операция: op, артикул: sku, товар: name, количество: count} = fields;
+        const key = JSON.stringify([id, sku]);
+        const date = parseDate(fields.дата);
+        let kind = schema[source][0], qty = 0, amount = 0n;
+        if (source !== 'credits') {
+          if (!/^\d{1,9}$/.test(count) || Number(count) === 0) fail('Количество должно быть целым от 1 до 999 999 999.');
+          qty = Number(count);
+        }
+        if (source === 'credits') {
+          kind = fields.тип.toLowerCase();
+          if (!['начисление', 'сторно'].includes(kind)) fail('Тип операции должен быть «начисление» или «сторно».');
+          amount = money(fields.сумма);
+        }
+        if (source === 'returns') amount = money(fields.цена);
+        return { source, line, key, id, sku, name, op, date, kind, qty, amount };
+      } catch (e) {
+        fail('Строка ' + line + '. ' + e.message);
+      }
+    });
+  }
+
+  function parse(source, text) {
+    const table = inspect(source, text);
+    if (!table.direct) fail('Нужны столбцы «' + table.expected.join('», «') + '». Сопоставьте поля в окне загрузки.');
+    return parseMapped(table, table.choices);
+  }
+
+  // Persist only matched fields. Blank lines preserve source line numbers even
+  // when a discarded field contained a line break. The old storage format works.
+  function prepareFile(table, choices) {
+    const rows = parseMapped(table, choices);
+    let text = table.expected.join(';') + '\n', next = 2;
+    for (const {line, row} of table.data) {
+      const record = choices.map(i => '"' + row[i].replace(/"/g, '""') + '"').join(';');
+      text += '\n'.repeat(line - next) + record + '\n';
+      next = line + 1 + (record.match(/\n/g) || []).length;
+    }
+    return {rows, text};
+  }
+
+  function parseAll(texts) {
+    return Object.fromEntries(sources.map(s => {
+      try { return [s, parse(s, texts[s])]; }
+      catch (e) { fail(schema[s][0] + '. ' + e.message); }
+    }));
+  }
+
+  function reconcile(parsed) {
+    const positions = new Map(), identities = new Map();
+    for (const s of sources) {
+      for (const sourceRow of parsed[s]) {
+        const {key, id, sku, op} = sourceRow;
+        if (!positions.has(key)) positions.set(key, {key, id, sku, lines: [], problems: new Set()});
+        const line = {...sourceRow};
+        positions.get(key).lines.push(line);
+        // Operation IDs are unique within each ledger, even across return numbers.
+        const identity = JSON.stringify([s, op || key]);
+        if (!identities.has(identity)) identities.set(identity, []);
+        identities.get(identity).push(line);
+      }
+    }
+    for (const rows of identities.values()) {
+      if (rows.length === 1) continue;
+      const first = rows[0];
+      const same = rows.every(row => ['key','date','qty','kind','amount','name'].every(k => row[k] === first[k]));
+      for (const row of rows) {
+        if (same) {
+          if (row !== first) row.duplicateOf = first.line;
+        } else {
+          row.conflict = true;
+          positions.get(row.key).problems.add(row.op
+            ? 'У операции «' + row.op + '» разные данные в файле «' + schema[row.source][0] + '».'
+            : 'По одному возврату и артикулу несколько разных строк возврата.');
+        }
+      }
+    }
+    return [...positions.values()].map(item => {
+      const { lines, problems } = item;
+      const rows = lines.filter(r => !r.duplicateOf && !r.conflict);
+      const base = rows.find(r => r.source === 'returns');
+      if (!base && !lines.some(r => r.source === 'returns')) problems.add('Нет строки возврата с этой парой номера и артикула.');
+      if (base && rows.some(r => r.date < base.date)) problems.add('Есть операция раньше даты возврата.');
+      const received = rows.filter(r => r.source === 'receipts').reduce((n,r) => n + r.qty, 0);
+      const credit = rows.filter(r => r.source === 'credits').reduce((n,r) =>
+        n + (r.kind === 'сторно' ? -r.amount : r.amount), 0n);
+      const missing = base ? base.qty - received : null;
+      const expected = base ? BigInt(missing) * base.amount : null;
+      if (base && missing < 0) problems.add('Принято больше единиц, чем указано в возврате.');
+      if (credit < 0n) problems.add('Сторно превышает начисления.');
+      if (base && missing >= 0 && credit > expected) problems.add('Начислено больше оценки непринятых единиц.');
+      const gap = problems.size ? null : expected - credit;
+      const status = gap === null ? 'Проверить' : gap === 0n ? (missing ? 'Покрыто' : 'Принято')
+        : (credit > 0n || received > 0) ? 'Частично' : 'Нет покрытия';
+      const group = gap === null ? 'review' : gap === 0n ? 'closed' : 'open';
+      const name = base?.name || lines.find(r => r.name)?.name || 'Без строки возврата';
+      const date = base?.date || lines.reduce((d,r) => r.date < d ? r.date : d, lines[0].date);
+      const duplicates = lines.filter(r => r.duplicateOf).length;
+      const search = [item.id, item.sku, ...new Set(lines.flatMap(r => [r.op, r.name]).filter(Boolean))].join(' ').toLowerCase();
+      return {...item, problems: [...problems], base, name, date, received, credit, missing, expected,
+              gap, status, group, duplicates, search };
+    });
+  }
+
+  function summary(items) {
+    const out = { gap: 0n, open: 0, closed: 0, review: 0, duplicates: 0, all: items.length };
+    for (const item of items) {
+      out[item.group]++;
+      out.duplicates += item.duplicates;
+      if (item.group === 'open') out.gap += item.gap;
+    }
+    return out;
+  }
+
+  function filter(items, group, query, sort) {
+    const terms = query.toLowerCase().trim().split(/\s+/);
+    const matches = items.filter(x => (group === 'all' || x.group === group) && terms.every(t => x.search.includes(t)));
+    return matches.sort((a,b) => {
+      if (sort === 'gap') {
+        const x = a.gap ?? -1n, y = b.gap ?? -1n;
+        if (x !== y) return x > y ? -1 : 1;
+      }
+      return (sort === 'old' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date)) ||
+        a.id.localeCompare(b.id) || a.sku.localeCompare(b.sku);
+    });
+  }
+
+  function dateRu(iso) { return iso.split('-').reverse().join('.'); }
+  function decimal(cents) {
+    const digits = (cents < 0n ? -cents : cents).toString().padStart(3, '0');
+    return (cents < 0n ? '-' : '') + digits.slice(0, -2) + ',' + digits.slice(-2);
+  }
+
+  // Escape every untrusted text cell; amounts below are generated from BigInt.
+  function cell(value) {
+    const raw = String(value).replace(/[\n\r\t]+/g, ' ');
+    const safe = /^[\s\u0000-\u001f\u200B-\u200F\uFEFF]*[=+\-@＝＋－＠]/.test(raw) ? "'" + raw : raw;
+    return '"' + safe.replace(/"/g, '""') + '"';
+  }
+  function exportCSV(items) {
+    const header = 'Возврат;Артикул;Товар;Дата возврата;Статус;Количество;Принято;Цена за шт., ₽;Начислено нетто, ₽;Остаток, ₽;Причины проверки;Повторы;Строки возвратов;Строки приёмки;Строки начислений';
+    const rows = items.map(x => {
+      const valid = x.group !== 'review';
+      return [cell(x.id), cell(x.sku), cell(x.name), x.base ? dateRu(x.base.date) : '', cell(x.status),
+        x.base?.qty ?? '', valid ? x.received : '', x.base ? decimal(x.base.amount) : '',
+        valid ? decimal(x.credit) : '', valid ? decimal(x.gap) : '', cell(x.problems.join(' ')), x.duplicates,
+        ...sources.map(s => cell(x.lines.filter(r => r.source === s).map(r => r.line).join(', ')))].join(';');
+    });
+    return '\uFEFF' + [header, ...rows, ''].join('\r\n');
+  }
+
+  return { schema, sources, decode, inspect, prepareFile, parse, parseAll, reconcile, filter, summary, decimal, dateRu, exportCSV };
+});
+
+;
+globalThis.ReturnsDemo = {
+  "returns": "возврат;дата;артикул;товар;количество;цена\n75128419;08.12.2026;BK-42;Рюкзак городской, графит;2;3490\n75128388;08.12.2026;LT-08;Лампа настольная;1;2150\n75128104;07.12.2026;TM-01;Термос стальной, 1 л;2;1790\n75128062;07.12.2026;CV-14;Чехол для ноутбука;1;1490\n75127654;06.12.2026;CB-02;Кабель USB-C, 2 м;3;615,50\n75127402;05.12.2026;BR-10;Блокнот в клетку;1;450\n75127350;04.12.2026;TM-01;Термос стальной, 1 л;1;1790\n75127092;03.12.2026;MS-21;Мышь беспроводная;2;1590\n75126630;02.12.2026;LT-08;Лампа настольная;1;2150\n75126217;01.12.2026;CV-14;Чехол для ноутбука;1;1490",
+  "receipts": "операция;дата;возврат;артикул;количество\nP-540;09.12.2026;75128388;LT-08;1\nP-538;08.12.2026;75128104;TM-01;1\nP-525;08.12.2026;75127654;CB-02;2\nP-525;08.12.2026;75127654;CB-02;2\nP-521;07.12.2026;75127402;BR-10;2\nP-519;07.12.2026;75127092;MS-21;2\nP-512;04.12.2026;75126217;CV-14;1\nP-518;06.12.2026;75126912;CL-04;1",
+  "credits": "операция;дата;возврат;артикул;тип;сумма\nC-291;10.12.2026;75128104;TM-01;начисление;800\nC-294;11.12.2026;75128104;TM-01;сторно;200\nC-284;09.12.2026;75128062;CV-14;начисление;1490\nC-277;07.12.2026;75127350;TM-01;начисление;1790\nC-282;09.12.2026;75127350;TM-01;сторно;1790\nC-271;05.12.2026;75126630;LT-08;начисление;2150"
+};
+
+;
+'use strict';
+const R = globalThis.Returns;
+const $ = id => document.getElementById(id);
+const html = value => String(value).replace(/[&<>"']/g, c =>
+  ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
+const icon = id => '<svg aria-hidden="true"><use href="#' + id + '"/></svg>';
+const num = new Intl.NumberFormat('ru-RU');
+const rub = value => {
+  if (value === null) return '—';
+  const [whole, fraction] = R.decimal(value).split(',');
+  return num.format(BigInt(whole)) + (fraction === '00' ? '' : ',' + fraction) + ' ₽';
+};
+const badge = x => '<span class="badge ' + x.group + '">' + x.status + '</span>';
+const plural = n => n % 10 === 1 && n % 100 !== 11 ? 'позиция' :
+  [2,3,4].includes(n % 10) && ![12,13,14].includes(n % 100) ? 'позиции' : 'позиций';
+const storageKey = 'gde-tovar-fbs.v1';
+let items = [], visible = [], stats, mode, group, limit, timer;
+function notify(msg) {
+  $('notice').textContent = msg;
+  $('notice').hidden = false;
+  clearTimeout(timer);
+  timer = setTimeout(() => $('notice').hidden = true, 4600);
+}
+function warning(msg) {
+  $('storage').hidden = !msg;
+  $('storage').textContent = msg;
+}
+function save(filename, content) {
+  const mime = 'text/csv';
+  try {
+    if (typeof window.Pilot?.saveText === 'function') window.Pilot.saveText(filename, mime, content);
+    else {
+      const url = URL.createObjectURL(new Blob([content], {type:mime + ';charset=utf-8'}));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+    }
+  } catch {
+    const msg = 'Не удалось сохранить CSV. Проверьте доступ к файлам.';
+    if ($('modal').open) $('body').prepend(Object.assign(document.createElement('p'), {className:'warn', textContent:msg}));
+    else notify(msg);
+  }
+}
+function dialog(title, content) {
+  $('modalTitle').textContent = title;
+  $('body').innerHTML = content;
+  if (!$('modal').open) $('modal').showModal();
+  $('dismiss').focus({preventScroll:true});
+  $('modal').scrollTop = 0;
+}
+$('dismiss').onclick = () => $('modal').close();
+$('modal').addEventListener('close', () => $('body').replaceChildren());
+window.pilotBack = () => {
+  if (!$('modal').open) return false;
+  $('modal').close();
+  return true;
+};
+
+function load(nextMode, positions) {
+  mode = nextMode;
+  items = positions;
+  stats = R.summary(items);
+  $('origin').textContent = {demo:'Пример данных', user:'Ваши данные', empty:'Нет данных'}[mode];
+  const dates = items.filter(x => x.base).map(x => x.date).sort();
+  $('period').textContent = dates.length ? R.dateRu(dates[0]) +
+    (dates[0] !== dates[dates.length - 1] ? ' — ' + R.dateRu(dates[dates.length - 1]) : '') : '';
+  $('period').title = 'Даты однозначно определённых возвратов';
+  $('gap').textContent = rub(stats.gap);
+  $('openCount').textContent = 'Открытые позиции · ' + stats.open;
+  for (const k of ['review','closed','all']) $(k + 'Count').textContent = num.format(stats[k]);
+  reset();
+}
+function reset() {
+  $('query').value = '';
+  $('order').value = 'new';
+  group = 'all';
+  render();
+}
+function render(append = false) {
+  if (!append) {
+    limit = 0;
+    visible = R.filter(items, group, $('query').value, $('order').value);
+    $('rows').replaceChildren();
+    document.querySelectorAll('.tabs button').forEach(btn =>
+      btn.setAttribute('aria-pressed', btn.dataset.group === group));
+  }
+  const start = limit;
+  limit = Math.min(visible.length, limit + 60);
+  $('rows').insertAdjacentHTML('beforeend', visible.slice(start, limit).map((x,i) => {
+    const valid = x.group !== 'review';
+    const date = x.base ? R.dateRu(x.date) : 'Нет даты возврата';
+    return `<button class="columns row" data-index="${start+i}">
+      <span class="product"><b>${html(x.name)}</b><small>${html(x.sku)}${x.duplicates ? ' · Повторы: ' + x.duplicates : ''}</small></span>
+      <span class="number"><span>№ ${html(x.id)}</span><small>${date}</small></span>
+      <span class="value"><small>Принято</small>${valid ? x.received + ' из ' + x.base.qty : '—'}</span>
+      <span class="value"><small>Начислено</small>${valid ? rub(x.credit) : '—'}</span>
+      <span class="value remaining"><small>Остаток</small>${rub(x.gap)}</span>
+      ${badge(x)}${icon('next')}</button>`;
+  }).join(''));
+  $('shown').textContent = 'Показано ' + limit + ' из ' + visible.length;
+  $('more').hidden = limit >= visible.length;
+  $('export').disabled = !visible.length;
+  $('empty').hidden = !!visible.length;
+  if (!visible.length) {
+    $('emptyTitle').textContent = items.length ? 'Позиции не найдены' : 'Загрузите данные для сверки';
+    $('emptyHint').textContent = items.length ? 'Измените запрос или выберите другой статус.' : 'Понадобятся три CSV по нашим образцам.';
+    $('reset').textContent = items.length ? 'Сбросить фильтры' : 'Загрузить CSV';
+    $('reset').onclick = items.length ? reset : importDialog;
+  }
+}
+document.querySelectorAll('[data-group]').forEach(btn => btn.onclick = () => {
+  group = btn.dataset.group; render();
+});
+$('query').oninput = () => render();
+$('order').onchange = () => render();
+$('more').onclick = () => render(true);
+$('rows').onclick = e => {
+  const btn = e.target.closest('[data-index]');
+  if (btn) details(visible[btn.dataset.index]);
+};
+$('export').onclick = () => save('sverka-' + group + '.csv', R.exportCSV(visible));
+function details(x) {
+  const calc = x.group === 'review'
+    ? '<div class="warn"><b>Позиция исключена из расчёта</b>' + x.problems.map(note => '<p>' + html(note) + '</p>').join('') + '</div>'
+    : `<div class="calc">
+        <div><span>Не принято</span><b>${x.base.qty} − ${x.received} = ${x.missing} шт.</b></div>
+        <div><span>Оценка</span><b>${x.missing} × ${rub(x.base.amount)} = ${rub(x.expected)}</b></div>
+        <div><span>Начислено за вычетом сторно</span><b>${rub(x.credit)}</b></div>
+        <div><b>Остаток</b><b>${rub(x.expected)} − ${rub(x.credit)} = ${rub(x.gap)}</b></div>
+      </div>`;
+  const lines = x.lines.slice().sort((a,b) => a.date.localeCompare(b.date)).map(r => {
+    let desc = r.source === 'credits' ? (r.kind === 'сторно' ? 'Сторно −' : 'Начисление +') + rub(r.amount)
+      : r.source === 'returns' ? html(r.name) + ', ' + r.qty + ' шт. × ' + rub(r.amount)
+      : 'Принято ' + r.qty + ' шт.';
+    return `<li><small>${R.dateRu(r.date)} · ${R.schema[r.source][0]} · Строка ${r.line}</small>
+      <div>${desc}${r.op ? ' · ' + html(r.op) : ''}</div>
+      ${r.conflict ? '<em>Конфликт данных</em>' : r.duplicateOf ? '<em>Повтор строки ' + r.duplicateOf + ' пропущен</em>' : ''}</li>`;
+  }).join('');
+  dialog('Возврат № ' + x.id, `<div class="between"><strong>${html(x.name)}</strong>${badge(x)}</div>
+    <p>Артикул ${html(x.sku)}</p>${calc}<h3>По строкам файлов</h3><ul class="ledger">${lines}</ul>`);
+}
+function dataDialog() {
+  dialog('Данные', `<h3>${$('origin').textContent} · ${items.length} ${plural(items.length)}</h3>
+    <p>Повторных строк пропущено: ${stats.duplicates}. Позиций вне расчёта: ${stats.review}.</p>
+    <p>После импорта в этом браузере или приложении хранится одна сверка. Ничего не отправляется в сеть. Очистка удаляет сверку, исходные файлы и выгрузки остаются у вас.</p>
+    <h3>Как считается остаток</h3>
+    <p>Количество непринятых единиц умножаем на вашу цену за штуку. Вычитаем начисления за вычетом сторно. Нулевой остаток закрывает позицию. Это оценка для внутренней проверки.</p>
+    <p>Экспорт учитывает текущий поиск и статус. Нажмите на позицию, чтобы увидеть расчёт.</p>
+    <div class="actions"><button id="samples">Образцы CSV</button>
+    ${mode !== 'demo' ? '<button id="demo">Открыть пример</button>' : ''}
+    <button id="clear" class="danger">Очистить</button></div>`);
+  $('samples').onclick = importDialog;
+  if ($('demo')) $('demo').onclick = () => mode === 'empty' ? replace('demo') : confirmData('demo');
+  $('clear').onclick = () => confirmData('empty');
+}
+function confirmData(next) {
+  const demo = next === 'demo';
+  dialog(demo ? 'Открыть пример?' : 'Очистить сверку?',
+    '<p>Текущая сверка будет удалена с устройства. Исходные файлы останутся у вас.</p><div class="actions"><button id="cancel">Отмена</button><button class="danger" id="yes">' + (demo ? 'Заменить примером' : 'Очистить') + '</button></div>');
+  $('cancel').onclick = dataDialog;
+  $('yes').onclick = () => replace(next);
+}
+$('manage').onclick = dataDialog;
+
+function replace(next, texts, prepared) {
+  let msg = '';
+  try {
+    if (next === 'user') localStorage.setItem(storageKey, JSON.stringify(texts));
+    else if (next === 'demo') localStorage.removeItem(storageKey);
+    else localStorage.setItem(storageKey, 'empty');
+  } catch {
+    if (next === 'user') {
+      $('preview').textContent = 'Не удалось сохранить сверку. Проверьте доступ к локальному хранилищу и свободное место. Текущая сверка не изменена.';
+      $('preview').className = 'error';
+      return;
+    }
+    msg = 'Не удалось обновить хранилище. Изменения действуют до перезагрузки. Предыдущие данные могут оставаться на устройстве.';
+  }
+  warning(msg);
+  load(next, next === 'demo' ? R.reconcile(R.parseAll(ReturnsDemo)) : prepared || []);
+  $('modal').close();
+  window.scrollTo(0,0);
+  if (!msg) notify(next === 'user' ? 'Сверка сохранена на устройстве' : next === 'demo' ? 'Открыт пример' : 'Сверка очищена');
+}
+
+// A custom file stays outside the candidate reconciliation until the user
+// confirms this exact selection. Editing any field cancels its confirmation.
+function showMapper(table, mount, update) {
+  const {source:s, expected, header, data} = table;
+  const names = header.map(name => name.toLowerCase());
+  const duplicates = names.some((name, i) => names.indexOf(name) !== i);
+  const labels = {
+    'возврат':'№ возврата', 'артикул':'Артикул', 'товар':'Товар', 'количество':'Количество',
+    'цена':'Цена за шт.', 'дата':'Дата', 'операция':'№ операции', 'тип':'Тип операции', 'сумма':'Сумма'
+  };
+  const selectFields = expected.map((field,j) => {
+    const options = header.map((name,i) => {
+      const sample = data[0]?.row[i];
+      const hint = sample ? ' · ' + sample.slice(0,40) + (sample.length > 40 ? '…' : '') : '';
+      return `<option value="${i}" ${table.choices[j] === i ? 'selected' : ''}>${i+1}. ${html(name || 'Без названия')}${html(hint)}</option>`;
+    });
+    return `<label class="mapping-field"><span>${labels[field]}</span>
+      <select id="map-${s}-${j}" aria-label="${R.schema[s][0]} · ${labels[field]}">
+      <option value="">Выберите столбец</option>${options.join('')}</select></label>`;
+  }).join('');
+  mount.innerHTML = `<details class="mapping" id="mapping-${s}" ${table.direct ? '' : 'open'}>
+    <summary></summary>
+    <p>Выберите столбец для каждого поля. После названия показан пример из первой строки.</p>
+    ${duplicates ? '<p class="attention">Есть одинаковые заголовки. Сравните номера столбцов и значения.</p>' : ''}
+    ${selectFields}
+    <div id="sample-${s}" class="sample-data"></div>
+    <p id="error-${s}" class="error" role="status"></p>
+    <button class="primary" id="confirm-${s}">Подтвердить столбцы</button>
+  </details>`;
+  const panel = $('mapping-' + s), title = panel.querySelector('summary');
+  const fields = [...panel.querySelectorAll('select')];
+  const error = $('error-' + s), confirm = $('confirm-' + s), sample = $('sample-' + s);
+  let candidate;
+  function accept() {
+    if (!candidate) return;
+    update(candidate);
+    title.textContent = 'Столбцы проверены · Изменить';
+    confirm.hidden = true;
+    panel.open = false;
+  }
+  function check() {
+    candidate = null;
+    update(null);
+    confirm.hidden = false;
+    confirm.disabled = true;
+    title.textContent = 'Сопоставить столбцы';
+    error.textContent = '';
+    const selected = fields.map(field => field.value === '' ? null : Number(field.value));
+    const unused = header.length - new Set(selected.filter(i => i !== null)).size;
+    const first = data.slice(0,2);
+    const shorten = value => html(value.length > 100 ? value.slice(0,100) + '…' : value);
+    sample.innerHTML = first.length ? `<table>
+      <caption>Предпросмотр</caption>
+      <thead><tr><th>Поле</th>${first.map(r => '<th>Строка ' + r.line + '</th>').join('')}</tr></thead>
+      <tbody>${expected.map((key,j) => `<tr><th>${labels[key]}</th>${first.map(r => {
+        const i = selected[j];
+        return '<td>' + (i === null ? '—' : shorten(r.row[i]) || '<em>Пусто</em>') + '</td>';
+      }).join('')}</tr>`).join('')}</tbody></table>` : '<p>Заголовок без строк данных.</p>';
+    if (unused) sample.insertAdjacentHTML('beforeend', '<small>Столбцов вне сверки: ' + unused + '. Они не сохранятся.</small>');
+    try {
+      candidate = R.prepareFile(table, selected);
+      confirm.disabled = false;
+    } catch (e) {
+      error.textContent = e.message;
+      panel.open = true;
+    }
+  }
+  fields.forEach(field => field.onchange = check);
+  confirm.onclick = accept;
+  check();
+  if (table.direct && candidate) accept();
+}
+
+function importDialog() {
+  const texts = {}, parsed = {};
+  let prepared;
+  const entries = R.sources.map(s => `
+    <div class="file">
+      <div class="between"><b>${R.schema[s][0]}</b><button class="sample" data-sample="${s}">${icon('download')} Образец</button></div>
+      <small>${R.schema[s][1].split(';').join(' · ')}</small>
+      <div class="pick"><label class="picker">Выбрать CSV<input id="file-${s}" type="file" accept=".csv,text/csv,text/plain" aria-label="${R.schema[s][0]}"></label>
+      <span id="info-${s}">Файл не выбран</span></div>
+      <div id="mount-${s}"></div>
+    </div>`).join('');
+  dialog('Загрузить CSV', `<p>Загрузите наши образцы или сопоставьте столбцы своего CSV. Прямой импорт исходных XLSX Ozon не подтверждён. Сначала сохраните нужные листы в CSV.</p>
+    <details><summary>Формат и правила сверки</summary>
+      <p>Один магазин и период. CSV в UTF-8 или Windows-1251, до 2 МБ и 10 000 строк каждый. Разделитель — точка с запятой, запятая или табуляция. Дата — ДД.ММ.ГГГГ. Для пустого файла оставьте заголовок.</p>
+      <p>Одна строка возврата на пару «возврат + артикул». Цена — ваша оценка за штуку в рублях. Номера и артикулы должны совпадать с учётом регистра и начальных нулей.</p>
+      <p>В приёмке и начислениях нужен уникальный номер операции на строку в пределах файла. Тип — «начисление» или «сторно», сумма положительная. Одинаковые повторы пропускаются. Конфликты исключаются из итога.</p>
+    </details>${entries}
+    <p id="preview" aria-live="polite">Выберите все три файла. Загрузка заменит текущую сверку.</p>
+    <button id="apply" class="primary" disabled>Заменить сверку</button>`);
+  document.querySelectorAll('[data-sample]').forEach(btn => btn.onclick = () => {
+    const s = btn.dataset.sample;
+    save(s + '.csv', '\uFEFF' + ReturnsDemo[s].replaceAll('\n', '\r\n') + '\r\n');
+  });
+  const preview = $('preview'), apply = $('apply');
+  function refresh() {
+    prepared = null;
+    apply.disabled = true;
+    preview.className = '';
+    if (!R.sources.every(s => parsed[s])) {
+      const pending = R.sources.filter(s => !parsed[s]).map(s => R.schema[s][0]);
+      preview.textContent = 'Выберите файл и проверьте столбцы для таблиц: ' + pending.join(', ') + '.';
+      return;
+    }
+    prepared = R.reconcile(parsed);
+    const total = R.summary(prepared);
+    preview.textContent = !total.all ? 'Все файлы пусты. Добавьте строки данных.' :
+      'Позиций: ' + total.all + '. Проверить: ' + total.review + '. Пропущено повторов: ' + total.duplicates + '. Остаток: ' + rub(total.gap) + '. Текущая сверка будет заменена.';
+    apply.disabled = !total.all;
+  }
+  for (const s of R.sources) {
+    const input = $('file-' + s), output = $('info-' + s), mount = $('mount-' + s);
+    input.onchange = async () => {
+      const file = input.files[0];
+      mount.replaceChildren();
+      delete texts[s];
+      delete parsed[s];
+      refresh();
+      output.className = '';
+      output.textContent = file ? 'Чтение…' : 'Файл не выбран';
+      if (!file) return;
+      try {
+        if (/\.xlsx?$/i.test(file.name)) throw new Error('Сохраните лист Excel в CSV. Прямой импорт XLSX Ozon не подтверждён.');
+        if (file.size > 2 * 1024 * 1024) throw new Error('Размер файла превышает 2 МБ.');
+        const bytes = await file.arrayBuffer();
+        if (input.files[0] !== file || !input.isConnected) return;
+        const table = R.inspect(s, R.decode(bytes));
+        output.textContent = file.name + ' · строк: ' + table.data.length;
+        showMapper(table, mount, candidate => {
+          if (candidate) {
+            texts[s] = candidate.text;
+            parsed[s] = candidate.rows;
+          } else {
+            delete texts[s];
+            delete parsed[s];
+          }
+          refresh();
+        });
+      } catch (e) {
+        if (input.files[0] !== file) return;
+        output.className = 'error';
+        output.textContent = e.message;
+        refresh();
+      }
+    };
+  }
+  apply.onclick = () => { if (!apply.disabled && prepared) replace('user', texts, prepared); };
+}
+$('import').onclick = importDialog;
+try {
+  const stored = localStorage.getItem(storageKey);
+  if (stored === 'empty') load('empty', []);
+  else if (stored) load('user', R.reconcile(R.parseAll(JSON.parse(stored))));
+  else load('demo', R.reconcile(R.parseAll(ReturnsDemo)));
+} catch {
+  load('demo', R.reconcile(R.parseAll(ReturnsDemo)));
+  warning('Не удалось прочитать локальную сверку. Сейчас показан пример. Импорт заменит прежние данные.');
+}
+
+})(new class {constructor(){this.entries=new Map()} getItem(k){return this.entries.get(k)??null} setItem(k,v){this.entries.set(k,String(v))} removeItem(k){this.entries.delete(k)}});
+(function feedback([name,question,correct,price]) {
+  const panel = document.querySelector('#tryout');
+  const box = panel.querySelector('dialog');
+  const form = box.querySelector('form');
+  let started;
+  panel.querySelector('.begin').onclick=()=>{
+    started=Date.now();
+    panel.querySelector('.intro').hidden=true;
+    panel.querySelector('.finish').hidden=false;
+    panel.querySelector('.question').textContent=question;
+  };
+  panel.querySelector('.finish').onclick=()=>box.showModal();
+  box.querySelector('.leave').onclick=()=>box.close();
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const raw=form.answer.value.trim().replace(/[\s₽]/g,'').replace(',','.');
+    if (!form.gaveup.checked && !/^\d+([.]\d{1,2})?$/.test(raw)) {
+      box.querySelector('.error').textContent='Введите сумму в рублях или отметьте, что не получилось.';
+      return;
+    }
+    const result=form.gaveup.checked?'не завершено':Number(raw)===correct?'верный ответ':'другая сумма';
+    const time=Math.round((Date.now()-(started||Date.now()))/1000);
+    form.hidden=true;
+    box.querySelector('.after').hidden=false;
+    const out=box.querySelector('textarea');
+    function report(){
+      out.value=[name,result,time+' с',price,box.querySelector('select').value,box.querySelector('.frequency').value].join(' · ');
+      box.querySelector('.email').href='mailto:anton.borisov.08@gmail.com?subject='+
+        encodeURIComponent('Пилот · '+name)+'&body='+encodeURIComponent(out.value);
+    }
+    box.querySelectorAll('select').forEach(el=>el.onchange=report);
+    report();
+    box.querySelector('.copy').onclick=async()=>{
+      try {await navigator.clipboard.writeText(out.value); box.querySelector('.copy').textContent='Скопировано';}
+      catch {out.focus();out.select();box.querySelector('.copy').textContent='Скопируйте выделенную строку';}
+    };
+  };
+})(["Где товар?","Откройте возврат 75128104. Сколько рублей осталось без покрытия после сторно?",1190,"1 990 ₽ за сверку одного месяца","#123f35"]);</script></body>
+</html>

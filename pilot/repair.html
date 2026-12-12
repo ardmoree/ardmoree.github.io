@@ -1,0 +1,1126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142e40">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xfDglpK77drZx8//ZszFg+E5t1EHNYMRvAj5BEY8/E0='; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+  <title>Ремонт под контролем</title>
+  <style>:root {
+  --ink:#142e40; --muted:#586d7a; --edge:#dce4e8; --bg:#f3f6f7;
+  --accent:#ff793f; --soft:#eaf1f4;
+  color:var(--ink); background:var(--bg); font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-variant-numeric:tabular-nums; -webkit-text-size-adjust:100%;
+}
+* {box-sizing:border-box}
+body,h1,h2,h3,p {margin:0}
+body {padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+body.freeze {overflow:hidden}
+[hidden] {display:none!important}
+button,input,textarea {font:inherit;color:inherit}
+button {border:none;cursor:pointer;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 12px;border-radius:12px;font-weight:650;font-size:14px;line-height:1.28;transition:background .15s,box-shadow .15s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active {box-shadow:inset 0 0 0 50vmax #142e4010}
+button:disabled {opacity:.55;cursor:progress}
+button:focus-visible,input:focus-visible,textarea:focus-visible {outline:3px solid #347ba4;outline-offset:2px}
+button.primary {background:var(--accent);color:#152c38;padding:10px 15px}
+button.outline {background:white;border:1px solid #d5dee3;padding:10px 14px}
+button.plain {padding:0 6px}
+button.wide {width:100%}
+.icon {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap {width:min(1120px,100% - 32px);margin:auto}
+.desktop {display:none!important}
+.mast {background:white;border-bottom:1px solid var(--edge);padding-top:env(safe-area-inset-top)}
+.bar,.brand,.project,.section-title,.split,.actions,.deadline,.pair,.modalbar,.preview,.rowmeta,.foot,.status,.eyebrow,.filters {display:flex;align-items:center;gap:8px}
+.bar,.project,.section-title,.pair,.split,.preview {justify-content:space-between}
+.bar {min-height:60px}
+.bar button {width:44px;margin-right:-8px;color:var(--muted)}
+.bar .icon {width:23px;height:23px}
+.brand {font-weight:750;font-size:17px;letter-spacing:-.55px;gap:7px}
+.brand svg {width:31px;height:31px}
+.project {margin:19px 0 16px;align-items:center;gap:10px}
+.project>div,.dashboard>*,.grow,.entry>* {min-width:0}
+.eyebrow {color:var(--muted);font-size:11px;letter-spacing:1.1px;font-weight:680;text-transform:uppercase;min-height:20px}
+.demo {font-size:11px;line-height:18px;font-weight:650;border:1px solid #cbd9df;border-radius:6px;letter-spacing:.1px;padding:0 6px;text-transform:none;color:#516674;vertical-align:middle}
+h1 button {font-size:22px;letter-spacing:-.8px;font-weight:730;padding:0;min-height:34px;text-align:left;max-width:100%;border-radius:4px;line-height:1.2}
+h1 {display:flex;margin-top:3px}
+h1 span,.grow,h2,h3,.minor,.note,.pair b,.entry,.client-name,.object,.balance {overflow-wrap:anywhere}
+h1 .icon {width:17px}
+.create.outline {flex:none;font-size:12px;padding:6px 10px;gap:4px}
+.create .icon {width:16px}
+.dashboard {display:grid;grid-template-columns:100%;gap:21px}
+.budget {position:relative;overflow:hidden;isolation:isolate;border-radius:19px;padding:18px;background:var(--ink);color:#fff}
+.blueprint {position:absolute;inset:0;z-index:-1;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjYwIiB2aWV3Qm94PSIwIDAgMzAwIDI2MCIgZmlsbD0ibm9uZSI+CiA8ZGVmcz4KICAgPHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSIxNyIgaGVpZ2h0PSIxNyIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTAgMTdWMEgxNyIgc3Ryb2tlPSIjZmZmIiBvcGFjaXR5PSIuMyIvPjwvcGF0dGVybj4KIDwvZGVmcz4KIDxnIHRyYW5zZm9ybT0icm90YXRlKC0yNyAyMDAgMTAwKSIgc3Ryb2tlPSIjZmZmIj4KICA8cGF0aCBkPSJNLTIzLTIwSDM4NVYzNDBILTIzWiIgZmlsbD0idXJsKCNncmlkKSIgc3Ryb2tlPSJub25lIi8+CiAgPHBhdGggZD0iTTQ5IDMySDI3NFYyMjVINDlaTTQ5IDEzOUg5OU0xMzcgMTM5SDE1M1YzMk0xNTMgMTM5SDIzNU0xNTMgMTM5VjE2N00xNTMgMjAyVjIyNSIgc3Ryb2tlLXdpZHRoPSI1Ii8+CiAgPHBhdGggZD0iTTk3IDEzOXYtNDBhNDAgNDAgMCAwIDEgNDAgNDBNMTUzIDIwMmgzNWEzNSAzNSAwIDAgMC0zNS0zNU0yMzUgMTM5djM2YTM2IDM2IDAgMCAwIDM2LTM2Ii8+CiAgPHBhdGggZD0iTTU4IDIxNVYxNjNIODlWMjE1Wk01OCAxOTVIODlNMTYxIDQ0SDI0NFYxMTNIMTYxWk0xODIgNDRWMTEzTTE2OCA1MUgxNzdWNzdIMTY4Wk0xNjggODFIMTc3VjEwN0gxNjhaTTE5MyAxMTdWNDFNNTcgNDJIMTE1VjYwSDc3VjExMUg1N1pNNjAgNjRINzNWODlINjBaTTU3IDYxSDg1Ii8+CiAgPHBhdGggZD0iTTQ5LTVWMjhNMTUzLTVWMjhNMjc0LTVWMjhNMzcgOUgyODdNNDUgMTRsOS0xME0xNDggMTRsOS0xME0yNjkgMTRsOS0xME0yMSAyMVYyNDFNMTAgMzJINDVNMTAgMTM5SDQ1TTEwIDIyNUg0NU0xNiAzN2wxMC0xME0xNiAxNDRsMTAtMTBNMTYgMjMwbDEwLTEwIi8+CiA8L2c+Cjwvc3ZnPgo=") no-repeat right -53px top -28px/234px auto;opacity:.24;mask-image:linear-gradient(223deg,#000 5%,transparent 51%);-webkit-mask-image:linear-gradient(223deg,#000 5%,transparent 51%)}
+.topline {color:#dae6ed;font-size:14px;font-weight:500}
+.balance {display:block;font-size:34px;font-weight:650;letter-spacing:-1.25px;line-height:1.2;margin:3px 0 14px}
+.track {background:#ff985f;display:flex;gap:0;height:7px;border-radius:4px;overflow:hidden;margin-bottom:12px}
+.track i:first-child,.base::before {background:#a6c2d5}
+.track i+i,.approved::before {background:#67cfb4}
+.amounts .pending::before {background:#ff985f}
+.amounts .pair::before {content:'';width:8px;height:8px;border-radius:50%;flex:none}
+.pair {font-size:14px;gap:9px;min-height:26px}
+.pair span {flex:1}
+.pair b {font-weight:600;max-width:62%;text-align:right}
+.amounts span,.deadline span {color:#e0eaf0}
+.deadline {font-size:14px;margin-top:12px;padding-top:13px;border-top:1px solid #ffffff30}
+.deadline strong {margin-left:auto;font-weight:620}
+.deadline small {color:#fff;font-size:12px;font-weight:550;background:#fff2;padding:3px 6px;border-radius:7px}
+.deadline svg {width:17px;color:#b5cddb}
+.file-actions {margin-top:9px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.file-actions .outline {padding:8px 5px;font-size:13px;gap:6px}
+.file-actions .outline:nth-child(3) {grid-column:1/-1}
+.file-actions .icon {width:18px;height:18px}
+.comparison {width:100%;border-spacing:0;border:1px solid var(--edge);border-radius:12px;overflow:hidden;font-size:14px}
+.comparison td,.comparison th {text-align:right;padding:8px}
+.comparison th {font-weight:600}
+.comparison tr th:first-child {text-align:left}
+.comparison thead {background:var(--soft)}
+.comparison td,.comparison tbody th {border-top:1px solid var(--edge)}
+.comparison td:last-child {font-weight:650}
+.backup-list {font-size:14px;overflow-wrap:anywhere;max-height:200px;overflow-y:auto}
+.backup-list summary {cursor:pointer;font-weight:650;padding:6px 0}
+.consent {display:flex;gap:10px;align-items:center;cursor:pointer}
+.consent input {width:22px;height:22px;min-height:0;flex:none;margin:0;padding:0;accent-color:var(--ink)}
+#backupPreview .actions {margin:0}
+.section-title {margin-bottom:10px}
+h2 {font-size:21px;letter-spacing:-.6px;font-weight:710;line-height:1.25}
+.section-title button {padding:10px 12px}
+.filters {gap:3px;margin:0 0 10px;justify-content:space-between}
+.filters button {font-size:12px;font-weight:620;color:var(--muted);padding:0 7px;gap:4px;min-height:38px;border-radius:10px}
+.filters small {font-size:11px;opacity:.9}
+.filters [aria-pressed=true] {color:white;background:var(--ink)}
+.entries {display:grid;gap:10px}
+.entry {display:grid;width:100%;background:#fff;text-align:left;border:1px solid var(--edge);border-radius:16px;padding:14px 12px 14px 15px;grid-template-columns:minmax(0,1fr) minmax(auto,42%) 16px;grid-template-areas:"meta meta arrow" "title title arrow" "cost days arrow";gap:8px 6px;justify-items:start;box-shadow:0 2px 3px #142e4003}
+.rowmeta {grid-area:meta;color:var(--muted);font-size:12px;font-weight:500;gap:9px;flex-wrap:wrap}
+.rowmeta>.icon {width:16px;height:16px}
+.status {border-radius:7px;font-size:12px;font-weight:600;gap:5px;padding:5px 8px;line-height:1.25}
+.status .icon {width:15px;height:15px}
+.status.pending {color:#984507;background:#fff0dd}
+.status.approved {color:#116855;background:#def6ee}
+.status.declined {color:#994047;background:#ffeaeb}
+.rowname {grid-area:title;font-size:16px;font-weight:650;line-height:1.4;letter-spacing:-.25px}
+.price {grid-area:cost;font-size:17px;letter-spacing:-.35px}
+.days {grid-area:days;justify-self:end;color:var(--muted);font-size:12px;font-weight:500;text-align:right}
+.entry>.icon {grid-area:arrow;width:17px;color:#8094a0}
+.empty {padding:28px 18px;font-size:15px;border-radius:14px;background:white;border:1px dashed #cfdbe1;color:var(--muted);text-align:center}
+.foot {color:var(--muted);font-size:12px;justify-content:center;margin-top:20px}
+.foot svg {width:15px}
+dialog {width:min(544px,100%);border:none;max-width:100%;max-height:92vh;max-height:92dvh;border-radius:20px 20px 0 0;padding:0;margin:auto auto 0;color:var(--ink);overscroll-behavior:contain}
+dialog::backdrop {background:#1026348c}
+.modalbar {position:sticky;z-index:2;top:0;background:#fff;padding:9px 10px;border-bottom:1px solid var(--edge);gap:3px}
+.modalbar button {width:44px}
+.modalbar h2 {flex:1;font-size:19px;outline:none}
+.modalbar h2:first-child {margin-left:9px}
+.inside {padding:18px 19px calc(22px + env(safe-area-inset-bottom))}
+.stack {display:grid;grid-template-columns:minmax(0,1fr);gap:15px}
+.stack button,.actions button {min-height:48px}
+.object {text-align:left;gap:14px}
+.grow {flex:1;font-size:16px}
+.grow small {display:block;margin-top:5px;color:var(--muted);font-weight:450}
+label {display:block;font-size:14px;font-weight:600}
+input,textarea {border:1px solid #c7d4da;background:#fcfdfe;border-radius:10px;width:100%;min-height:46px;min-width:0;font:400 16px/1.4 system-ui;padding:10px 11px;margin:6px 0 0;display:block}
+textarea {resize:vertical}
+input::placeholder,textarea::placeholder {color:#72858f}
+.twocol {display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.total,.after {padding:12px 14px;background:var(--soft);border-radius:13px}
+.hint,.minor,.help p {font-size:14px;color:var(--muted);line-height:1.55}
+.tight {margin-top:-9px;font-size:13px}
+.split {margin:-5px 0 10px}
+.split button {font-size:13px}
+.split svg {width:16px}
+.inside h2 {margin:6px 0 10px}
+.inside h3 {font-size:17px;font-weight:650;letter-spacing:-.2px}
+.stack h3+p {margin-top:-9px}
+.note {white-space:pre-wrap;font-size:15px;line-height:1.55}
+.photo {display:block;margin-top:14px;cursor:default}
+.photo img {display:block;border-radius:12px;width:100%;max-height:480px;object-fit:contain}
+.preview img {width:94px;height:74px;border-radius:9px;object-fit:cover}
+.calculations {margin:15px 0}
+.inside .pair {min-height:32px}
+.inside .pair span {color:#445c6a}
+.sum {border-top:1px solid var(--edge);padding-top:10px;margin:6px 0 3px;font-size:16px}
+.strong,.sum {font-weight:650}
+.after {margin:13px 0 18px}
+.after h3 {margin-bottom:5px}
+.actions {margin-top:18px;flex-wrap:wrap}
+.actions button {flex:1}
+.client-name {font-weight:650;margin-bottom:5px}
+.help p {margin:5px 0 17px;font-size:15px}
+#error {color:#8e2f2c;background:#ffeded;padding:12px;font-size:14px;border-radius:10px;margin:12px 0}
+#toast {position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));width:max-content;max-width:90vw;z-index:5;border-radius:13px;background:var(--ink);color:white;padding:13px 18px;box-shadow:0 4px 20px #0002;font-size:14px;pointer-events:none}
+@media (max-width:390px) {
+  .filters button {padding:0 6px;font-size:12px}
+  .create.outline {padding:6px;gap:3px}
+  h1 button {font-size:20px}
+  .days {font-size:11px}
+  .entry {padding-left:12px}
+  .pair {font-size:13px}
+}
+@media (min-width:540px) {
+  .wrap {width:min(1120px,100% - 64px)}
+  .bar {height:72px}
+  .bar button {width:auto;margin:0}
+  .brand {font-size:20px;gap:10px}
+  .brand svg {width:36px;height:36px}
+  .project {margin:29px 0 24px}
+  h1 button {font-size:30px}
+  h1 .icon {width:23px;height:23px}
+  .create.outline {font-size:14px;padding:9px 16px;gap:7px}
+  .create .icon {width:20px}
+  .budget {padding:24px}
+  .balance {font-size:40px}
+  .filters {justify-content:flex-start;gap:6px}
+  .filters button {font-size:13px;padding:0 11px;gap:7px}
+  .filters small {font-size:12px}
+  .entry {padding:18px;grid-template-columns:minmax(0,1fr) minmax(auto,41%) 16px;grid-template-areas:"meta cost arrow" "title days arrow";gap:8px 12px}
+  .price {justify-self:end;font-size:18px}
+  .days {font-size:13px}
+  .rowname {font-size:17px}
+  dialog {margin:auto;border-radius:20px}
+  .inside {padding:23px 26px 26px}
+  .modalbar {padding:12px 17px}
+  .modalbar h2 {font-size:21px}
+  .pair {font-size:15px}
+}
+@media (min-width:870px) {
+  .desktop {display:flex!important}
+  .mobile {display:none}
+  .dashboard {grid-template-columns:minmax(304px,34%) minmax(0,1fr);gap:clamp(24px,3vw,42px)}
+  .project {margin:39px 0 31px}
+  .eyebrow {font-size:12px}
+  h1 button {font-size:34px}
+  .budget {padding:26px;border-radius:22px}
+  .balance {font-size:38px;letter-spacing:-1.65px;margin:7px 0 23px}
+  .track {height:9px;margin-bottom:19px}
+  .amounts .pair {min-height:36px}
+  .deadline {margin-top:19px;padding-top:20px;font-size:15px}
+  .file-actions {margin-top:14px}
+  .file-actions button {min-height:49px}
+  .section-title {margin-bottom:15px}
+  .section-title h2 {font-size:25px}
+  .section-title button {padding:12px 18px}
+  .filters {margin:0 0 16px}
+  .entries {gap:12px}
+  .entry {min-height:106px}
+  .foot {margin-top:15px}
+}
+@media (min-width:1024px) {
+  .filters button {font-size:14px;padding:0 14px}
+  .entry {padding:20px 22px;gap:10px 19px}
+  .balance {font-size:42px}
+  .rowmeta {font-size:13px;gap:13px}
+  .rowname {font-size:18px}
+  .days {font-size:14px}
+}
+@media (hover:hover) {
+  button.primary:hover {background:#ff8c56}
+  button.outline:hover,.entry:hover {border-color:#9cabb4;box-shadow:0 4px 12px #142e4008}
+  button.plain:hover,.filters [aria-pressed=false]:hover {background:#e8eef2}
+}
+</style>
+  
+  
+  
+</head>
+<body><div id="tryout" style="--trial:#142e40">
+  <style>
+  #tryout{background:#e8f1eb;color:#172f35;padding:15px;font:15px/1.45 "Segoe UI",sans-serif}
+  #tryout [hidden]{display:none!important}
+  #tryout .wrapt{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;max-width:1070px;margin:auto}
+  #tryout .question{flex:1 1 270px;max-width:680px}
+  #tryout button,#tryout .email{border:0;border-radius:10px;font:600 15px "Segoe UI",sans-serif;padding:12px 16px;min-height:44px;background:var(--trial);color:white;cursor:pointer}
+  #tryout .email{display:block;text-align:center;text-decoration:none;margin:12px 0}
+  #tryout .after .copy{background:#e8f1eb;color:var(--trial)}
+  #tryout .after p{font-size:14px;line-height:1.45;color:#354954;overflow-wrap:anywhere}
+  #tryout dialog{position:fixed;inset:0;height:fit-content;width:min(430px,94vw);max-height:88dvh;overflow:auto;background:white;color:#142e40;padding:22px;border:0;border-radius:18px;margin:auto}
+  #tryout label,#tryout .leave{display:block;margin:14px 0}
+  #tryout input:not([type=checkbox]),#tryout textarea,#tryout select{margin-top:8px;display:block;padding:11px;width:100%;font:16px "Segoe UI",sans-serif;border:1px solid #879da0;border-radius:9px;color:#142e40;background:white}
+  #tryout input[type=checkbox]{display:inline-block;width:19px;height:19px;vertical-align:middle}
+  #tryout .leave{background:#edf1f0;color:#142e40;margin-bottom:0}
+  #tryout .error{color:#ab3028}
+  </style>
+  <div class="wrapt"><div class="question"><b>Проверка на примере · 3 минуты</b><br>Используйте только учебные данные. После обновления страницы изменения исчезнут.</div>
+  <button class="begin intro">Получить задание</button><button class="finish" hidden>Дать ответ</button></div>
+  <dialog aria-label="Результат проверки"><form><strong>Согласуйте гидроизоляцию санузла на этом устройстве. Какой бюджет получился?</strong><label>Ваш ответ, ₽<input name="answer" inputmode="decimal" autocomplete="off"></label>
+  <label><input type="checkbox" name="gaveup"> Не удалось выполнить</label>
+  <div class="error" role="alert"></div><button type="submit">Дальше</button></form>
+  <div class="after" hidden><b>Пробная цена — 490 ₽ за один объект.</b>
+  <label>Какой следующий шаг вам подходит?<select><option>Пока не решил</option><option>Хочу обсудить платный пилот</option><option>Попробую бесплатно</option><option>Останусь при своём способе</option></select></label>
+  <label>Как часто вы решаете такую задачу?<select class="frequency"><option>Не указано</option><option>Каждую неделю</option><option>Каждый месяц</option><option>Реже</option><option>Только знакомлюсь</option></select></label>
+  <label>Текст письма<textarea rows="4" readonly></textarea></label>
+  <p>Откроется черновик для «Лаборатории Борисова» (anton.borisov.08@gmail.com). Только после отправки в почтовом приложении мы увидим ваш адрес и текст. Вложения не добавляются. Обратная связь добровольная, оплаты нет.</p>
+  <a class="email">Открыть письмо с отзывом</a>
+  <button type="button" class="copy">Скопировать текст</button></div>
+  <button type="button" class="leave">Закрыть</button></dialog></div>
+  <header class="mast"><div class="wrap bar">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+        <path fill="#ff793f" d="M20 3 37 12 20 21 3 12Z"/>
+        <path fill="#142e40" d="M3 16 18 24V37L3 29ZM22 24 37 16V29L22 37Z"/>
+      </svg>
+      Ремонт под контролем
+    </div>
+    <button class="plain" data-act="help" aria-label="Как работает приложение">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 1 1 4.2 2.6C12 12.5 12 13 12 14m0 3v.1"/></svg>
+      <span class="desktop">Как это работает</span>
+    </button>
+  </div></header>
+  <main class="wrap" id="app"></main>
+  <noscript>Для работы журнала включите JavaScript в браузере.</noscript>
+  <dialog id="panel" aria-labelledby="heading"><div id="content"></div></dialog>
+  <div role="status" id="toast" hidden></div>
+<script>(function(localStorage){
+(function (root, factory) {
+  const api = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.RepairModel = api;
+})(globalThis, function () {
+  'use strict';
+  const labels = Object.freeze({pending:'На согласовании', approved:'Согласовано', declined:'Отклонено'});
+  const requireThat = (ok, message) => { if (!ok) throw new Error(message); };
+  const id = () => [...crypto.getRandomValues(new Uint8Array(6))].map(x => x.toString(16).padStart(2, '0')).join('').toUpperCase();
+  const validID = x => typeof x === 'string' && /^[0-9A-F]{12}$/.test(x);
+  const validTime = n => Number.isSafeInteger(n) && n>=Date.UTC(1900,0,1) && n<Date.UTC(3000,0,1);
+  const maxBackupChars=8*1024*1024;
+  const maxBackupBytes=maxBackupChars*3;
+  function fields(value,required,optional=[]) {
+    requireThat(value!==null && typeof value==='object' && Object.getPrototypeOf(value)===Object.prototype &&
+      required.every(k=>Object.hasOwn(value,k)) && Object.keys(value).every(k=>required.includes(k)||optional.includes(k)),
+      'Неверная структура журнала. Проверьте файл и его версию.');
+  }
+  // Check frame size before handing a JPEG to a browser decoder during restore.
+  function validPhoto(data) {
+    if(data==='') return true;
+    const prefix='data:image/jpeg;base64,';
+    if(typeof data!=='string' || data.length>320000 || !data.startsWith(prefix)) return false;
+    const encoded=data.slice(prefix.length);
+    if(encoded.length%4!==0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)) return false;
+    let bytes;
+    try { bytes=atob(encoded); } catch { return false; }
+    if(btoa(bytes)!==encoded || !bytes.startsWith('\xff\xd8') || !bytes.endsWith('\xff\xd9')) return false;
+    const word=i=>bytes.charCodeAt(i)*256+bytes.charCodeAt(i+1);
+    let at=2,frame=false;
+    while(at<bytes.length-2) {
+      if(bytes.charCodeAt(at++)!==255) return false;
+      while(bytes.charCodeAt(at)===255) at++;
+      const marker=bytes.charCodeAt(at++),size=word(at);
+      if(!(size>=2 && at+size<=bytes.length-2)) return false;
+      if(marker===0xc0 || marker===0xc1 || marker===0xc2) {
+        const height=word(at+3),width=word(at+5);
+        if(frame || size<11 || height<1 || height>1280 || width<1 || width>1280) return false;
+        frame=true;
+      }
+      if(marker===0xda) return frame && size>=8 && at+size<bytes.length-2;
+      at+=size;
+    }
+    return false;
+  }
+  const number = new Intl.NumberFormat('ru-RU', {maximumFractionDigits:2});
+  const money = n => number.format(n/100).replace(/ /g, '\u00a0') + '\u00a0₽';
+  const daysLabel = n => n === 0 ? 'Без изменений' : (n>0?'+':'−') + Math.abs(n) + ' дн.';
+  const iso = d => d.toISOString().slice(0,10);
+  const localToday = () => {
+    const d = new Date();
+    return iso(new Date(d.getTime()-d.getTimezoneOffset()*60000));
+  };
+  function validDate(day) {
+    return typeof day === 'string' && /^(19|2\d)\d\d-\d\d-\d\d$/.test(day)
+      && Number.isFinite(Date.parse(day)) && iso(new Date(day)) === day;
+  }
+  function shift(day, delta) {
+    requireThat(validDate(day) && Number.isInteger(delta), 'Проверьте указанную дату.');
+    const d = new Date(day);
+    d.setUTCDate(d.getUTCDate()+delta);
+    const result = iso(d);
+    requireThat(validDate(result), 'Срок выходит за диапазон дат 1900–2999.');
+    return result;
+  }
+  const formatDay = day => new Date(day).toLocaleDateString('ru-RU',{day:'numeric', month:'short', year:'numeric', timeZone:'UTC'}).replace(/\s*г\.$/,'');
+  const stamp = ms => new Date(ms).toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric'}).replace(/\s*г\.$/,'');
+  function parseMoney(input) {
+    const s = String(input).trim().replace(/[\u00A0\u202F]/g,' ');
+    requireThat(/^(?:\d{1,9}|\d{1,3}(?: \d{3}){1,2})(?:[,.]\d{1,2})?$/.test(s),
+      'Введите сумму от 0 до 999 999 999,99 ₽. После запятой укажите не больше двух цифр.');
+    const [whole, fraction=''] = s.replace(/ /g,'').split(/[,.]/);
+    return Number(whole)*100 + Number(fraction.padEnd(2,'0'));
+  }
+  function clean(s, length, message, optional=false) {
+    requireThat(typeof s === 'string' && s.length<=length && (optional || s.trim()), message);
+    return s.trim();
+  }
+  const validCost = n => Number.isSafeInteger(n) && n >= 0 && n < 100000000000;
+  function checkProject(p) {
+    fields(p,['id','name','base','due','items'],['demo']);
+    requireThat(validID(p.id) && validCost(p.base) && p.base > 0, 'Укажите положительную сумму по договору.');
+    clean(p.name,80,'Укажите название объекта до 80 символов.');
+    requireThat(validDate(p.due),'Укажите дату сдачи с 1900 по 2999 год.');
+  }
+  function createProject({name,base,due}) {
+    const p = {id:id(), name:clean(name,80,'Укажите название объекта до 80 символов.'),base:parseMoney(base),due,items:[]};
+    checkProject(p);
+    return p;
+  }
+  function checkItem(r) {
+    fields(r,['id','rev','created','updated','title','note','labor','parts','days','photo','status','decided','via']);
+    requireThat(validID(r.id) && Number.isSafeInteger(r.rev) && r.rev>0 && r.rev<Number.MAX_SAFE_INTEGER
+      && validTime(r.created) && validTime(r.updated) && r.created<=r.updated
+      && typeof r.status==='string' && Object.hasOwn(labels,r.status)
+      && (r.status==='pending' ? r.decided===null && r.via===null :
+        validTime(r.decided) && r.updated<=r.decided && ['code','device'].includes(r.via)), 'Повреждена запись о согласовании. Проверьте даты и статус.');
+    clean(r.title,96,'Укажите название работы до 96 символов.');
+    clean(r.note,1000,'Сократите комментарий до 1000 символов.',true);
+    requireThat(validCost(r.labor) && validCost(r.parts), 'Проверьте стоимость работ и материалов.');
+    requireThat(Number.isInteger(r.days) && Math.abs(r.days)<=3650,'Изменение срока укажите в целых днях от −3650 до 3650.');
+    requireThat(r.labor + r.parts > 0 || r.days !== 0,'Укажите стоимость или изменение срока.');
+    requireThat(validPhoto(r.photo),'Фото повреждено или превышает допустимый размер.');
+  }
+  const cost = r => r.labor + r.parts;
+  function summary(p) {
+    let extra=0, pending=0, days=0, count=0, accepted=0;
+    for (const r of p.items) {
+      if (r.status==='approved') { extra+=cost(r); days+=r.days; accepted++; }
+      if (r.status==='pending') { pending+=cost(r); count++; }
+    }
+    const total=p.base+extra;
+    requireThat(Number.isSafeInteger(total+pending),'Общая сумма слишком велика.');
+    return {extra,pending,count,days,total,accepted,due:shift(p.due,days)};
+  }
+  function saveItem(p, data, existingID=null, now=Date.now()) {
+    const old = existingID === null ? null : p.items.find(r=>r.id===existingID);
+    requireThat(existingID === null || old?.status==='pending','Менять можно только заявки без решения.');
+    const days=String(data.days ?? '0').trim() || '0';
+    requireThat(/^[+-]?\d{1,4}$/.test(days),'Укажите изменение срока в целых днях.');
+    const r = {
+      id:old?.id ?? id(), rev:(old?.rev ?? 0)+1, created:old?.created ?? now, updated:now,
+      title:clean(data.title,96,'Укажите название работы до 96 символов.'),
+      note:clean(data.note ?? '',1000,'Сократите комментарий до 1000 символов.',true),
+      labor:parseMoney(data.labor || '0'), parts:parseMoney(data.parts || '0'), days:Number(days),
+      photo:data.photo ?? '', status:'pending', decided:null, via:null
+    };
+    checkItem(r);
+    const s=summary(p);
+    shift(s.due,r.days);
+    return {...p,items:[r,...p.items.filter(x=>x.id!==existingID)]};
+  }
+  // This checksum detects accidental mixups and stale snapshots. It is not authentication.
+  function checksum(value) {
+    let h=2166136261;
+    for (let i=0;i<value.length;i++) h=Math.imul(h^value.charCodeAt(i),16777619);
+    return (h>>>0).toString(16).toUpperCase().padStart(8,'0');
+  }
+  function answerCode(p,r,status) {
+    requireThat(r.status==='pending' && ['approved','declined'].includes(status),'Заявка уже закрыта или решение неизвестно.');
+    const s=summary(p);
+    const digest=checksum(JSON.stringify([p.id,p.name,p.base,s.due,s.total,s.accepted,r.id,r.rev,r.title,r.labor,r.parts,r.days,r.note,r.photo,status]));
+    return 'RK-'+r.id.slice(0,6)+'-'+r.rev+'-'+(status==='approved'?'DA':'NET')+'-'+digest;
+  }
+  function decide(p,requestID,input,via='code',now=Date.now()) {
+    const r=p.items.find(x=>x.id===requestID);
+    requireThat(r?.status==='pending','По этой заявке уже есть решение или она не найдена.');
+    const codes=String(input).toUpperCase().match(/\bRK-[0-9A-F]{6}-\d+-(?:DA|NET)-[0-9A-F]{8}\b/g) || [];
+    requireThat(codes.length===1,'Вставьте один код ответа заказчика, начиная с RK-.');
+    requireThat(codes[0].startsWith('RK-'+r.id.slice(0,6)+'-'),'Этот ответ относится к другой заявке.');
+    const status=codes[0].includes('-DA-')?'approved':'declined';
+    requireThat(answerCode(p,r,status)===codes[0],'Код неверный или устарел. Проверьте ответ или отправьте актуальную заявку.');
+    const updated={...r,status,decided:now,via};
+    checkItem(updated);
+    const next={...p,items:p.items.map(x=>x.id===r.id?updated:x)};
+    summary(next);
+    return next;
+  }
+  function validate(state) {
+    fields(state,['schema','active','projects']);
+    requireThat(state.schema===1 && validID(state.active) && Array.isArray(state.projects),'Данные журнала не читаются.');
+    const ids=new Set();
+    for (const p of state.projects) {
+      checkProject(p);
+      requireThat(Array.isArray(p.items) && !ids.has(p.id) && (p.demo===undefined || p.demo===true),'Неверные данные объекта.');
+      ids.add(p.id);
+      for (const r of p.items) {
+        checkItem(r);
+        requireThat(!ids.has(r.id),'Номер заявки повторяется.');
+        ids.add(r.id);
+      }
+      const s=summary(p);
+      for(const r of p.items) if(r.status==='pending') shift(s.due,r.days);
+    }
+    requireThat(state.projects.some(p=>p.id===state.active),'Не найден активный объект.');
+    return state;
+  }
+  function backupText(state,createdAt=Date.now()) {
+    requireThat(validTime(createdAt),'Проверьте системную дату.');
+    const text=JSON.stringify({format:'repair-under-control',version:1,createdAt,state:validate(state)});
+    requireThat(text.length<=maxBackupChars,'Размер копии превышает 8 миллионов символов.');
+    return text;
+  }
+  function readBackup(source) {
+    requireThat(typeof source==='string' && source.length>0 && source.length<=maxBackupChars,
+      'Выберите непустую JSON-копию размером до 8 388 608 символов.');
+    let backup;
+    try { backup=JSON.parse(source.replace(/^\uFEFF/,'')); }
+    catch { throw Error('Файл не читается. Выберите JSON-копию журнала.'); }
+    fields(backup,['format','version','createdAt','state']);
+    requireThat(backup.format==='repair-under-control' && backup.version===1 && validTime(backup.createdAt),
+      'Это не копия «Ремонт под контролем» или версия файла не поддерживается.');
+    validate(backup.state);
+    return backup;
+  }
+  function inventory(state) {
+    const info={projects:state.projects.length,items:0,photos:0,decisions:0};
+    for (const p of state.projects) for (const r of p.items) {
+      info.items++;
+      if(r.photo) info.photos++;
+      if(r.status!=='pending') info.decisions++;
+    }
+    return info;
+  }
+  function ensureCurrent(storage,key,saved) {
+    requireThat(storage.getItem(key)===saved,'Журнал изменён в другой вкладке. Обновите страницу и повторите действие.');
+  }
+  function persist(storage,key,saved,next) {
+    const text=JSON.stringify(validate(next));
+    ensureCurrent(storage,key,saved);
+    // A single setItem keeps the previous value if the quota is exceeded.
+    try { storage.setItem(key,text); }
+    catch { throw Error('Не удалось сохранить данные. Проверьте свободное место и разрешения браузера. Текущий журнал сохранён без изменений.'); }
+    return text;
+  }
+  function demo(today=localToday(),now=Date.now()) {
+    let p=createProject({name:'Квартира на Лесной',base:'840000',due:shift(today,24)});
+    p.demo=true;
+    function add(age,data,status) {
+      const t=now-age*86400000;
+      p=saveItem(p,data,null,t);
+      const r=p.items[0];
+      if(status) p=decide(p,r.id,answerCode(p,r,status),'device',t+3600000);
+    }
+    add(12,{title:'Выравнивание стен в прихожей',labor:'16500',parts:'8200',days:2,note:'После снятия обоев нашли перепад до 3 см.'},'approved');
+    add(8,{title:'Подсветка рабочей зоны',labor:'4000',parts:'5600',note:'Светодиодная лента и блок питания для кухни.'},'declined');
+    add(4,{title:'Перенос розеток на кухне',labor:'9500',parts:'2600',days:1,note:'Четыре точки по схеме новой кухни.'},'approved');
+    add(0,{title:'Гидроизоляция санузла',labor:'12000',parts:'6500',days:2,note:'При демонтаже обнаружили трещины у стояка. Предлагаю нанести два слоя гидроизоляции с заходом на стены.'});
+    return {schema:1,active:p.id,projects:[p]};
+  }
+  return {labels,localToday,shift,formatDay,stamp,parseMoney,money,daysLabel,createProject,saveItem,summary,cost,
+    answerCode,decide,validate,demo,backupText,readBackup,maxBackupBytes,inventory,persist,ensureCurrent};
+});
+
+;
+(function (root, factory) {
+  if (typeof module !== 'undefined' && module.exports) module.exports=factory(require('./model.js'));
+  else root.RepairReports=factory(root.RepairModel);
+})(globalThis, function (M) {
+  'use strict';
+  const {money,formatDay,stamp,summary,cost,daysLabel,labels,answerCode,shift}=M;
+  const esc = text => String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const tag = r => `№ ${r.id.slice(0,6)} · версия ${r.rev}`;
+  const line = (name,val,cls='') => `<div class="pair ${cls}"><span>${name}</span><b>${val}</b></div>`;
+  const photo = r => r.photo ? `<div class="photo"><img alt="Фото к заявке" src="${esc(r.photo)}"></div>` : '';
+  function proposal(p,r) {
+    const s=summary(p);
+    return `<div class="minor">${tag(r)} · ${stamp(r.updated)}</div>
+      <h2>${esc(r.title)}</h2>
+      ${r.note?`<p class="note">${esc(r.note)}</p>`:''}
+      ${photo(r)}
+      <div class="calculations">
+        ${line('Работа',money(r.labor))}${line('Материалы',money(r.parts))}
+        ${line('Всего за допработы',money(cost(r)),'sum')}
+        ${line('Изменение срока',daysLabel(r.days))}
+      </div>
+      ${r.status==='pending'?`<section class="after"><h3>Если согласовать</h3>
+        ${line('Бюджет сейчас',money(s.total))}
+        ${line('Новый бюджет',money(s.total+cost(r)),'strong')}
+        ${line('Срок сдачи',formatDay(s.due)+(r.days?' → '+formatDay(shift(s.due,r.days)):''))}
+      </section>`:''}`;
+  }
+  function message(p,r) {
+    const s=summary(p);
+    return [
+      `${p.name} · ${tag(r)}`, r.title, r.note,
+      `Работа — ${money(r.labor)}, материалы — ${money(r.parts)}.`,
+      `Доплата — ${money(cost(r))}. Изменение срока — ${daysLabel(r.days).toLowerCase().replace(/\.$/,'')}.`,
+      `Бюджет — ${money(s.total)} → ${money(s.total+cost(r))}.`,
+      `Сдача — ${formatDay(s.due)} → ${formatDay(shift(s.due,r.days))}.`,
+      'Пришлите в ответ только одну строку с вашим решением. Это не электронная подпись.',
+      `Согласовано ${answerCode(p,r,'approved')}`,
+      `Отклонено ${answerCode(p,r,'declined')}`
+    ].filter(Boolean).join('\n');
+  }
+  const styles=`
+    *{box-sizing:border-box}body{margin:0;padding:16px;background:#eff2f4;color:#142e40;font:16px/1.45 system-ui,sans-serif}
+    main{max-width:740px;margin:12px auto;padding:clamp(16px,4vw,36px);background:white;border-radius:20px;overflow-wrap:anywhere}
+    header{border-bottom:2px solid #142e40;margin:0 0 24px;padding-bottom:16px}
+    header b{font-size:14px}header b::before{content:'';display:inline-block;width:10px;height:10px;background:#ff793f;transform:rotate(45deg);margin-right:9px}
+    h1{font-size:26px;margin:16px 0 4px}h2{font-size:22px;margin:6px 0}h3{margin:0 0 10px;font-size:17px}
+    .pair{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:5px 0;font-size:15px}
+    .pair b{text-align:right;font-weight:600;max-width:65%}.sum{margin-top:5px;padding-top:12px;border-top:1px solid #dfe6e9}
+    .strong,.sum{font-size:17px;font-weight:bold}.after{border-radius:14px;padding:16px;background:#eef5f6;margin:16px 0}
+    .note{white-space:pre-wrap}.minor,footer{font-size:14px;color:#516779}footer{margin-top:24px}
+    button{display:inline-block;border:0;border-radius:12px;min-height:48px;color:white;background:#142e40;font:inherit;font-weight:600;cursor:pointer;padding:9px 16px}
+    .buttons{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 12px}.buttons button{flex:1}
+    .secondary{background:#e8eef2;color:#142e40}textarea{width:100%;font:16px/1.4 system-ui;padding:10px;border-radius:10px}
+    article{border-top:1px solid #dfe6e9;padding:16px 0;break-inside:avoid}article h3{margin:4px 0}
+    .photo img{display:block;width:100%;height:auto;max-height:680px;object-fit:contain;margin:14px auto}
+    [hidden]{display:none!important}@media print{body,main{background:white;padding:0;margin:0;max-width:none}.buttons,button{display:none}}
+  `;
+  function page(title,p,body,script='') {
+    return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:"><title>${esc(title)} · ${esc(p.name)}</title><style>${styles}</style></head>
+      <body><main><header><b>Ремонт под контролем${p.demo?' · Демо':''}</b><h1>${esc(p.name)}</h1>${esc(title)}</header>${body}
+      <footer>Снимок данных на ${formatDay(M.localToday())}. Нет автоматической синхронизации. Решение по заявке не является электронной подписью.</footer></main>${script}</body></html>`;
+  }
+  // The downloaded file runs this function without any scripts from the app.
+  function offline() {
+    const byId=id=>document.getElementById(id);
+    const choices=byId('choices'),result=byId('result'),text=byId('reply');
+    for (const button of choices.querySelectorAll('button')) {
+      button.onclick=()=>{
+        choices.hidden=true;
+        result.hidden=false;
+        text.value=button.dataset.answer;
+        byId('status').textContent='Отправьте ответ мастеру в мессенджере. Без этого он не увидит решение.';
+        text.focus();
+        text.select();
+      };
+    }
+    byId('back').onclick=()=>{choices.hidden=false;result.hidden=true;};
+    byId('copy').onclick=async()=>{
+      text.focus();
+      text.select();
+      try {
+        await navigator.clipboard.writeText(text.value);
+        byId('status').textContent='Скопировано. Теперь отправьте ответ мастеру.';
+      } catch {
+        byId('status').textContent='Скопируйте выделенный текст вручную и отправьте мастеру.';
+      }
+    };
+  }
+  function card(p,r) {
+    const yes='Согласовано '+answerCode(p,r,'approved'),no='Отклонено '+answerCode(p,r,'declined');
+    return page('Согласование допработ',p,proposal(p,r)+`
+      <div id="choices" class="buttons"><button data-answer="${yes}">Согласовать</button><button class="secondary" data-answer="${no}">Отклонить</button></div>
+      <section id="result" hidden><h3 id="status"></h3><textarea readonly id="reply" aria-label="Ответ мастеру" rows="2"></textarea>
+      <div class="buttons"><button id="copy">Скопировать</button><button class="secondary" id="back">Изменить решение</button></div></section>
+      <noscript>Отправьте мастеру одну строку с решением<br>${yes}<br>${no}</noscript>`,`<script>(${offline.toString()})();<\/script>`);
+  }
+  function estimate(p) {
+    const s=summary(p);
+    const rows=p.items.map(r=>`<article>
+      <div class="minor">${tag(r)} · ${labels[r.status]} · ${stamp(r.decided ?? r.updated)}</div>
+      <h3>${esc(r.title)}</h3>${r.note?`<div class="note">${esc(r.note)}</div>`:''}
+      ${line('Работа',money(r.labor))}${line('Материалы',money(r.parts))}
+      ${line('Изменение срока',daysLabel(r.days))}${line('Итого по заявке',money(cost(r)),'strong')}
+      </article>`).join('');
+    return page('Смета на '+formatDay(M.localToday()),p,`
+      ${line('По договору',money(p.base))}${line('Согласованные работы',money(s.extra))}
+      ${line('Текущий бюджет',money(s.total),'sum')}
+      ${line('Дата по договору',formatDay(p.due))}${line('Срок сдачи',formatDay(s.due),'strong')}
+      <section class="after">${line('На согласовании',money(s.pending))}<div class="minor">В бюджет и срок входят только согласованные работы.</div></section>
+      <h2>Допработы · ${p.items.length}</h2>${rows || 'Заявок пока нет.'}<div class="buttons"><button onclick="window.print()">Печать / PDF</button></div>`);
+  }
+  return {esc,tag,line,proposal,message,card,estimate};
+});
+
+;
+(() => {
+  'use strict';
+  const M=window.RepairModel, R=window.RepairReports;
+  const {money,formatDay,stamp,summary,cost,daysLabel,labels,answerCode}=M;
+  const {esc,line}=R;
+  const $=s=>document.querySelector(s);
+  const app=$('#app'),panel=$('#panel'),content=$('#content'),toast=$('#toast');
+  const key='repair-under-control.v1';
+  const paths={
+    plus:'M12 5v14M5 12h14', close:'M6 6l12 12M6 18 18 6',down:'M6 9l6 6 6-6',
+    next:'M9 6l6 6-6 6',back:'M19 12H5M12 5l-7 7 7 7',
+    calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4M17 3v4M3 10h18',
+    download:'M4 15v4q0 1 1 1h14q1 0 1-1v-4M12 3v12M7 10l5 5 5-5',
+    archive:'M3 4h18v5H3zM5 9v11h14V9M10 13h4',
+    print:'M6 8V3h12v5M6 17H3V8h18v9h-3M6 13h12v8H6z',
+    check:'M4 12l5 5L20 6',share:'M12 15V3m-5 5 5-5 5 5M7 11H4v10h16V11h-3',
+    pending:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2',
+    approved:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6',
+    declined:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9l6 6M9 15l6-6',
+    camera:'M3 7h4l2-3h6l2 3h4v13H3ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+    home:'M3 10 12 3l9 7M5 9v12h14V9M10 21v-7h4v7',
+    edit:'M4 16 17 3l4 4-13 13-5 1ZM14 6l4 4', lock:'M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3'
+  };
+  const icon=k=>k?`<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="${paths[k]}"/></svg>`:'';
+  const btn=(act,text,symbol='',cls='',id='')=>`<button type="button" class="${cls}" data-act="${act}" data-id="${id}">${icon(symbol)}${text}</button>`;
+  const status=r=>`<span class="status ${r.status}">${icon(r.status)}${labels[r.status]}</span>`;
+  const demoLabel=p=>p.demo?'<span class="demo">Демо</span>':'';
+  let state,saved,filter='all',currentID,backAction,toastTimer,dirty=false,photo='',loading=false,photoSession=0;
+  let temporary=false,candidate=null;
+  const project=()=>state.projects.find(p=>p.id===state.active);
+  const current=()=>project().items.find(r=>r.id===currentID);
+  function notify(s) {
+    toast.textContent=s;
+    (panel.open?panel:document.body).append(toast);
+    toast.hidden=false;
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>toast.hidden=true,3200);
+  }
+  function error(e) {
+    const area=$('#error');
+    if(panel.open && area) {
+      area.textContent=e.message;
+      area.hidden=false;
+      area.scrollIntoView({block:'nearest'});
+    } else notify(e.message);
+  }
+  function commit(next) {
+    saved=M.persist(localStorage,key,saved,next);
+    state=next;
+  }
+  function replace(p) {
+    commit({...state,projects:state.projects.map(x=>x.id===p.id?p:x)});
+    filter='all';
+    draw();
+  }
+  function draw() {
+    const p=project(),s=summary(p);
+    const storageNote=temporary?'Демо до перезагрузки страницы':'Данные хранятся на этом устройстве';
+    const filters=[['all','Все'],['pending','Ждут'],['approved','Приняты'],['declined','Отклонены']];
+    const list=p.items.filter(r=>filter==='all'||filter===r.status);
+    const baseWidth=p.base/(s.total+s.pending)*100,extraWidth=s.extra/(s.total+s.pending)*100;
+    app.innerHTML=`
+      <div class="project">
+        <div>
+          <div class="eyebrow">Объект ${demoLabel(p)}</div>
+          <h1><button data-act="objects" aria-label="Выбрать объект — ${esc(p.name)}"><span>${esc(p.name)}</span>${icon('down')}</button></h1>
+        </div>
+        ${btn('newProject','Новый объект','plus','outline create')}
+      </div>
+      <div class="dashboard">
+        <aside>
+          <section class="budget" aria-label="Смета">
+            <div class="blueprint"></div>
+            <div class="topline">Текущий бюджет</div>
+            <strong class="balance">${money(s.total)}</strong>
+            <div class="track" aria-hidden="true"><i style="width:${baseWidth}%"></i><i style="width:${extraWidth}%"></i></div>
+            <div class="amounts">
+              ${line('По договору',money(p.base),'base')}
+              ${line('Согласовано',money(s.extra),'approved')}
+              ${line('На согласовании',money(s.pending),'pending')}
+            </div>
+            <div class="deadline">${icon('calendar')}<span>Сдача</span><strong>${formatDay(s.due)}</strong>${s.days?`<small>${daysLabel(s.days)}</small>`:''}</div>
+          </section>
+          <div class="file-actions">
+            ${btn('estimate','Скачать смету','download','outline estimate')}
+            ${window.Pilot?.printEstimate?btn('printEstimate','Печать / PDF','print','outline'):''}
+            ${btn('backup','Копия журнала','archive','outline')}
+          </div>
+          <p class="foot desktop">${icon('lock')}${storageNote}</p>
+        </aside>
+        <section>
+          <div class="section-title"><h2>Допработы</h2>${btn('newItem','Новая заявка','plus','primary')}</div>
+          <div class="filters">${filters.map(([k,label])=>`<button type="button" data-act="filter" data-id="${k}" aria-pressed="${filter===k}">${label} <small>${k==='all'?p.items.length:p.items.filter(x=>x.status===k).length}</small></button>`).join('')}</div>
+          <div class="entries">${list.map(r=>`
+            <button type="button" data-act="open" data-id="${r.id}" class="entry">
+              <span class="rowmeta">${status(r)}<span>${stamp(r.decided??r.updated)}</span>${r.photo?icon('camera'):''}</span>
+              <span class="rowname">${esc(r.title)}</span>
+              <span class="price">${money(cost(r))}</span>
+              <span class="days">${r.days?daysLabel(r.days):'Срок без изменений'}</span>
+              ${icon('next')}
+            </button>`).join('') || `<div class="empty">${p.items.length?'В этой группе нет заявок.':"Добавьте первую заявку, чтобы согласовать с заказчиком стоимость и срок."}</div>`}</div>
+          <p class="foot mobile">${icon('lock')}${storageNote}</p>
+        </section>
+      </div>`;
+  }
+  function closePanel() {
+    candidate=null;
+    panel.close();
+    content.innerHTML='';
+    dirty=false;
+    photoSession++;
+    loading=false;
+    photo='';
+    toast.hidden=true;
+    document.body.classList.remove('freeze');
+  }
+  function back(full=false) {
+    if(dirty) {
+      const notice=$('#discard');
+      if(!notice.hidden) { notice.hidden=true;return; }
+      notice.hidden=false;
+      notice.querySelector('[data-act=discard]').dataset.id=full?'close':'back';
+      panel.scrollTop=0;
+      notice.querySelector('button').focus();
+      return;
+    }
+    if(!full && backAction) backAction();
+    else closePanel();
+  }
+  window.pilotBack=()=>{
+    if(!panel.open) return false;
+    back();
+    return true;
+  };
+  panel.addEventListener('cancel',e=>{ e.preventDefault();back(); });
+  function show(title,html,previous=null) {
+    candidate=null;
+    backAction=previous;
+    dirty=false;photoSession++;loading=false;
+    content.innerHTML=`<div class="modalbar">
+      ${previous?'<button type="button" class="plain" data-act="back" aria-label="Назад">'+icon('back')+'</button>':''}
+      <h2 tabindex="-1" id="heading">${title}</h2>
+      <button type="button" class="plain" data-act="close" aria-label="Закрыть">${icon('close')}</button></div>
+      <div class="inside">
+        <div id="discard" class="after" role="alert" hidden>Закрыть форму без сохранения?
+          <div class="actions">${btn('keep','Продолжить','','primary')}${btn('discard','Закрыть','','outline')}</div>
+        </div>
+        ${html}<div role="alert" id="error" hidden></div></div>`;
+    document.body.classList.add('freeze');
+    if(!panel.open) panel.showModal();
+    panel.scrollTop=0;
+    $('#heading').focus({preventScroll:true});
+  }
+  const input=(key,title,val='',attr='')=>`<label>${title}<input name="${key}" value="${esc(val)}" ${attr}></label>`;
+  const submit=title=>`<button class="primary wide" type="submit">${title}</button>`;
+  function objects() {
+    show('Объекты',`<div class="stack">${state.projects.map(p=>btn('select',`<span class="grow">${esc(p.name)} ${demoLabel(p)}<small>${money(summary(p).total)}</small></span>${p.id===state.active?icon('check'):''}`,'home','outline object',p.id)).join('')}
+      ${btn('newProject','Новый объект','plus','primary')}</div>`);
+  }
+  function projectForm() {
+    show('Новый объект',`<form id="create" class="stack">
+      ${input('name','Название объекта','','required maxlength="80" placeholder="Например, дом в Мытищах"')}
+      ${input('base','Сумма по договору, ₽','','required inputmode="decimal" placeholder="0"')}
+      ${input('due','Дата сдачи по договору','','type="date" min="1900-01-01" max="2999-12-31" required')}
+      <p class="hint">Проверьте сумму и дату. После создания объекта они станут основой расчёта.</p>
+      ${submit('Создать объект')}</form>`,objects);
+  }
+  function itemForm(r) {
+    photo=r?.photo || '';
+    const price=n=>n===undefined?'':String(n/100).replace('.',',');
+    show(r?'Изменить заявку':'Новая заявка',`<form id="item" class="stack">
+      <div class="minor">${esc(project().name)} ${demoLabel(project())}</div>
+      ${input('title','Название работы',r?.title||'','required maxlength="96" placeholder="Например, перенос розетки"')}
+      <div class="twocol">
+        ${input('labor','Работа, ₽',price(r?.labor),'inputmode="decimal" placeholder="0"')}
+        ${input('parts','Материалы, ₽',price(r?.parts),'inputmode="decimal" placeholder="0"')}
+      </div>
+      <div class="total" id="total"></div>
+      ${input('days','Изменение срока, дней',r?.days??'','type="number" step="1" min="-3650" max="3650" placeholder="0"')}
+      <div class="hint tight" id="due"></div>
+      <label>Комментарий<textarea name="note" rows="3" maxlength="1000" placeholder="Зачем нужны работы и что входит в сумму">${esc(r?.note || '')}</textarea></label>
+      <input id="upload" type="file" accept="image/*" hidden>
+      <div id="preview"></div>
+      ${r?'<p class="hint">После изменения потребуется новый ответ заказчика. Старый код перестанет действовать.</p>':''}
+      ${submit(r?'Сохранить новую версию':'Создать заявку')}</form>`,r?detail:null);
+    totals();
+    preview();
+  }
+  function totals() {
+    const form=$('#item'),s=summary(project());
+    try {
+      const n=M.parseMoney(form.elements.labor.value||'0')+M.parseMoney(form.elements.parts.value||'0');
+      $('#total').innerHTML=line('Всего за допработы',money(n));
+    } catch {$('#total').textContent='Проверьте суммы';}
+    try {
+      const due=M.shift(s.due,Number(form.elements.days.value));
+      $('#due').textContent='При согласовании — '+formatDay(due)+'. Для сокращения срока укажите минус.';
+    } catch {$('#due').textContent='Проверьте изменение срока.';}
+  }
+  function preview() {
+    $('#preview').innerHTML=loading?'Обработка фото…':photo?
+      `<div class="preview"><img src="${esc(photo)}" alt="Фото">${btn('remove','Убрать фото','close','plain')}</div>`:
+      btn('upload','Добавить фото','camera','outline wide');
+    $('#item [type=submit]').disabled=loading;
+  }
+  async function compress(file) {
+    if(file.size>25000000) throw Error('Выберите фото размером до 25 МБ.');
+    const url=URL.createObjectURL(file),img=new Image();
+    try {
+      img.src=url;
+      await img.decode();
+      const c=document.createElement('canvas'),ctx=c.getContext('2d');
+      for(const size of [1280,960,720,540]) {
+        const scale=Math.min(1,size/Math.max(img.naturalWidth,img.naturalHeight));
+        c.width=Math.max(1,Math.round(img.naturalWidth*scale));
+        c.height=Math.max(1,Math.round(img.naturalHeight*scale));
+        ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
+        ctx.drawImage(img,0,0,c.width,c.height);
+        const data=c.toDataURL('image/jpeg',.76);
+        if(data.length<=320000 && data.startsWith('data:image/jpeg;base64,')) return data;
+      }
+    } catch { throw Error('Не удалось открыть фото. Попробуйте JPEG или PNG.'); }
+    finally { URL.revokeObjectURL(url); }
+    throw Error('Не удалось уменьшить фото. Выберите другое.');
+  }
+  content.addEventListener('input',e=>{
+    if(['backupFile','replaceConsent'].includes(e.target.id)) return;
+    dirty=true;
+    $('#discard').hidden=true;
+    if($('#item')) totals();
+    $('#error').hidden=true;
+  });
+  content.addEventListener('change',async e=>{
+    if(e.target.id==='backupFile') {
+      const file=e.target.files[0];
+      e.target.value='';
+      if(file) await loadBackup(file);
+      return;
+    }
+    if(e.target.id==='replaceConsent') {
+      $('[data-act=applyBackup]').disabled=!e.target.checked;
+      return;
+    }
+    if(e.target.id!=='upload') return;
+    const file=e.target.files[0];
+    e.target.value='';
+    if(!file) return;
+    const session=photoSession;
+    loading=true;preview();
+    try {
+      const data=await compress(file);
+      if(session===photoSession) photo=data;
+    } catch(e) { if(session===photoSession) error(e); }
+    finally { if(session===photoSession) {loading=false;preview();} }
+  });
+  function detail() {
+    const p=project(),r=current();
+    show('Заявка',`<div class="split">${status(r)}${r.status==='pending'?btn('edit','Изменить','edit','plain'):''}</div>
+      ${R.proposal(p,r)}
+      ${r.status==='pending'?`<div class="stack">
+        ${btn('send','Передать заказчику','share','primary')}
+        ${btn('code','Ввести код ответа','','outline')}
+        ${btn('client','Показать заказчику на экране','','plain')}
+      </div>`:`<p class="hint">Решение от ${stamp(r.decided)} · ${r.via==='code'?'по коду ответа':'на этом устройстве'}. ${r.status==='approved'?'Учтено в смете.':'Не входит в смету.'}</p>`}`);
+  }
+  function send() {
+    const p=project(),r=current();
+    show('Передать заказчику',`<div class="stack">
+      <h3>Карточка для отправки</h3>
+      <p class="hint">Скачайте HTML-файл${r.photo?' с фото':''} и отправьте как документ. Заказчик откроет его в браузере, выберет решение и пришлёт вам код.</p>
+      ${btn('card','Скачать карточку','download','primary')}
+      <h3>Текст для мессенджера</h3>
+      <p class="hint">Если файл не открывается, отправьте текст без фото. Попросите заказчика вернуть одну строку с решением.</p>
+      <textarea id="message" rows="6" aria-label="Текст для отправки" readonly>${esc(R.message(p,r))}</textarea>
+      ${btn('share',window.Pilot?.shareText||navigator.share?'Поделиться текстом':'Скопировать текст','share','outline')}
+      <p class="hint">Код проверяет версию заявки и сметы. Он не подтверждает личность и не является электронной подписью.</p></div>`,detail);
+  }
+  function client() {
+    const p=project(),r=current();
+    show('Решение заказчика',`<p class="client-name">${esc(p.name)} ${demoLabel(p)}</p>${R.proposal(p,r)}
+      <p class="hint">Выберите решение на устройстве мастера. Это не электронная подпись.</p>
+      <div class="actions">${btn('yes','Согласовать','check','primary')}${btn('no','Отклонить','','outline')}</div>`,detail);
+  }
+  function code() {
+    show('Ответ заказчика',`<form id="reply" class="stack">
+      <p class="hint">${esc(current().title)} · ${R.tag(current())}</p>
+      <label>Код или сообщение с одним кодом<textarea name="code" rows="3" required placeholder="RK-…" maxlength="1500"></textarea></label>
+      <p class="hint">Проверьте отправителя. Код можно скопировать, он не подтверждает личность.</p>
+      ${submit('Проверить ответ')}</form>`,detail);
+  }
+  let pendingAnswer;
+  function confirmDecision(value,via) {
+    const p=project(),r=current();
+    const next=M.decide(p,r.id,value,via),s=summary(next);
+    pendingAnswer={value,via};
+    const accept=next.items.find(x=>x.id===r.id).status==='approved';
+    show(accept?'Согласовать работы?':'Отклонить работы?',`<h3>${esc(r.title)}</h3>
+      <div class="after">${line('Сумма заявки',money(cost(r)))}${line('Итоговый бюджет',money(s.total))}${line('Срок сдачи',formatDay(s.due))}</div>
+      <p class="hint">${accept?'Допработы войдут в смету.':'Смета останется без изменений.'} Решение сохранится на этом устройстве. Отменить его нельзя.</p>
+      <div class="actions">${btn('confirm',accept?'Согласовать':'Отклонить','','primary')}${btn('back','Назад','','outline')}</div>`,via==='code'?code:client);
+  }
+  function help() {
+    show('Как это работает',`<div class="help">
+      <h3>1. Создайте объект</h3><p>Введите сумму и срок по договору. Нажмите на название объекта, чтобы переключаться между проектами. В демо можно попробовать весь процесс.</p>
+      <h3>2. Добавьте допработы</h3><p>Создайте заявку с разбивкой по работам и материалам. Дни считаются календарными. В текущую смету входят только согласованные заявки.</p>
+      <h3>3. Получите решение</h3><p>Покажите заявку на этом устройстве или передайте файл либо текст. Вставьте полученный от заказчика код в исходную заявку. После изменения заявки или согласования других работ отправьте обновлённую версию.</p>
+      <h3>Где хранятся данные</h3><p>${temporary?'В однофайловом демо данные исчезают при перезагрузке страницы.':'В локальном хранилище этого браузера или приложения, без синхронизации. Очистка данных удалит журнал.'} Для переноса всех объектов и фотографий используйте «Копия журнала» под сметой. HTML-смета служит для чтения и печати.</p>
+      <p>Проверяйте получателя и отправителя. Файлы и текст не зашифрованы. Код решения не является электронной подписью.</p></div>`);
+  }
+  function saveFile(name,text,mime='text/html') {
+    if(window.Pilot?.saveText) return window.Pilot.saveText(name,mime,text);
+    const url=URL.createObjectURL(new Blob([text],{type:mime+';charset=utf-8'}));
+    const a=document.createElement('a');
+    a.href=url;a.download=name;
+    document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+  }
+  function backup() {
+    show('Копия журнала',`<div class="stack">
+      ${temporary?'<p class="hint">В демо восстановленные данные доступны только до перезагрузки страницы.</p>':''}
+      ${state?`<h3>Сохранить все объекты</h3>
+        <p class="hint">В JSON войдут все заявки, решения и фотографии, включая демо. Файл не зашифрован. Храните его в безопасном месте.</p>
+        ${btn('exportBackup','Скачать копию JSON','download','primary')}`:''}
+      <h3>Восстановить из файла</h3>
+      <p class="hint">Выберите свою JSON-копию. Сначала мы покажем её содержимое. После подтверждения она заменит весь журнал.</p>
+      <input id="backupFile" type="file" accept=".json,application/json" hidden>
+      ${btn('chooseBackup','Выбрать файл JSON','archive','outline')}
+      <div id="reading" class="hint" role="status" hidden>Проверяем данные и фото…</div>
+    </div>`);
+  }
+  function exportBackup() {
+    M.ensureCurrent(localStorage,key,saved);
+    return saveFile('Remont-'+M.localToday()+'-'+Date.now()+'.json',M.backupText(state),'application/json');
+  }
+  async function loadBackup(file) {
+    const session=++photoSession;
+    $('#reading').hidden=false;
+    $('#error').hidden=true;
+    $('[data-act=chooseBackup]').disabled=true;
+    try {
+      if(file.size===0 || file.size>M.maxBackupBytes) throw Error('Выберите непустой файл JSON до 24 МиБ.');
+      let text;
+      try { text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()); }
+      catch { throw Error('Не удалось прочитать файл. Выберите копию JSON в кодировке UTF-8.'); }
+      if(session!==photoSession) return;
+      const copy=M.readBackup(text);
+      for(const p of copy.state.projects) for(const r of p.items) {
+        if(!r.photo) continue;
+        const img=new Image();
+        img.src=r.photo;
+        try {
+          await img.decode();
+          if(!img.naturalWidth || !img.naturalHeight || Math.max(img.naturalWidth,img.naturalHeight)>1280) throw Error();
+        } catch { throw Error('В копии обнаружено повреждённое фото. Выберите другой файл.'); }
+        finally { img.removeAttribute('src'); }
+        if(session!==photoSession) return;
+      }
+      M.ensureCurrent(localStorage,key,saved);
+      previewBackup(copy);
+    } catch(e) {
+      if(session===photoSession) {
+        $('#reading').hidden=true;
+        $('[data-act=chooseBackup]').disabled=false;
+        error(e);
+      }
+    }
+  }
+  function previewBackup(copy) {
+    const old=state && M.inventory(state),next=M.inventory(copy.state);
+    const row=(field,label)=>`<tr><th scope="row">${label}</th><td>${old?.[field]??'—'}</td><td>${next[field]}</td></tr>`;
+    const projects=copy.state.projects;
+    const active=projects.find(p=>p.id===copy.state.active);
+    show('Проверка копии',`<div class="stack" id="backupPreview">
+      <p class="hint">Копия от ${new Date(copy.createdAt).toLocaleString('ru-RU')}. Данные ещё не заменены.</p>
+      <table class="comparison">
+        <thead><tr><th>В журнале</th><th>Сейчас</th><th>В копии</th></tr></thead>
+        <tbody>${row('projects','Объекты')}${row('items','Заявки')}${row('decisions','Решения')}${row('photos','Фотографии')}</tbody>
+      </table>
+      <details class="backup-list">
+        <summary>Откроется объект «${esc(active.name)}»</summary>
+        ${projects.map(p=>line(esc(p.name)+' '+demoLabel(p),money(summary(p).total))).join('')}
+      </details>
+      <p class="hint">${temporary?'После перезагрузки страницы данные исчезнут. ':''}Все текущие объекты, фото и решения будут заменены. Отменить замену нельзя.</p>
+      ${state?btn('exportBackup','Скачать текущий журнал','download','outline'):''}
+      <label class="consent"><input type="checkbox" id="replaceConsent">Я согласен заменить весь журнал данными из этой копии</label>
+      <div class="actions">
+        ${btn('cancelBackup','Отмена','','outline')}
+        <button type="button" class="primary" data-act="applyBackup" disabled>Заменить журнал</button>
+      </div>
+    </div>`,backup);
+    candidate=copy.state;
+  }
+  function applyBackup() {
+    if(!candidate || !$('#replaceConsent')?.checked) return;
+    commit(candidate);
+    currentID=null;pendingAnswer=null;filter='all';
+    closePanel();
+    draw();
+    notify('Журнал восстановлен');
+  }
+  async function share() {
+    const field=$('#message'),text=field.value;
+    if(window.Pilot?.shareText) return window.Pilot.shareText(text);
+    if(navigator.share) {
+      try { await navigator.share({text});return; }
+      catch(e) { if(e.name==='AbortError') return; }
+    }
+    try { await navigator.clipboard.writeText(text);notify('Текст скопирован'); }
+    catch {field.focus();field.select();notify('Скопируйте выделенный текст');}
+  }
+  const actions={
+    backup,exportBackup,chooseBackup:()=>$('#backupFile').click(),cancelBackup:backup,applyBackup,
+    printEstimate:()=>window.Pilot.printEstimate(R.estimate(project())),
+    help,objects,newProject:projectForm,back:()=>back(),close:()=>back(true),send,client,code,share,
+    keep:()=>{$('#discard').hidden=true;},
+    discard:id=>{dirty=false;back(id==='close');},
+    filter:id=>{filter=id;draw();},
+    select:id=>{commit({...state,active:id});filter='all';closePanel();draw();},
+    newItem:()=>{currentID=null;itemForm();},edit:()=>itemForm(current()),
+    open:id=>{currentID=id;detail();},
+    upload:()=>$('#upload').click(),remove:()=>{photo='';dirty=true;preview();},
+    yes:()=>confirmDecision(answerCode(project(),current(),'approved'),'device'),
+    no:()=>confirmDecision(answerCode(project(),current(),'declined'),'device'),
+    confirm:()=>{
+      const {value,via}=pendingAnswer;
+      replace(M.decide(project(),currentID,value,via));
+      closePanel();notify('Решение сохранено');
+    },
+    card:()=>saveFile('Zayavka-'+currentID.slice(0,6)+'-v'+current().rev+'.html',R.card(project(),current())),
+    estimate:()=>saveFile('Smeta-'+project().id.slice(0,6)+'-'+M.localToday()+'.html',R.estimate(project())),
+    reload:()=>window.location.reload()
+  };
+  document.addEventListener('click',async e=>{
+    const b=e.target.closest('[data-act]');
+    if(!b) return;
+    try { await actions[b.dataset.act](b.dataset.id); } catch(e) {error(e);}
+  });
+  content.addEventListener('submit',e=>{
+    e.preventDefault();
+    const data=Object.fromEntries(new FormData(e.target));
+    try {
+      if(e.target.id==='create') {
+        const p=M.createProject(data);
+        commit({...state,active:p.id,projects:[p,...state.projects]});
+        filter='all';closePanel();draw();notify('Объект создан');
+      } else if(e.target.id==='item' && !loading) {
+        const p=M.saveItem(project(),{...data,photo},currentID);
+        replace(p);
+        currentID=p.items[0].id;
+        detail();
+      } else if(e.target.id==='reply') confirmDecision(data.code,'code');
+    } catch(e) {error(e);}
+  });
+  try {
+    temporary=typeof Storage!=='function' || !(localStorage instanceof Storage);
+    saved=localStorage.getItem(key);
+    if(saved===null) commit(M.demo());
+    else state=M.validate(JSON.parse(saved));
+    draw();
+  } catch {
+    state=null;
+    app.innerHTML=`<div class="empty">Не удалось открыть журнал. Проверьте доступ к локальному хранилищу и свободное место. Сохранённые данные не перезаписаны.<div class="actions">${btn('reload','Повторить','','outline')}${btn('backup','Восстановить из копии','archive','outline')}</div></div>`;
+  }
+})();
+
+})(new class {constructor(){this.entries=new Map()} getItem(k){return this.entries.get(k)??null} setItem(k,v){this.entries.set(k,String(v))} removeItem(k){this.entries.delete(k)}});
+(function feedback([name,question,correct,price]) {
+  const panel = document.querySelector('#tryout');
+  const box = panel.querySelector('dialog');
+  const form = box.querySelector('form');
+  let started;
+  panel.querySelector('.begin').onclick=()=>{
+    started=Date.now();
+    panel.querySelector('.intro').hidden=true;
+    panel.querySelector('.finish').hidden=false;
+    panel.querySelector('.question').textContent=question;
+  };
+  panel.querySelector('.finish').onclick=()=>box.showModal();
+  box.querySelector('.leave').onclick=()=>box.close();
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const raw=form.answer.value.trim().replace(/[\s₽]/g,'').replace(',','.');
+    if (!form.gaveup.checked && !/^\d+([.]\d{1,2})?$/.test(raw)) {
+      box.querySelector('.error').textContent='Введите сумму в рублях или отметьте, что не получилось.';
+      return;
+    }
+    const result=form.gaveup.checked?'не завершено':Number(raw)===correct?'верный ответ':'другая сумма';
+    const time=Math.round((Date.now()-(started||Date.now()))/1000);
+    form.hidden=true;
+    box.querySelector('.after').hidden=false;
+    const out=box.querySelector('textarea');
+    function report(){
+      out.value=[name,result,time+' с',price,box.querySelector('select').value,box.querySelector('.frequency').value].join(' · ');
+      box.querySelector('.email').href='mailto:anton.borisov.08@gmail.com?subject='+
+        encodeURIComponent('Пилот · '+name)+'&body='+encodeURIComponent(out.value);
+    }
+    box.querySelectorAll('select').forEach(el=>el.onchange=report);
+    report();
+    box.querySelector('.copy').onclick=async()=>{
+      try {await navigator.clipboard.writeText(out.value); box.querySelector('.copy').textContent='Скопировано';}
+      catch {out.focus();out.select();box.querySelector('.copy').textContent='Скопируйте выделенную строку';}
+    };
+  };
+})(["Ремонт под контролем","Согласуйте гидроизоляцию санузла на этом устройстве. Какой бюджет получился?",895300,"490 ₽ за один объект","#142e40"]);</script></body>
+</html>
