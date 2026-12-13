@@ -23,6 +23,12 @@
   controls.innerHTML='<span role="status"></span><button type="button">К пустому полю</button>';
   const [hint,go]=controls.children;
   panel.before(controls);
+  const fix=document.createElement('button');
+  fix.type='button';fix.className='fix-field';fix.hidden=true;
+  const message=panel.querySelector('#warning,#formula,#error,#balance');
+  const label=el=>[el.closest('fieldset')?.querySelector('legend')?.textContent,
+     el.labels[0].firstChild.textContent.trim()].filter(Boolean).join(' · ');
+  panel.append(fix);
   controls.hidden=true;
   const values=()=>fields.map(el=>el.value);
   const example=values();
@@ -36,6 +42,19 @@
     if(missing){
       hint.textContent='Осталось заполнить '+empty.length+' '+(empty.length===1?'поле':empty.length<=4?'поля':'полей')+'.';
       for(const field of empty)field.removeAttribute('aria-invalid');
+    }
+    const invalid=fields.find(el=>el.getAttribute('aria-invalid')==='true');
+    for(const field of fields){
+      if(field!==invalid||missing){
+        if(field.getAttribute('aria-describedby')===message.id)field.removeAttribute('aria-describedby');
+        if(field.getAttribute('aria-errormessage')===message.id)field.removeAttribute('aria-errormessage');
+      }
+    }
+    fix.hidden=missing||!invalid;
+    if(!fix.hidden){
+      if(!invalid.hasAttribute('aria-errormessage'))invalid.setAttribute('aria-describedby',message.id);
+      const caption='Исправить поле «'+label(invalid)+'»';
+      if(fix.textContent!==caption)fix.textContent=caption;
     }
     const original=same(values(),example);
     fresh.textContent=original?'Ввести свои данные':'Очистить поля';
@@ -54,8 +73,7 @@
     previous=values();
     set(data,info);
   }
-  const jump=()=>{
-    const first=fields.find(el=>!el.value.trim())||fields[0];
+  const jump=(first=fields.find(el=>!el.value.trim())||fields[0])=>{
     first.focus({preventScroll:true});
     first.scrollIntoView({block:'center',behavior:'instant'});
   };
@@ -65,10 +83,12 @@
     const saved=previous;previous=null;set(saved,'Прежние значения восстановлены.');
     if(fresh.disabled)jump();else fresh.focus({preventScroll:true});
   };
-  go.onclick=jump;
+  go.onclick=()=>jump();
+  fix.onclick=()=>jump(fields.find(el=>el.getAttribute('aria-invalid')==='true'));
   reset.addEventListener('click',e=>{
     e.preventDefault();e.stopImmediatePropagation();
     change(example,'Возвращён пример.');
+    undo.focus({preventScroll:true});
     tools.scrollIntoView({block:'nearest'});
   },true);
   form.addEventListener('input',e=>{
