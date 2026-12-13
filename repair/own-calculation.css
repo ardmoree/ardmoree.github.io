@@ -13,3 +13,8 @@
 body button.fix-field{display:inline-block;max-width:100%;margin:12px 0 0;background:white;color:var(--own-ink);font:650 15px/1.35 system-ui,sans-serif;letter-spacing:normal;border:1px solid currentColor;border-radius:12px;padding:10px 14px;min-height:44px;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
 body button.fix-field[hidden]{display:none}
 body button.fix-field:focus-visible{outline:3px solid #2853ae;outline-offset:3px}
+.new-tab{font:500 14px/1.4 system-ui,sans-serif;letter-spacing:normal}
+body button.save-calculation{display:inline-block;margin:6px 0 0 8px;min-height:44px;background:white;color:var(--own-ink);border:1px solid currentColor;font:600 16px/1.35 system-ui,sans-serif;padding:11px 16px;border-radius:12px;cursor:pointer}
+body button.save-calculation[hidden]{display:none}
+@media(max-width:600px){body button.save-calculation{display:block;margin:10px 0 0}}
+@media print{body button.save-calculation,.new-tab{display:none}}

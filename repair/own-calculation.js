@@ -30,6 +30,27 @@
      el.labels[0].firstChild.textContent.trim()].filter(Boolean).join(' · ');
   panel.append(fix);
   controls.hidden=true;
+  // Keep the original open when following an example after editing. No storage or URL parameters.
+  const related=Array.from(document.querySelectorAll('.guide-link a,header a[href^="../"],.trail a[href="../"],a[href^="../#"]'));
+  const save=document.createElement('button');
+  save.className='save-calculation';
+  save.type='button';save.textContent='Скачать расчёт · TXT';
+  const meter=selector==='#meters form';
+  const messageBox=meter?panel:document.querySelector('.calc-message');
+  const copy=messageBox.querySelector('button');
+  copy.after(save);
+  save.onclick=()=>{
+    if(save.hidden||!save.getClientRects().length)return;
+    const body=messageBox.querySelector('p').textContent.trim();
+    if(!body||copy.hidden||form.querySelector('[aria-invalid=true]'))return;
+    const download=document.createElement('a');
+    download.download=({costs:'dop-raboty',values:'arenda'})[form.id]||(meter?'kommunalnye-platezhi':'sverka-vozvrata');
+    download.download+='.txt';
+    const blob=new Blob(['\uFEFF'+body.replace(/\r?\n/g,'\r\n')+'\r\n'],{type:'text/plain;charset=utf-8'});
+    download.href=URL.createObjectURL(blob);
+    download.click();
+    setTimeout(()=>URL.revokeObjectURL(download.href),30000);
+  };
   const values=()=>fields.map(el=>el.value);
   const example=values();
   const same=(a,b)=>a.every((x,i)=>x===b[i]);
@@ -57,6 +78,16 @@
       if(fix.textContent!==caption)fix.textContent=caption;
     }
     const original=same(values(),example);
+    save.hidden=missing||!!invalid||copy.hidden;
+    for(const a of related){
+      if(original&&!previous){
+        a.removeAttribute('target');a.removeAttribute('rel');a.querySelector('.new-tab')?.remove();
+      }else if(!a.hasAttribute('target')){
+        a.target='_blank';a.rel='noopener noreferrer';
+        const hint=document.createElement('span');hint.className='new-tab';hint.textContent=' (в новой вкладке)';
+        a.append(hint);
+      }
+    }
     fresh.textContent=original?'Ввести свои данные':'Очистить поля';
     undo.hidden=!previous;
     fresh.hidden=!!previous&&same(values(),blank);
