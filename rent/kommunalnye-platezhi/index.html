@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Расчёт воды и света по счётчикам при аренде квартиры — калькулятор</title>
+  <meta name="description" content="Введите показания воды и электричества, тарифы и долю жильца. Проверьте сумму за месяц с учётом аренды и двух платежей, скопируйте отчёт.">
+  <link rel="canonical" href="https://ardmoree.github.io/rent/kommunalnye-platezhi/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Расчёт воды и света по счётчикам при аренде квартиры — калькулятор">
+  <meta property="og:description" content="Введите показания воды и электричества, тарифы и долю жильца. Проверьте сумму за месяц с учётом аренды и двух платежей, скопируйте отчёт.">
+  <meta property="og:url" content="https://ardmoree.github.io/rent/kommunalnye-platezhi/">
+  <meta property="og:image" content="https://ardmoree.github.io/rent/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Жилец оплатил только часть · 4 973 ₽">
+  <link rel="icon" href="../brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="guide.css">
+  <script src="meters.js" defer></script>
+</head>
+<body>
+<header><a class="home" href="../"><img src="../brand.svg" alt="" width="38" height="38">Мои квартиры</a><a href="../#calc">Калькулятор</a></header>
+<main>
+<nav class="trail" aria-label="Путь по сайту"><a href="../">Мои квартиры</a> <span> / Пример расчёта</span></nav>
+<div class="layout"><article>
+<h1>Как посчитать коммунальные платежи по счётчикам для жильца</h1>
+<p class="lead">Вода и свет по счётчикам, остальные расходы пополам, аренда двумя переводами. Измените пример под свои условия и получите готовый расчёт для жильца.</p>
+<h2>Калькулятор воды, света и аренды</h2>
+<p>Впишите показания с начала и конца месяца и тарифы из своей квитанции. Для услуги, которую полностью оплачивает собственник, укажите долю жильца 0%. В примере тарифы условные.</p>
+<div id="meters"></div><noscript>Для пересчёта своих показаний включите JavaScript. Пример с формулами доступен ниже.</noscript>
+<h2>Откуда взялись 2 973 ₽ за услуги</h2>
+<ol><li><b>Вода.</b> Счётчик изменился с 240 до 247 м³. Расход 7 м³ умножаем на 65 ₽ и получаем 455 ₽.</li>
+<li><b>Электричество.</b> Из 13 153 вычитаем 13 000. За 153 кВт·ч по 6 ₽ получается 918 ₽.</li>
+<li><b>Остальные услуги.</b> Из 3 200 ₽ жилец возмещает половину — 1 600 ₽. В эту сумму не включаем повторно воду и свет.</li></ol>
+<p>Доля жильца за месяц составляет 455 + 918 + 1 600 = 2 973 ₽. Вместе с арендой 42 000 ₽ начислено 44 973 ₽. После платежей 30 000 и 10 000 ₽ остаётся внести 4 973 ₽. Залог ведём отдельно.</p>
+<h2>Если счётчик заменили посреди месяца</h2>
+<p>Разделите расчёт на два отрезка. Для старого прибора возьмите показания на начало месяца и при снятии, для нового — при установке и на конец месяца. Сложите стоимость обоих отрезков. В <a href="../#calc">простом калькуляторе аренды</a> можно указать уже рассчитанную сумму расходов жильца и долю 100%.</p>
+<p class="end"><a href="../#calc">Открыть простой расчёт аренды →</a></p>
+</article>
+<aside aria-label="Итог примера">
+<div class="result">4 973 ₽</div>
+<small>осталось доплатить в примере</small>
+<dl><div><dt>Аренда</dt><dd>42 000 ₽</dd></div><div><dt>Вода и свет</dt><dd>1 373 ₽</dd></div><div><dt>Прочие услуги жильца</dt><dd>1 600 ₽</dd></div><div><dt>Два платежа</dt><dd>40 000 ₽</dd></div></dl>
+<a href="../#calc">Открыть простой расчёт аренды</a>
+<a href="/pilot/rent.html">Попробовать демо</a></aside></div>
+</main>
+<footer><a href="/pilot/">Лаборатория Борисова</a><a href="/privacy-apps.html">Конфиденциальность</a></footer>
+</body></html>

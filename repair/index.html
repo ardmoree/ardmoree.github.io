@@ -5,11 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="theme-color" content="#fcfbf7">
-  <title>Ремонт под контролем — смета и согласование допработ</title>
-  <meta name="description" content="Рассчитайте стоимость дополнительных работ и новую дату сдачи. Попробуйте журнал ремонта для мастера и заказчика в браузере.">
+  <title>Калькулятор допработ и смета ремонта | Ремонт под контролем</title>
+  <meta name="description" content="Посчитайте доплату за работы и материалы, изменение сметы и новую дату сдачи. Скопируйте сообщение заказчику и попробуйте журнал согласований.">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script defer src="site.js"></script>
+  <link rel="canonical" href="https://ardmoree.github.io/repair/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Калькулятор допработ и смета ремонта | Ремонт под контролем">
+  <meta property="og:description" content="Посчитайте доплату за работы и материалы, изменение сметы и новую дату сдачи. Скопируйте сообщение заказчику и попробуйте журнал согласований.">
+  <meta property="og:url" content="https://ardmoree.github.io/repair/">
+  <meta property="og:image" content="https://ardmoree.github.io/repair/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Сколько стоят допработы? · +18 500 ₽">
+  <script defer src="message.js"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -36,7 +47,7 @@
       <div class="wrap hero-grid">
         <div class="headline">
           <p class="label">Для мастера и заказчика</p>
-          <h1>Сначала смета.<br><span>Потом работы.</span></h1>
+          <h1>Смета ремонта<br><span>и допработы</span></h1>
           <p class="lead">Согласуйте стоимость дополнительных работ и новую дату сдачи. В бюджет ремонта войдут только одобренные изменения.</p>
           <div class="links">
             <a class="button" href="/pilot/repair.html">Попробовать демо<svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -110,7 +121,9 @@
         </div>
         <noscript>Для расчёта включите JavaScript в браузере.</noscript>
       </div>
+    <div class="calc-message" data-app="repair" hidden><strong>Сообщение заказчику</strong><p></p><button type="button">Скопировать текст</button> <small role="status"></small></div>
     </section>
+    <div class="guide-link wrap"><div><a href="soglasovanie-doprabot/">Как согласовать дополнительные работы с заказчиком <span aria-hidden="true">→</span></a><p>Разбор сметы, текст для чата и бланк для печати.</p></div></div>
     <section id="faq" class="wrap section faq">
       <div><p class="label">Вопросы и ответы</p><h2>Перед началом</h2></div>
       <div class="questions">

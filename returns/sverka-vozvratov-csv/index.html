@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Сверка возвратов Ozon FBS в CSV — образцы и пример со сторно</title>
+  <meta name="description" content="Три готовых CSV для одной позиции. Разберите частичную приёмку и отмену начисления, проверьте номер возврата и артикул, повторите расчёт.">
+  <link rel="canonical" href="https://ardmoree.github.io/returns/sverka-vozvratov-csv/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Сверка возвратов Ozon FBS в CSV — образцы и пример со сторно">
+  <meta property="og:description" content="Три готовых CSV для одной позиции. Разберите частичную приёмку и отмену начисления, проверьте номер возврата и артикул, повторите расчёт.">
+  <meta property="og:url" content="https://ardmoree.github.io/returns/sverka-vozvratov-csv/">
+  <meta property="og:image" content="https://ardmoree.github.io/returns/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Возврат принят частично · 1 190 ₽">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="guide.css">
+
+</head>
+<body>
+<header><a class="home" href="../"><img src="../mark.svg" alt="" width="38" height="38">Где товар?</a><a href="../#estimate">Калькулятор</a></header>
+<main>
+<nav class="trail" aria-label="Путь по сайту"><a href="../">Где товар?</a> <span> / Пример расчёта</span></nav>
+<div class="layout"><article>
+<h1>Как сверить частичный возврат Ozon FBS по трём CSV</h1>
+<p class="lead">В возврате два термоса. Склад принял один. Начислили 800 ₽, затем отменили 200 ₽. Разберём на одной позиции, что ещё стоит проверить.</p>
+<h2>Три файла для одной позиции</h2>
+<p>Скачайте учебные CSV в формате приложения «Где товар?». Во всех трёх ищите номер возврата <b>75128104</b> и артикул <b>TM-01</b>. Это вымышленные строки. У исходных отчётов из кабинета продавца названия и состав столбцов могут отличаться.</p>
+<div class="downloads"><a class="download" download href="returns.csv">Возвраты · CSV</a><a class="download" download href="receipts.csv">Приёмка · CSV</a><a class="download" download href="credits.csv">Начисления · CSV</a></div>
+<ol><li><b>Возвраты.</b> 7 декабря внесли две штуки. В поле цены стоит оценка за один термос — 1 790 ₽. Если указать общую стоимость двух, результат будет завышен.</li>
+<li><b>Приёмка.</b> 8 декабря склад принял один термос. Остаётся проверить одну штуку. При нескольких приёмках сложите только операции по этой паре номера и артикула.</li>
+<li><b>Начисления.</b> 10 декабря пришло 800 ₽, 11 декабря отменили 200 ₽. В файле обе суммы положительные, направление указано в поле «тип». Для сверки остаётся 600 ₽.</li></ol>
+<h2>Как учесть сторно один раз</h2>
+<blockquote>(2 − 1) × 1 790 ₽ − 800 ₽ + 200 ₽ = 1 190 ₽</blockquote>
+<p>В <a href="../#estimate">калькуляторе возврата</a> укажите полное начисление 800 ₽ и отдельно сторно 200 ₽. Если взять уже уменьшенные 600 ₽ и ещё раз ввести сторно, получится 1 390 ₽. Это двойной учёт одной отмены.</p>
+<h2>Что проверить при расхождении</h2>
+<p>Сравните периоды трёх отчётов. Если приёмка или отмена попала в следующий месяц, дополните соответствующий файл. Проверьте ведущие нули в номере возврата, артикул и повторы операций. Остаток помогает найти строку для проверки. Сам по себе он не подтверждает задолженность площадки.</p>
+<p>Для пакетной сверки в приложении нужны три CSV. Если у вас XLSX, сохраните нужные листы в CSV в кодировке UTF-8 и сверьте столбцы с образцами. Прямого импорта XLSX нет. В браузерном демо доступны учебные данные.</p>
+<p class="end"><a href="../#estimate">Проверить одну позицию →</a></p>
+</article>
+<aside aria-label="Итог примера">
+<div class="result">1 190 ₽</div>
+<small>осталось проверить по отчётам</small>
+<dl><div><dt>Возвращено</dt><dd>2 шт.</dd></div><div><dt>Принято</dt><dd>1 шт.</dd></div><div><dt>Оценка за штуку</dt><dd>1 790 ₽</dd></div><div><dt>После сторно</dt><dd>600 ₽</dd></div></dl>
+<a href="../#estimate">Проверить одну позицию</a>
+<a href="/pilot/returns.html">Попробовать демо</a></aside></div>
+</main>
+<footer><a href="/pilot/">Лаборатория Борисова</a><a href="/privacy-apps.html">Конфиденциальность</a></footer>
+</body></html>

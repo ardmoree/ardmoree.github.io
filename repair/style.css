@@ -186,3 +186,14 @@ footer .brand{font-size:17px}
   h1{font-size:37px}
   h2{font-size:30px}
 }
+
+.calc-message{grid-column:1/-1;background:#fff;color:#152e42;font-size:17px;line-height:1.55;border:1px solid #163b4533;border-radius:20px;text-align:left;width:min(90%,760px);margin:24px auto 0;padding:clamp(16px,3vw,26px);overflow-wrap:anywhere}
+.calc-message[hidden]{display:none}
+.calc-message p{color:inherit;font:inherit;margin:10px 0 16px;max-width:none;letter-spacing:normal}
+.calc-message button{display:inline-block;font:600 16px/1.35 system-ui;color:#152e42;border:1px solid currentColor;padding:11px 16px;border-radius:12px;background:white;cursor:pointer}
+.calc-message small{font-size:14px;color:inherit}
+.guide-link{margin-block:38px 0}
+.guide-link>div{border-left:6px solid #ff8856;padding:10px 0 10px clamp(15px,3vw,34px);max-width:900px}
+.guide-link a{color:#152e42;font:700 clamp(21px,2.4vw,30px)/1.24 system-ui;letter-spacing:-.03em;text-decoration:underline;text-decoration-color:#25404455;text-underline-offset:5px;text-decoration-thickness:1px}
+.guide-link a:hover{text-decoration-color:currentColor}
+.guide-link p{font-size:17px;margin:12px 0 0}

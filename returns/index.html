@@ -4,12 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Где товар? — сверка возвратов для продавцов Ozon FBS</title>
-  <meta name="description" content="Сопоставьте возвраты, приёмку и начисления по CSV. Рассчитайте остаток с учётом сторно или попробуйте демо на вымышленных данных.">
+  <title>Сверка возвратов Ozon FBS и расчёт сторно | Где товар?</title>
+  <meta name="description" content="Проверьте один возврат с учётом приёмки, начислений и сторно. Скачайте три примера CSV для сверки нескольких позиций в приложении «Где товар?».">
   <meta name="theme-color" content="#f9faf5">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="site.css">
   <script src="site.js" defer></script>
+  <link rel="canonical" href="https://ardmoree.github.io/returns/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Сверка возвратов Ozon FBS и расчёт сторно | Где товар?">
+  <meta property="og:description" content="Проверьте один возврат с учётом приёмки, начислений и сторно. Скачайте три примера CSV для сверки нескольких позиций в приложении «Где товар?».">
+  <meta property="og:url" content="https://ardmoree.github.io/returns/">
+  <meta property="og:image" content="https://ardmoree.github.io/returns/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Возврат принят частично · 1 190 ₽">
+  <script defer src="message.js"></script>
 </head>
 <body>
   <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -31,7 +42,7 @@
     <section class="hero wrap" aria-labelledby="headline">
       <div>
         <div class="overline"><span class="dot"></span>Для продавцов Ozon FBS</div>
-        <h1 id="headline">Что вернулось<br>на склад, <span>а что<br>ещё нет?</span></h1>
+        <h1 id="headline">Сверка<br>возвратов<br><span>Ozon FBS</span></h1>
         <p>Сверьте возвраты, приёмку и начисления по трём CSV. «Где товар?» покажет расхождения и строки, которые стоит проверить.</p>
         <div class="actions">
           <a class="button" href="/pilot/returns.html">Попробовать демо <svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -97,7 +108,9 @@
         </div>
         <noscript>Чтобы пересчитать остаток, включите JavaScript.</noscript>
       </div>
+    <div class="calc-message" data-app="returns" hidden><strong>Заметка для сверки</strong><p></p><button type="button">Скопировать текст</button> <small role="status"></small></div>
     </section>
+    <div class="guide-link wrap"><div><a href="sverka-vozvratov-csv/">Как сверить частичный возврат Ozon FBS по трём CSV <span aria-hidden="true">→</span></a><p>Три CSV для скачивания и пример частичной приёмки со сторно.</p></div></div>
 
     <section id="how" class="wrap steps" aria-labelledby="howTitle">
       <div>

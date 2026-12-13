@@ -1,0 +1,3 @@
+Sitemap: https://ardmoree.github.io/repair/sitemap.xml
+Sitemap: https://ardmoree.github.io/returns/sitemap.xml
+Sitemap: https://ardmoree.github.io/rent/sitemap.xml
