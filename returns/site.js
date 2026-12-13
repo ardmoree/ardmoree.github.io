@@ -49,6 +49,7 @@ function calculate() {
     '(' + qty + ' − ' + accepted + ') × ' + rub(price) + ' − ' + rub(credit) + ' + ' + rub(reversal));
 }
 fields.forEach(field => field.addEventListener('input',calculate));
+window.addEventListener('pageshow',calculate);
 byId('restore').onclick = () => {
   fields.forEach(field => field.value = field.defaultValue);
   calculate();

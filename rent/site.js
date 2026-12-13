@@ -56,5 +56,6 @@
   form.addEventListener('submit',event => event.preventDefault());
   form.addEventListener('input',calculate);
   form.addEventListener('reset',()=>requestAnimationFrame(calculate));
+  window.addEventListener('pageshow',calculate);
   calculate();
 })();

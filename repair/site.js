@@ -71,6 +71,6 @@
   form.addEventListener('input',calculate);
   form.addEventListener('reset',()=>requestAnimationFrame(calculate));
   form.addEventListener('submit',e=>e.preventDefault());
-  window.addEventListener('pageshow',()=>form.reset());
+  window.addEventListener('pageshow',calculate);
   calculate();
 })();
