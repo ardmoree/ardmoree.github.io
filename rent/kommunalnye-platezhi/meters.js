@@ -23,6 +23,7 @@ const part=(amount,share)=>(amount*share+50n)/100n;
 function meter(key,name,unit){
  const a=get(key+'1'),b=get(key+'2'),price=get(key+'Rate'),share=get(key+'Share');
  if(b<a)invalid(fields[key+'2'],name+' — конечное показание меньше начального. Проверьте числа или разделите период при замене счётчика.');
+ if(b>a&&price===0n)invalid(fields[key+'Rate'],name+' — укажите тариф больше нуля для расчёта расхода.');
  const q=b-a,total=part((q*price+500n)/1000n,share);
  return {total,line:name+' — '+(Number(q)/1000).toLocaleString('ru-RU')+' '+unit+' по '+money(price)+', ваша доля '+share+'% — '+money(total)+'.'};
 }
