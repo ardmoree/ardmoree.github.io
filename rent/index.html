@@ -21,6 +21,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Жилец оплатил только часть · 4 973 ₽">
   <script defer src="message.js"></script>
+  <noscript><link rel="stylesheet" href="manual.css"></noscript>
   <link rel="stylesheet" href="own-calculation.css">
   <script defer src="own-calculation.js"></script>
 </head>
@@ -50,12 +51,12 @@
         <div class="stage">
           <div class="arch"></div>
           <svg class="birds" aria-hidden="true" viewBox="0 0 110 64"><path d="M6 28q17-1 22 11 4-11 20-12M59 8q12 0 15 8 3-8 13-9M74 49q10 1 11 6 3-6 10-6"/></svg>
-          <div class="device"><img id="screen" src="01_overview.png" width="1080" height="1920" alt="Обзор за декабрь в демонстрационном журнале"></div>
+          <div class="device"><img id="screen" src="01_overview.webp" width="1080" height="1920" alt="Обзор за декабрь в демонстрационном журнале"></div>
         </div>
         <figcaption aria-label="Выбрать экран">
-          <button type="button" data-img="01_overview.png" data-alt="Обзор за декабрь в демонстрационном журнале" aria-pressed="true">Обзор</button>
-          <button type="button" data-img="04_report.png" data-alt="Отчёт жильцу с показаниями счётчиков и платежом" aria-pressed="false">Отчёт</button>
-          <button type="button" data-img="05_deposit.png" data-alt="История частичного возврата залога" aria-pressed="false">Залог</button>
+          <button type="button" data-img="01_overview.webp" data-alt="Обзор за декабрь в демонстрационном журнале" aria-pressed="true">Обзор</button>
+          <button type="button" data-img="04_report.webp" data-alt="Отчёт жильцу с показаниями счётчиков и платежом" aria-pressed="false">Отчёт</button>
+          <button type="button" data-img="05_deposit.webp" data-alt="История частичного возврата залога" aria-pressed="false">Залог</button>
         </figcaption>
       </figure>
     </section>
@@ -64,7 +65,8 @@
         <p class="eyebrow">Калькулятор на месяц</p>
         <h2>Сколько осталось доплатить?</h2>
         <p class="sub">Измените суммы в примере. Калькулятор считает в браузере, ничего не сохраняет и не отправляет.</p>
-        <noscript>Для расчёта включите JavaScript в браузере.</noscript>
+
+        <noscript><div class="manual"><h3>Осталось доплатить 13 600 ₽</h3><p>К аренде в 42 000 ₽ прибавьте половину расходов на услуги. Из 3 200 ₽ жилец возмещает 1 600 ₽. За месяц начислено 43 600 ₽, из них уже получено 30 000 ₽.</p><p>Чтобы пересчитать пример со своими числами, включите JavaScript.</p></div></noscript>
         <div class="calc-body">
           <form id="values" autocomplete="off" novalidate>
             <label>Аренда в месяц<span class="field"><input name="rent" inputmode="decimal" maxlength="16" value="42 000" required><span>₽</span></span></label>

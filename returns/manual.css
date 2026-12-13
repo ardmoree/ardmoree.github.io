@@ -1,0 +1,11 @@
+/* This file is linked only inside noscript. */
+#calculator .calculator,#calculator .intro,#calc .calc-body,#calc .sub,#estimate .sheet,#estimate .intro small,
+.preview .controls,figure figcaption:has([data-img]),.timeline,.sample,.actions>a[href^="/pilot/"],.links>a[href^="/pilot/"]{display:none!important}
+.manual,.manual-steps{font:400 17px/1.55 system-ui,sans-serif;overflow-wrap:anywhere;letter-spacing:normal}
+.manual{background:#fff;color:#173338;border:1px solid #ccd9d7;border-radius:20px;padding:clamp(16px,3vw,28px);margin:18px 0;max-width:680px}
+.manual h3{font:700 clamp(21px,3.8vw,30px)/1.2 system-ui,sans-serif;color:inherit;letter-spacing:-.03em}
+.manual p{font:inherit;color:inherit;letter-spacing:normal;margin:14px 0 0}
+.manual p:last-child{font-size:15px;color:#425853}
+.manual-steps{padding-left:22px}
+.manual-steps li{margin-top:16px}
+#how{grid-template-columns:1fr}

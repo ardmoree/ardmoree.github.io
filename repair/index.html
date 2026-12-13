@@ -21,6 +21,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Сколько стоят допработы? · +18 500 ₽">
   <script defer src="message.js"></script>
+  <noscript><link rel="stylesheet" href="manual.css"></noscript>
   <link rel="stylesheet" href="own-calculation.css">
   <script defer src="own-calculation.js"></script>
 </head>
@@ -59,7 +60,7 @@
         </div>
         <figure class="preview" aria-label="Экраны приложения">
           <div class="device">
-            <img id="screen" src="budget.png" width="1080" height="1920" alt="В текущей смете 876 800 ₽. На согласовании ещё 18 500 ₽.">
+            <img id="screen" src="budget.webp" width="1080" height="1920" alt="В текущей смете 876 800 ₽. На согласовании ещё 18 500 ₽.">
           </div>
           <figcaption class="controls">
             <button type="button" aria-label="Предыдущий экран" id="prev"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
@@ -95,6 +96,7 @@
         <p class="label">Калькулятор допработ</p>
         <h2>Как изменится смета?</h2>
         <p class="intro">Подставьте свои суммы и срок. Расчёт обновится сразу, данные останутся только на открытой странице.</p>
+        <noscript><div class="manual"><h3>Новая смета — 895 300 ₽</h3><p>К смете в 876 800 ₽ прибавьте работу за 12 000 ₽ и материалы за 6 500 ₽. Доплата составит 18 500 ₽. Если на работу нужно ещё два дня, перенесите плановую дату сдачи на два дня.</p><p>Чтобы пересчитать пример со своими числами, включите JavaScript.</p></div></noscript>
         <div class="calculator">
           <form id="costs" autocomplete="off" novalidate>
             <div class="fields">
@@ -121,7 +123,7 @@
             </div>
           </div>
         </div>
-        <noscript>Для расчёта включите JavaScript в браузере.</noscript>
+
       </div>
     <div class="calc-message" data-app="repair" hidden><strong>Сообщение заказчику</strong><p></p><button type="button">Скопировать текст</button> <small role="status"></small></div>
     </section>

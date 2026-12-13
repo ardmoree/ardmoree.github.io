@@ -21,6 +21,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Возврат принят частично · 1 190 ₽">
   <script defer src="message.js"></script>
+  <noscript><link rel="stylesheet" href="manual.css"></noscript>
   <link rel="stylesheet" href="own-calculation.css">
   <script defer src="own-calculation.js"></script>
 </head>
@@ -71,7 +72,7 @@
             <text x="0" y="52" font-family="monospace" font-size="12" letter-spacing="3">75 128 104</text>
           </g>
         </svg>
-        <div class="phone"><img src="01_summary.png" width="1080" height="1920" alt="Сводка на Android. В примере четыре позиции открыты, две требуют проверки и пять закрыты."></div>
+        <div class="phone"><img src="01_summary.webp" width="1080" height="1920" alt="Сводка на Android. В примере четыре позиции открыты, две требуют проверки и пять закрыты."></div>
         <svg class="parcel" viewBox="0 0 185 183" aria-hidden="true">
           <g stroke="#123f35" stroke-width="3" stroke-linejoin="round">
             <path d="M8 46 92 5l84 41-84 45Z" fill="#ffe1ae"/>
@@ -94,7 +95,8 @@
         <p>Проверьте один артикул из возврата. В примере на склад приняли один из двух термосов, начислили 800 ₽ и отменили 200 ₽.</p>
         <small>Калькулятор работает в браузере. Введённые числа не сохраняются и не отправляются.</small>
       </div>
-      <div class="sheet">
+      <noscript><div class="manual"><h3>Остаток без покрытия — 1 190 ₽</h3><p>Из двух термосов приняли один. Его стоимость в расчёт не входит. Второй оценён в 1 790 ₽. Из 800 ₽ начислений после сторно 200 ₽ осталось 600 ₽. Разница составляет 1 190 ₽.</p><p>Чтобы пересчитать пример со своими числами, включите JavaScript.</p></div></noscript>
+        <div class="sheet">
         <div class="sheetHead"><h3>Один возврат</h3><button type="button" id="restore"><svg aria-hidden="true"><use href="#reset"/></svg>Вернуть пример</button></div>
         <div class="fields">
           <label>В возврате, шт.<input id="qty" value="2" autocomplete="off" inputmode="numeric" maxlength="24"></label>
@@ -108,7 +110,7 @@
           <output id="result" for="qty received price credit reversal"></output>
           <small id="formula"></small>
         </div>
-        <noscript>Чтобы пересчитать остаток, включите JavaScript.</noscript>
+
       </div>
     <div class="calc-message" data-app="returns" hidden><strong>Заметка для сверки</strong><p></p><button type="button">Скопировать текст</button> <small role="status"></small></div>
     </section>
@@ -118,22 +120,22 @@
       <div>
         <div class="overline">Сверка в приложении</div>
         <h2 id="howTitle">От трёх файлов<br>до причины расхождения</h2>
-        <div class="timeline">
-          <button type="button" data-shot="05_import.png" data-alt="Окно загрузки трёх CSV" aria-pressed="true" aria-controls="example">
+        <noscript><ol class="manual-steps"><li><strong>Загрузите CSV.</strong> Возьмите данные одного магазина за один период. Сопоставьте названия столбцов с полями образца.</li><li><strong>Проверьте спорные позиции.</strong> Номер возврата и артикул связывают записи. Например, если приняли больше штук, чем отправили обратно, позиция останется вне общей суммы.</li><li><strong>Сверьте расчёт по строкам.</strong> Откройте карточку товара. В ней видны даты, номера строк и движение денег. Для выгрузки в CSV можно отфильтровать список по статусу.</li></ol></noscript><div class="timeline">
+          <button type="button" data-shot="05_import.webp" data-alt="Окно загрузки трёх CSV" aria-pressed="true" aria-controls="example">
             <span>01</span><strong>Загрузите CSV</strong>
             <span>Возьмите данные одного магазина за один период. Сопоставьте названия столбцов с полями образца.</span>
           </button>
-          <button type="button" data-shot="03_review.png" data-alt="Отдельный список спорных позиций" aria-pressed="false" aria-controls="example">
+          <button type="button" data-shot="03_review.webp" data-alt="Отдельный список спорных позиций" aria-pressed="false" aria-controls="example">
             <span>02</span><strong>Проверьте спорные позиции</strong>
             <span>Номер возврата и артикул связывают записи. Например, если приняли больше штук, чем отправили обратно, позиция останется вне общей суммы.</span>
           </button>
-          <button type="button" data-shot="02_partial.png" data-alt="Карточка термоса с начислением и сторно" aria-pressed="false" aria-controls="example">
+          <button type="button" data-shot="02_partial.webp" data-alt="Карточка термоса с начислением и сторно" aria-pressed="false" aria-controls="example">
             <span>03</span><strong>Сверьте расчёт по строкам</strong>
             <span>Откройте карточку товара. В ней видны даты, номера строк и движение денег. Для выгрузки в CSV можно отфильтровать список по статусу.</span>
           </button>
         </div>
       </div>
-      <figure class="sample"><div class="phone"><img id="example" src="05_import.png" alt="Окно загрузки трёх CSV" width="1080" height="1920" loading="lazy"></div></figure>
+      <figure class="sample"><div class="phone"><img id="example" src="05_import.webp" alt="Окно загрузки трёх CSV" width="1080" height="1920" loading="lazy"></div></figure>
     </section>
 
     <section id="faq" class="wrap questions" aria-labelledby="faqTitle">
