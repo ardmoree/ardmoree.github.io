@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Фотоотчёт о монтаже кондиционера в PDF — пример до и после</title>
+<meta name="description" content="Как собрать два фото, номер заказа и комментарий в одном PDF. Пример для монтажника и диспетчера. «Фотоотчёт мастера» для Android в RuStore.">
+<link rel="canonical" href="https://ardmoree.github.io/fieldreport/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f4ef;color:#172e35;font:17px/1.53 system-ui,sans-serif}
+main,header,footer{width:min(1120px,90%);margin:auto}
+header,footer{padding:24px 0;font-size:.95rem;font-weight:650}
+header{border-bottom:1px solid #bec9c5}
+main{padding:clamp(24px,6vw,80px) 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,70px);align-items:center}
+h1,h2,p{margin:0 0 1rem}
+h1{font-size:clamp(1.7rem,4vw,3.55rem);line-height:1.07;letter-spacing:-.04em}
+h2{font-size:1.35rem;line-height:1.24}
+a{color:#075953;text-underline-offset:.2em}
+.cta{display:inline-block;background:#095951;border-radius:.75rem;color:white;padding:.9em 1.3em;font-weight:700;text-decoration:none}
+a:focus-visible{outline:3px solid #a04318;outline-offset:4px}
+small{display:block;color:#465f61;margin-top:.7em}
+figure{margin:0;padding:clamp(16px,2.4vw,32px);border:1px solid #ccd5d3;border-radius:20px;background:white;box-shadow:0 9px 28px #172e350b}
+figcaption{font-weight:bold;font-size:1.2rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.wall{position:relative;aspect-ratio:5/4;background:linear-gradient(#e9e2d5 89%,#b4a797 89%);border-radius:8px;margin:.4em 0}
+.wall:before{content:"";position:absolute;inset:37% 23% 17%;background:linear-gradient(90deg,transparent 48%,white 48% 52%,transparent 52%),#9dcad3;border:4px solid white}
+.unit:after{content:"";position:absolute;inset:10% 27% 72%;border-radius:4px;background:white;border-bottom:4px solid #45626b;box-shadow:0 4px 6px #0001}
+section{margin-top:48px;max-width:760px}
+ol{padding-left:1.3em}li{margin:.65em 0}li::marker{font-weight:bold;color:#095951}
+footer{border-top:1px solid #bec9c5}
+@media(max-width:850px){.grid{grid-template-columns:1fr}figure{max-width:510px}}
+@media(max-width:365px){.pair{font-size:.875rem}}
+</style>
+</head>
+<body>
+<header>Фотоотчёт мастера · Android</header>
+<main>
+<div class="grid">
+<div>
+<h1>Фотоотчёт о монтаже кондиционера в PDF</h1>
+<p>Снимите одну стену до и после работы. Добавьте номер заказа и напишите, где установлен блок и кому передали пульт. Отправьте диспетчеру один файл.</p>
+<a class="cta" href="https://www.rustore.ru/catalog/app/ru.borisovlabs.fieldreport?utm_source=ardmoree&amp;utm_medium=referral&amp;utm_campaign=seo_fieldreport_01">Скачать в RuStore</a>
+<small>В версии 1.0.0 нужны оба снимка.</small>
+</div>
+<figure>
+<figcaption>Учебный заказ AC-024</figcaption>
+<div class="pair">
+<div>До работы<div class="wall" aria-hidden="true"></div></div>
+<div>После работы<div class="wall unit" aria-hidden="true"></div></div>
+</div>
+<p>Внутренний блок установлен над окном. Пульт передан заказчику.</p>
+<small>Пример содержания отчёта. Вместо фотографий показаны схемы.</small>
+</figure>
+</div>
+<section>
+<h2>Как подготовить отчёт для диспетчера</h2>
+<ol>
+<li>Введите номер заказа. Для пробы возьмите вымышленный номер и две фотографии бумажного макета без личных данных.</li>
+<li>Добавьте оба кадра с камеры или из галереи. Отметьте выполненные работы и внесите комментарий.</li>
+<li>Нажмите «Открыть отчёт». Проверьте номер, порядок снимков и текст. Выберите «Поделиться PDF» и укажите получателя в меню Android.</li>
+</ol>
+<h2>Как потом найти PDF</h2>
+<p>Попросите диспетчера открыть вложение и сохранить копию под номером заказа, например AC-024.pdf. В версии 1.0.0 имя файла создаётся автоматически. В приложении один черновик. Прежде чем начать следующий отчёт, убедитесь, что получатель сохранил нужный файл.</p>
+</section>
+<p class="wrap" style="padding:16px 5%;font-size:17px;line-height:1.55;text-align:center;background:#f1f5fa;color:#17344a"><a style="color:#164ca1;text-decoration:underline" href="/practice/vtoroy-vyezd/">Как начать второй фотоотчёт без чужих снимков и отметок</a></p>
+</main>
+<footer><a href="/repair/soglasovanie-doprabot/">Как согласовать дополнительную работу с заказчиком</a></footer>
+</body>
+</html>
