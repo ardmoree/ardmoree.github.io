@@ -174,3 +174,5 @@ address span {font-weight:650;margin-right:auto}
 .guide-link a{color:#0d5049;font:700 clamp(21px,2.4vw,30px)/1.24 system-ui;letter-spacing:-.03em;text-decoration:underline;text-decoration-color:#25404455;text-underline-offset:5px;text-decoration-thickness:1px}
 .guide-link a:hover{text-decoration-color:currentColor}
 .guide-link p{font-size:17px;margin:12px 0 0}
+
+.browser-demo{color:inherit;text-decoration:underline;text-underline-offset:3px}.store-after{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 30px;margin:26px auto 0;width:min(100%,1080px);padding:20px;border-radius:22px;background:#f7f6ec;color:#0d5049;font-size:17px;font-weight:600;line-height:1.45;text-align:center}.store-after span{max-width:510px}.store-after .button{max-width:100%;padding-inline:16px;font-size:16px}

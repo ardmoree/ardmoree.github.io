@@ -174,3 +174,5 @@ footer .catalog{margin-left:auto}
 .guide-link a:hover{text-decoration-color:currentColor}
 .guide-link p{font-size:17px;margin:12px 0 0}
 .calculator{row-gap:24px}.calculator .calc-message{margin-top:0;width:100%}
+
+.browser-demo{color:inherit;text-decoration:underline;text-underline-offset:3px}.store-after{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 30px;margin:26px auto 0;width:min(100%,1080px);padding:20px;border-radius:22px;background:#f4f8e9;color:#123f35;font-size:17px;font-weight:600;line-height:1.45;text-align:center}.store-after span{max-width:510px}.store-after .button{max-width:100%;padding-inline:16px;font-size:16px}
