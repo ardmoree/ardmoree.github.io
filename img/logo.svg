@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#e2763d"/>
-  <path d="M24 14h16v6h-2v10l10 16c2 3 0 6-3 6H19c-3 0-5-3-3-6l10-16V20h-2z" fill="#fff8ee"/>
-  <path d="M21 42h22l3 5c.6 1 0 2-1 2H19c-1 0-1.6-1-1-2z" fill="#ffd07a"/>
-  <circle cx="30" cy="38" r="2" fill="#ffd07a"/>
-  <circle cx="35" cy="34" r="1.5" fill="#ffd07a"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 128 128" role="img"><title>Лаборатория Борисова</title><path fill="#102A36" d="M0 0H128V128H0Z"/><path fill="#FF693D" d="M17 98L38 37Q41 30 49 30H55V43L35 98Z"/><path fill="#FFF9ED" fill-rule="evenodd" d="M47 30H95Q98 30 98 33V43Q98 46 95 46H67L69 56H89C103 56 112 64 112 77C112 90 103 98 89 98H59ZM71.5 70L74 84H87C92 84 95 81.5 95 77C95 72.5 92 70 87 70Z"/></svg>
