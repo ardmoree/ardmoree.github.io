@@ -6,6 +6,20 @@
     <description>Практические примеры из инструкций студии</description>
     <language>ru</language>
     <item>
+      <guid isPermaLink="true">https://ardmoree.github.io/practice/ostatok-zaloga/</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 +0400</pubDate>
+      <link>https://ardmoree.github.io/practice/ostatok-zaloga/</link>
+      <title>Почему остаток залога не сходится с выпиской?</title>
+      <description>Почему остаток залога не сходится с выпиской?
+
+При заселении жилец внёс 30 000 ₽. При выезде хозяин вернул ему 28 000 ₽, но в журнал записал 18 000 ₽. Хочется добавить ещё один возврат на 10 000 ₽. Остаток сойдётся, а в истории появится перевод, которого не было.
+
+Сначала сравните дату, сумму и получателя с выпиской. Если платёж был один, поправьте исходную запись. В истории останутся два движения денег. Получили 30 000 ₽, вернули 28 000 ₽. Остаток составит 2 000 ₽.
+
+В инструкции для «Моих квартир» показано, где исправить сумму и посмотреть историю изменений.
+https://ardmoree.github.io/practice/ostatok-zaloga/</description>
+    </item>
+    <item>
       <guid isPermaLink="true">https://ardmoree.github.io/practice/perenos-sroka/</guid>
       <pubDate>Wed, 16 Dec 2026 22:34:34 +0400</pubDate>
       <link>https://ardmoree.github.io/practice/perenos-sroka/</link>
