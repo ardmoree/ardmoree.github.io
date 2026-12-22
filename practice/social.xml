@@ -6,6 +6,22 @@
     <description>Практические примеры из инструкций студии</description>
     <language>ru</language>
     <item>
+      <guid isPermaLink="true">https://ardmoree.github.io/practice/materialy-po-cheku/</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 +0400</pubDate>
+      <link>https://ardmoree.github.io/practice/materialy-po-cheku/</link>
+      <title>Как найти пропущенный товар в смете по фото чека</title>
+      <description>Как найти пропущенный товар в смете по фото чека
+
+На чеке 1 540 ₽, а после сканирования в списке только 1 360 ₽. Не хватает 180 ₽. Что добавить?
+
+В чеке две банки грунта по 590 ₽, кисть за 180 ₽ и валик за 180 ₽. В списке уже есть грунт и валик. Значит, пропущена кисть. Если просто вписать ещё один валик, сумма тоже сойдётся.
+
+В веб-версии «Ремонта под контролем» можно нажать на красный плюс рядом с пропущенной строкой на фото, проверить название и ввести сумму. Если отметки нет, товар можно добавить вручную.
+
+В инструкции есть кнопка «Открыть смету в браузере». Для тренировки нажмите «Добавить работу» → «Продолжить на примере» → «Добавить материалы». Устанавливать приложение не нужно.
+https://ardmoree.github.io/practice/materialy-po-cheku/</description>
+    </item>
+    <item>
       <guid isPermaLink="true">https://ardmoree.github.io/practice/ostatok-zaloga/</guid>
       <pubDate>Fri, 18 Dec 2026 12:00:00 +0400</pubDate>
       <link>https://ardmoree.github.io/practice/ostatok-zaloga/</link>
