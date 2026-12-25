@@ -6,6 +6,20 @@
     <description>Практические примеры из инструкций студии</description>
     <language>ru</language>
     <item>
+      <guid isPermaLink="true">https://ardmoree.github.io/practice/povtor-priemki/</guid>
+      <pubDate>Fri, 25 Dec 2026 12:00:00 +0400</pubDate>
+      <link>https://ardmoree.github.io/practice/povtor-priemki/</link>
+      <title>Три кружки в таблице, а на складе только две</title>
+      <description>Три кружки в таблице, а на складе только две
+
+В таблице две строки с одним номером приёмки и одним артикулом. В первой указана одна кружка, во второй две. Если сложить строки, сойдутся все три. Но это может быть одна и та же операция с исправленным количеством.
+
+В нашем примере склад подтвердил одну приёмку двух кружек. В копии таблицы оставляем одну верную строку. Из трёх кружек по 650 ₽ одна осталась без подтверждения. Эти 650 ₽ ещё нужно проверить.
+
+В инструкции по приложению «Где товар?» разбираем, как отличить повтор строки от двух разных приёмок.
+https://ardmoree.github.io/practice/povtor-priemki/</description>
+    </item>
+    <item>
       <guid isPermaLink="true">https://ardmoree.github.io/practice/materialy-po-cheku/</guid>
       <pubDate>Tue, 22 Dec 2026 12:00:00 +0400</pubDate>
       <link>https://ardmoree.github.io/practice/materialy-po-cheku/</link>
