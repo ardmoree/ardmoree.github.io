@@ -40,7 +40,7 @@
       <div class="pitch">
         <p class="eyebrow">Журнал собственника</p>
         <h1>Учёт аренды <em>по квартирам</em></h1>
-        <p class="lead">Записывайте платежи, делите расходы за&nbsp;свет и&nbsp;воду, проверяйте остаток залога. В&nbsp;конце месяца отправьте жильцу понятный расчёт.</p>
+        <p class="lead">Жилец внёс 30&nbsp;000&nbsp;₽ из 44&nbsp;973&nbsp;₽. Покажите, откуда взялись ещё 14&nbsp;973&nbsp;₽, и отправьте ему расчёт.</p>
         <div class="actions">
           <a class="button" href="https://www.rustore.ru/catalog/app/ru.borisovlabs.pilot.rent?utm_source=available_in_rustore&amp;utm_medium=ru.borisovlabs.pilot.rent&amp;rsm=1&amp;mt_link_id=iios36&amp;mt_sub1=ru.borisovlabs.pilot.rent">Скачать в RuStore<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h19M13 4l8 8-8 8"/></svg></a>
           <a class="scroll" href="#calc">Рассчитать месяц<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18M5 14l7 7 7-7"/></svg></a>
@@ -64,15 +64,15 @@
       <div class="wrap">
         <p class="eyebrow">Калькулятор на месяц</p>
         <h2>Сколько осталось доплатить?</h2>
-        <p class="sub">Измените суммы в примере. Калькулятор считает в браузере, ничего не сохраняет и не отправляет.</p>
+        <p class="sub">В примере на долю жильца приходится 455&nbsp;₽ за свет, 918&nbsp;₽ за воду и 1&nbsp;600&nbsp;₽ за другие услуги. Измените суммы или долю. Расчёт останется в браузере.</p>
 
-        <noscript><div class="manual"><h3>Осталось доплатить 13 600 ₽</h3><p>К аренде в 42 000 ₽ прибавьте половину расходов на услуги. Из 3 200 ₽ жилец возмещает 1 600 ₽. За месяц начислено 43 600 ₽, из них уже получено 30 000 ₽.</p><p>Чтобы пересчитать пример со своими числами, включите JavaScript.</p></div></noscript>
+        <noscript><div class="manual"><h3>Осталось доплатить 14 973 ₽</h3><p>Аренда — 42&nbsp;000&nbsp;₽, услуги за счёт жильца — 2&nbsp;973&nbsp;₽. Всего начислено 44&nbsp;973&nbsp;₽, получено 30&nbsp;000&nbsp;₽.</p><p>Чтобы пересчитать пример со своими числами, включите JavaScript.</p></div></noscript>
         <div class="calc-body">
           <form id="values" autocomplete="off" novalidate>
             <label>Аренда в месяц<span class="field"><input name="rent" inputmode="decimal" maxlength="16" value="42 000" required><span>₽</span></span></label>
             <label>Получено от жильца<span class="field"><input name="paid" inputmode="decimal" maxlength="16" value="30 000" required><span>₽</span></span></label>
-            <label>Все услуги за месяц<span class="field"><input name="expenses" inputmode="decimal" maxlength="16" value="3 200" required><span>₽</span></span></label>
-            <label>Доля жильца в услугах<span class="field"><input name="share" type="text" inputmode="numeric" maxlength="3" value="50" required><span>%</span></span></label>
+            <label>Все услуги за месяц<span class="field"><input name="expenses" inputmode="decimal" maxlength="16" value="2 973" required><span>₽</span></span></label>
+            <label>Доля жильца в услугах<span class="field"><input name="share" type="text" inputmode="numeric" maxlength="3" value="100" required><span>%</span></span></label>
             <div class="notes">
               <p>Если жилец возмещает все расходы за услуги, укажите 100%. Если делите расходы поровну, укажите 50%.</p>
               <button type="reset"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v7h7M3.3 10a9 9 0 1 1 1.5 8"/></svg>Вернуть пример</button>
@@ -81,12 +81,12 @@
           <div class="receipt" aria-live="polite" aria-atomic="true">
             <div id="result">
               <p class="kicker" id="resultTitle">Осталось доплатить</p>
-              <strong id="debt">13 600 ₽</strong>
+              <strong id="debt">14 973 ₽</strong>
               <dl>
-                <div><dt>Услуги за счёт жильца</dt><dd id="tenantPart">1 600 ₽</dd></div>
-                <div><dt>Начислено с арендой</dt><dd id="due">43 600 ₽</dd></div>
+                <div><dt>Услуги за счёт жильца</dt><dd id="tenantPart">2 973 ₽</dd></div>
+                <div><dt>Начислено с арендой</dt><dd id="due">44 973 ₽</dd></div>
                 <div><dt>Получено</dt><dd id="received">30 000 ₽</dd></div>
-                <div><dt>Доход до налогов</dt><dd id="income">26 800 ₽</dd></div>
+                <div><dt>Доход до налогов</dt><dd id="income">27 027 ₽</dd></div>
               </dl>
               <p id="explanation">Из поступлений вычитаем полную стоимость услуг. Залог в расчёт не входит.</p>
             </div>
@@ -102,7 +102,7 @@
       <p class="eyebrow">Как устроен журнал</p>
       <h2>От показаний до отчёта</h2>
       <ol>
-        <li><h3>Откройте месяц</h3><p>Для каждой квартиры укажите ставку аренды и жильца. Начисления появятся только за месяцы, для которых вы сохранили расчёт.</p></li>
+        <li><h3>Откройте месяц</h3><p>В приложении Android укажите квартиру, аренду и полученную сумму в одной форме. Сохраните расчёт за нужный месяц.</p></li>
         <li><h3>Разделите расходы</h3><p>Введите показания и тарифы. В журнале долю жильца можно настроить отдельно для воды, света и прочих расходов.</p></li>
         <li><h3>Сверьте платежи</h3><p>Запишите каждый перевод. В отчёте для жильца будут видны начисления, поступления и сумма, которую осталось внести.</p></li>
       </ol>
