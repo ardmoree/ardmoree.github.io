@@ -6,6 +6,21 @@
     <description>Практические примеры из инструкций студии</description>
     <language>ru</language>
     <item>
+      <guid isPermaLink="true">https://borisovlabs.ru/practice/zamena-raboty/</guid>
+      <pubDate>Fri, 01 Jan 2027 12:00:00 +0400</pubDate>
+      <link>https://borisovlabs.ru/practice/zamena-raboty/</link>
+      <title>В смете заменили линолеум на ламинат. Сколько доплатить?</title>
+      <description>В смете заменили линолеум на ламинат. Сколько доплатить?
+
+За укладку ламината мастер назвал 12 400 ₽. В смете уже заложено 8 000 ₽ за укладку линолеума. Один вопрос решает, сколько добавить к бюджету. 12 400 ₽ — это вся работа или уже доплата?
+
+В нашем примере мастер ещё не начинал работу. За ламинат он назвал полную цену. Убираем из сметы 8 000 ₽ и добавляем 12 400 ₽. При исходной сумме 180 000 ₽ новый итог составит 184 400 ₽. Материалы заказчик покупает отдельно.
+
+В инструкции есть готовый текст для согласования с мастером. Там же можно открыть смету в браузере и попробовать расчёт на примере.
+https://borisovlabs.ru/practice/zamena-raboty/</description>
+      <enclosure url="https://ardmoree.github.io/practice/media/zamena-raboty.jpg" length="104425" type="image/jpeg" />
+    </item>
+    <item>
       <guid isPermaLink="true">https://ardmoree.github.io/practice/vtoroy-vyezd/</guid>
       <pubDate>Tue, 29 Dec 2026 12:00:00 +0400</pubDate>
       <link>https://ardmoree.github.io/practice/vtoroy-vyezd/</link>
